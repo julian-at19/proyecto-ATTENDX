@@ -1,0 +1,169 @@
+
+:root {/*(:ROOT)Permite definir variables globales para reutilizar 
+colores,tamaños y estilos en todo el CSS (toda la pagina)*/ 
+    --attendx-amarillo: #e7ba08; /*Etiquetas de colores para el tema de la pagina*/         
+    --attendx-cafe: rgb(110, 56, 1);/*Etiquetas de colores para el tema de la pagina*/
+    --attendx-verde: green;/*Etiquetas de colores para el tema de la pagina*/           
+    --sidebar-ancho: 250px;
+}
+body {/*(BODY) Permite definir estilos globales para todo el cuerpo de la pagina*/
+    margin: 0;  /*(MARGIN) Permite definir el espacio entre el borde del navegador y el contenido de la pagina*/
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;/*(FONT-FAMILY)Permite elegir el estilo de letra que tendra el texto de la pagina*/
+}
+.text-sena {/*(.TEXT-SENA) Permite definir el color de la letra de los elementos que tengan la clase "text-sena"*/
+    color: var(--attendx-amarillo);
+}
+.btn-sena {/*(.BTN-SENA)Permite deseñar y personalizar la apariencia de un boton en la 
+pagina usando variables de Bootstrap: <button class="btn btn-sena">*/
+    --bs-btn-color: #fff;/*(BS-BTN-COLOR:#FFF)Cambia el color del texto del boton a blanco*/                           
+    --bs-btn-bg: var(--attendx-amarillo);/*(BS-BTN-BG:VAR(--ATTENDX-AMARILLO))Cambia el color de fondo del boton a amarillo*/                         
+    --bs-btn-border-color: var(--attendx-amarillo);/*(BS-BTN-BORDER-COLOR:VAR(--ATTENDX-AMARILLO))Cambia el color del borde del boton a amarillo*/              
+    --bs-btn-hover-color: #fff;/*(BS-BTN-HOVER-COLOR:#FFF)Cambia el color del texto del boton a blanco cuando el mouse esta encima de el*/                  
+    --bs-btn-hover-bg: var(--attendx-cafe);/*(BS-BTN-HOVER-BG:VAR(--ATTENDX-CAFE))Cambia el color de fondo del boton a cafe cuando el mouse esta encima de el*/        
+    --bs-btn-hover-border-color: var(--attendx-cafe);/*(BS-BTN-HOVER-BORDER-COLOR:VAR(--ATTENDX-CAFE))Cambia el color del borde del boton a cafe cuando el mouse esta encima de el*/ 
+    --bs-btn-active-color: #fff;/*(BS-BTN-ACTIVE-COLOR:#FFF)Cambia el color del texto del boton a blanco cuando el boton esta activo o presionado*/                          
+    --bs-btn-active-bg: var(--attendx-cafe);/*(BS-BTN-ACTIVE-BG:VAR(--ATTENDX-CAFE))Cambia el color de fondo del boton a cafe cuando el boton esta activo o presionado*/          
+    --bs-btn-active-border-color: var(--attendx-cafe);/*(BS-BTN-ACTIVE-BORDER-COLOR:VAR(--ATTENDX-CAFE))Cambia el color del borde del boton a cafe cuando el boton esta activo o presionado*/
+}
+/*(FOCUS)Es un selector que aplica estilos a un elemento cunado el usuario hace clic 
+en el o lo selecciona con el teclado, como un campo de formulario o un enlace.*/
+.form-control:focus,/*(.FORM-CONTROL:FOCUS)Detecta cuando un campo esta seleccionado*/
+.form-select:focus,/*(.FORM-SELECT:FOCUS)Detecta cuando una lista desplegable esta seleccionada*/
+.form-check-input:focus {/*(.FORM-CHECK-INPUT:FOCUS)Detecta cuando un checkbox o casilla esta seleccionado*/
+border-color: var(--attendx-verde);/*(BORDER-COLOR:VAR(--ATTENDX-VERDE))Cambia el color del borde o del bootstrap*/
+box-shadow: 0 0 0 0.25rem rgba(57, 169, 0, 0.25);/*(BOX-SHADOW)Agrega una sombra alrededor del elemento seleccionado,
+(RGBA)Define un color con transparencia */
+}
+.form-check-input:checked {/*(.FORM-CHECK-INPUT:CHECKED)Detecta cuando un checkbox o casilla esta marcado*/
+background-color: var(--attendx-verde);/*(BACKGROUND-COLOR:VAR(--ATTENDX-VERDE))Cambia el color de fondo del checkbox o casilla marcada*/
+border-color: var(--attendx-verde);/*(BORDER-COLOR:VAR(--ATTENDX-VERDE))Cambia el color del borde del checkbox o casilla marcada*/
+}
+
+.login-fondo {/*(.LOGIN-FONDO)Permite definir estilos para el fondo de la pagina de login y registro*/
+min-height: 100vh;/*(MIN-HEIGHT:100VH)Define la altura minima del elemento como el 100% de la altura de la ventana del navegador*/
+display: flex;/*(DISPLAY:FLEX)Permite organizar los elementos en una fila o columna*/
+align-items: center;/*(ALIGN-ITEMS:CENTER)Permite centrar los elementos verticalmente dentro del contenedor flex*/
+justify-content: center;/*(JUSTIFY-CONTENT:CENTER)Permite centrar los elementos horizontalmente dentro del contenedor flex*/
+padding: 1rem;/* (PADDING:1REM)Agrega un espacio interno de 1 rem alrededor del contenido del elemento*/
+box-sizing: border-box;/*(BOX-SIZING:BORDER-BOX)Incluye el padding y el borde en el tamaño total del elemento*/
+background: linear-gradient(135deg, var(--attendx-verde), var(--attendx-amarillo));/*(BACKGROUND:LINEAR-GRADIENT)Crea un degradado lineal de color verde a amarillo en un ángulo de 135 grados*/
+}
+.login-card {/*(.LOGIN-CARD)Permite definir estilos para la tarjeta blanca que contiene el formulario de login y registro*/
+width: 100%;/*(WIDTH:100%)Define el ancho del elemento como el 100% del contenedor*/
+max-width: 420px;/*(MAX-WIDTH:420PX)Define el ancho máximo del elemento como 420 píxeles*/
+background-color: #fff;/*(BACKGROUND-COLOR)Define el color de fondo del elemento como blanco*/
+border-radius: 1rem;/*(BORDER-RADIUS:1REM)Define las esquinas del elemento hace que las esquinas sean redondeadas*/
+padding: 2.5rem 2rem;/*(PADDING:2.5REM 2REM)Agrega un espacio interno de 2.5 rem en la parte superior e inferior y 2 rem en los lados izquierdo y derecho del elemento*/
+box-sizing: border-box;/*(BOX-SIZING:BORDER-BOX)Incluye el padding y el borde en el tamaño total del elemento*/
+box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.25);/*(BOX-SHADOW)Agrega una sombra alrededor del elemento,*/
+}
+.login-card.ancha {/*(.LOGIN-CARD.ANCHA)Permite definir estilos para la tarjeta blanca que contiene el formulario de registro, que es mas ancha que la de login*/
+max-width: 680px;/*(MAX-WIDTH:680PX)Define el ancho máximo del elemento como 680 píxeles*/
+}
+.login-encabezado {/*(.LOGIN-ENCABEZADO)Permite definir estilos para el encabezado de la tarjeta blanca que contiene el formulario de login y registro*/
+text-align: center;/*(TEXT-ALIGN:CENTER)Permite centrar el texto dentro del elemento*/
+margin-bottom: 1.5rem;/*(MARGIN-BOTTOM:1.5REM)Agrega un espacio al final del elemento*/
+}
+.login-encabezado h1 {/*(.LOGIN-ENCABEZADO H1)Permite definir estilos para el título dentro del encabezado */
+color: var(--attendx-verde);/*(COLOR:VAR(--ATTENDX-VERDE))Cambia el color del texto del titulo*/
+margin: 0.25rem 0;/*(MARGIN)Agrega un espacio de 0.25 rem en la parte superior e inferior del titulo y 0 en los lados izquierdo y derecho*/
+}
+.login-pie {/*(.LOGIN-PIE)Permite definir estilos para el texto pequeño que aparece debajo del formulario de login y registro*/
+text-align: center;/*(TEXT-ALIGN:CENTER)Permite centrar el texto dentro del elemento*/
+font-size: 0.875rem;/*(FONT-SIZE:0.875REM)Define el tamaño de la fuente como 0.875 rem*/
+color: #6c757d;/*(COLOR:#6C757D)Define el color del texto como gris*/
+margin: 1.25rem 0 0;/*(MARGIN:1.25REM 0 0)Agrega un espacio de 1.25 rem en la parte superior del elemento y 0 en los lados izquierdo y derecho*/
+}
+.sidebar {/*(.SIDEBAR)Permite definir estilos para el panel lateral de la pagina*/
+background-color: var(--attendx-verde) !important;/*(BACKGROUND-COLOR:VAR(--ATTENDX-VERDE) !IMPORTANT)Define el color de fondo del elemento como verde y usamos !important para que tenga prioridad sobre otros estilos*/
+color: #fff;/*(COLOR:#FFF)Define el color del texto como blanco*/
+}
+.sidebar .nav-link {/*(SIDEBAR .NAV-LINK)Permite definir estilos para los enlaces del menu lateral*/
+color: rgba(255, 255, 255, 0.75);/*(COLOR:RGBA(255, 255, 255, 0.75))Define el color del texto como blanco con una opacidad del 75%*/
+border-radius: 0.5rem;/*(BORDER-RADIUS:0.5REM)Define las esquinas del elemento hace que las esquinas sean redondeadas*/
+margin-bottom: 0.25rem;/*(MARGIN-BOTTOM:0.25REM)Agrega un espacio de 0.25 rem en la parte inferior del elemento*/
+}
+.sidebar .nav-link:hover {/*(SIDEBAR .NAV-LINK:HOVER)Permite definir estilos para los enlaces del menu lateral cuando el mouse esta encima de ellos*/
+color: #fff;/*(COLOR:#FFF)Define el color del texto como blanco*/
+background-color: rgba(255, 255, 255, 0.1);/*(BACKGROUND-COLOR:RGBA(255, 255, 255, 0.1))Define el color de fondo del elemento como blanco con una opacidad del 10%*/
+}
+.sidebar .nav-link.active {/*(.SIDEBAR .NAV-LINK.ACTIVE)Permite definir estilos para el enlace del menu lateral que esta activo o seleccionado*/
+color: #fff;/*(COLOR:#FFF)Define el color del texto como blanco*/
+background-color: var(--attendx-amarillo);/*(BACKGROUND-COLOR:VAR(--ATTENDX-AMARILLO))Define el color de fondo del elemento como amarillo*/
+}
+@media (min-width: 992px) {/*(@MEDIA (MIN-WIDTH:992PX))Permite definir estilos para pantallas de 992px o mas*/
+.sidebar {/*(.SIDEBAR)Permite definir estilos para el panel lateral de la pagina*/
+position: fixed;/*(POSITION:FIXED)Permite fijar el elemento en una posición específica de la ventana del navegador, incluso cuando se desplaza la página*/
+top: 0;/*(TOP:0)Permite fijar el elemento en la parte superior de la ventana del navegador*/
+bottom: 0;/*(BOTTOM:0)Permite fijar el elemento en la parte inferior de la ventana del navegador*/
+left: 0;/*(LEFT:0)Permite fijar el elemento en la parte izquierda de la ventana del navegador*/
+width: var(--sidebar-ancho);/*(WIDTH:VAR(--SIDEBAR-ANCHO))Define el ancho del elemento como el valor de la variable --sidebar-ancho (250px)*/
+}
+.sidebar .offcanvas-body {/*(SIDEBAR .OFFCANVAS-BODY)Permite definir estilos para el cuerpo del menu lateral en pantallas de 992px o mas*/
+height: 100%;/*(HEIGHT:100%)Define la altura del elemento como el 100% del contenedor*/
+overflow-y: auto;/*(OVERFLOW-Y:AUTO)Permite que el contenido del elemento se desplace verticalmente si es demasiado largo para caber en el contenedor*/
+}
+.contenido{/*(CONTENIDO)Permite definir estilos para el contenedor que contiene la barra superior y el contenido de la pagina*/
+margin-left: var(--sidebar-ancho);/*(MARGIN-LEFT:VAR(--SIDEBAR-ANCHO))Define el margen izquierdo del elemento como el valor de la variable --sidebar-ancho (250px)*/
+}
+}
+.tarjetas-kpi{/*(TARJETAS-KPI)Permite definir estilos para las tarjetas que contienen los indicadores clave del dashboard*/
+border: 0;/*(BORDER:0)Elimina el borde del elemento*/
+border-left: 4px solid var(--attendx-amarillo);/*(BORDER-LEFT:4PX SOLID VAR(--ATTENDX-AMARILLO))Agrega un borde izquierdo de 4 píxeles de ancho y color amarillo*/
+transition: transform .2s, box-shadow .2s;/*(TRANSITION:TRANSFORM .2S, BOX-SHADOW .2S)Permite animar el movimiento y la sombra del elemento en 0.2 segundos*/
+}
+.tarjetas-kpi:hover{/*(TARJETAS-KPI:HOVER)Permite definir estilos para las tarjetas que contienen los indicadores clave del dashboard cuando el mouse esta encima de ellas*/
+transform: translateY(-4px);/*(TRANSFORM:TRANSLATEY(-4PX))Permite mover el elemento 4 píxeles hacia arriba*/
+box-shadow: 0 ,5rem rgba(0, 0, 0, .12)!important;/*(BOX-SHADOW:0 ,5REM RGBA(0, 0, 0, .12)!IMPORTANT)Agrega una sombra alrededor del elemento con una opacidad del 12% y usamos !important para que tenga prioridad sobre otros estilos*/
+}
+.icono-kpi{/*(ICONO-KPI)Permite definir estilos para el cuadro de color que contiene el icono de tarjeta*/
+width: 52px;/*(WIDTH:52PX)Define el ancho del elemento como 52 píxeles*/
+height: 52px;/*(HEIGHT:52PX)Define la altura del elemento como 52 píxeles*/
+display: flex;/*(DISPLAY:FLEX)Permite organizar los elementos en una fila o columna*/
+align-items: center;/*(ALIGN-ITEMS:CENTER)Permite centrar los elementos verticalmente dentro del contenedor flex*/
+justify-content: center;/*(JUSTIFY-CONTENT:CENTER)Permite centrar los elementos horizontalmente dentro del contenedor flex*/
+border-radius: .75rem;/*(BORDER-RADIUS:.75REM)Define el radio de las esquinas del elemento como 0.75 rem*/
+font-size: 1.5rem;/*(FONT-SIZE:1.5REM)Define el tamaño de la fuente como 1.5 rem*/
+}
+.avatar{/*(AVATAR)Permite definir estilos para el circulo que contiene la imagen de perfil del usuario*/
+width: 38px;/*(WIDTH:38PX)Define el ancho del elemento como 38 píxeles*/
+height: 38px;/*(HEIGHT:38PX)Define la altura del elemento como 38 píxeles*/
+border-radius: 50%;/*(BORDER-RADIUS:50%)Define el radio de las esquinas del elemento como 50% (circulo)*/
+display: flex;/*(DISPLAY:FLEX)Permite organizar los elementos en una fila o columna*/
+align-items: center;/*(ALIGN-ITEMS:CENTER)Permite centrar los elementos verticalmente dentro del contenedor flex*/
+justify-content: center;/*(JUSTIFY-CONTENT:CENTER)Permite centrar los elementos horizontalmente dentro del contenedor flex*/
+font-weight: 600;/*(FONT-WEIGHT:600)Define el grosor de la fuente como 600 (seminegrita)*/
+font-size: 0.85rem;/*(FONT-SIZE:0.85REM)Define el tamaño de la fuente como 0.85 rem*/
+flex-shrink: 0;/*(FLEX-SHRINK:0)Evita que el elemento se reduzca de tamaño cuando hay poco espacio disponible*/
+}
+.pagination{/*(.PAGINATION)Permite definir estilos para la paginación de bootstrap*/
+--bs-pagination-color: var(--attendx-verde);/*(COLOR:VAR(--ATTENDX-VERDE))Cambia el color del texto de la paginación*/
+--bs-pagination-active-bg: var(--attendx-amarillo);/*(BACKGROUND:VAR(--ATTENDX-AMARILLO))Cambia el color de fondo de la pagina activa*/
+--bs-pagination-active-border-color: var(--attendx-amarillo);/*(BORDER-COLOR:VAR(--ATTENDX-AMARILLO))Cambia el color del borde de la pagina activa*/
+}
+.tarjeta-agregar{/*(.TARJETA-AGREGAR)Permite definir estilos para la tarjeta punteada que invita a crear una categoria nueva*/
+    border: 2px dashed #ced4da;/*(BORDER:2PX DASHED #CED4DA)Define un borde punteado de 2 píxeles de ancho y color gris*/
+    background-color: transparent;/*(BACKGROUND-COLOR:TRANSPARENT)Define el color de fondo del elemento como transparente*/
+    color: #6c757d;/*(COLOR:#6C757D)Define el color del texto como gris*/
+    min-height: 200px;/*(MIN-HEIGHT:200PX)Define la altura mínima del elemento como 200 píxeles*/
+    transition: border-color .2s, background-color .2s, color .2s;/*(TRANSITION: BORDER-COLOR .2S, BACKGROUND-COLOR .2S, COLOR .2S)Define la transición para los cambios de color*/
+}
+.tarjeta-agregar:hover{/*(.TARJETA-AGREGAR:HOVER)Permite definir estilos para la tarjeta punteada que invita a crear una categoria nueva cuando el mouse esta encima de ella*/
+    border-color: var(--attendx-amarillo);/*(BORDER-COLOR:VAR(--ATTENDX-AMARILLO))Cambia el color del borde de la tarjeta punteada a amarillo*/
+    color: var(--attendx-amarillo);/*(COLOR:VAR(--ATTENDX-AMARILLO))Cambia el color del texto a amarillo*/
+}
+.miniatura {/*(MINIATURA)Permite definir estilos para el cuadro donde ira la foto del color*/
+    width: 48px;/*(WIDTH:48PX)Define el ancho del elemento como 48 píxeles*/
+    height: 48px;/*(HEIGHT:48PX)Define la altura del elemento como 48 píxeles*/
+    display: flex;/*(DISPLAY:FLEX)Permite organizar los elementos en una fila o columna*/
+    align-items: center;/*(ALIGN-ITEMS:CENTER)Permite centrar los elementos verticalmente dentro del contenedor flex*/
+    border-radius: .5rem;/*(BORDER-RADIUS:.5REM)Define el radio de las esquinas del elemento como 0.5 rem*/
+    background-color: #eef2f5;/*(BACKGROUND-COLOR:#EEF2F5)Define el color de fondo del elemento como gris claro*/
+    color: var(--sena-azul);/*(COLOR:VAR(--SENA-AZUL))Define el color del texto como azul*/
+    font-size: 1.4rem;/*(FONT-SIZE:1.4REM)Define el tamaño de la fuente como 1.4 rem*/
+    flex-shrink: 0; /*(FLEX-SHRINK:0)Evita que el elemento se reduzca de tamaño cuando hay poco espacio disponible*/
+}
+.list-group{/*(LIST-GROUP)Permite definir estilos para la lista de categorias en el menu de la clase*/
+    --bs-list-group-active-bg: var(--attendx-amarillo); /*(BACKGROUND:VAR(--ATTENDX-AMARILLO))Cambia el color de fondo del item activo*/
+    --bs-list-group-active-border-color: var(--attendx-amarillo);/*(BORDER-COLOR:VAR(--ATTENDX-AMARILLO))Cambia el color del borde del item activo*/
+}
