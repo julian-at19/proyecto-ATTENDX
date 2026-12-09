@@ -420,3 +420,42 @@ main.p-3.p-md-4 {
         margin-left: 0;
     }
 }
+
+#horas-col {
+    background: #fff;
+}
+
+.hora-calendario {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    box-sizing: border-box;
+    padding-top: 4px;
+    border-right: 1px solid #dee2e6;
+    color: #6c757d;
+    font-size: .72rem;
+}
+
+.clase-ingles {
+    border-left-color: #0d6efd;
+    background: #e7f1ff;
+    color: #164b86;
+}
+
+.clase-justicia {
+    border-left-color: #fd7e14;
+    background: #fff0df;
+    color: #7a4214;
+}
+
+.clase-investigacion {
+    border-left-color: #6f42c1;
+    background: #eee8ff;
+    color: #4b3478;
+}
+
+.clase-programacion {
+    border-left-color: #39A900;
+    background: #e8f5df;
+    color: #214a16;
+}
