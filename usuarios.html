@@ -105,30 +105,44 @@
             <!-- Encabezado del módulo -->
             <!-- Flexbox: título a la izquierda y botón a la derecha. flex-wrap permite que en celular el botón baje a otra línea. -->
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                <!-- Bloque del título. -->
                 <div>
-                    <!-- Título de la página. -->
                     <h1 class="h3 mb-1">Gestión de usuarios</h1>
-                    <!-- Breadcrumb (migas de pan): muestra dónde está el usuario dentro del sistema. -->
                     <nav aria-label="breadcrumb">
-                        <!-- Lista ordenada con estilo de migas. -->
                         <ol class="breadcrumb mb-0 small">
-                            <!-- Primer nivel, con enlace para volver. -->
                             <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
-                            <!-- Nivel actual, sin enlace. Bootstrap agrega el separador / automáticamente. -->
                             <li class="breadcrumb-item active" aria-current="page">Usuarios</li>
-                        <!-- Cierra la lista. -->
                         </ol>
-                    <!-- Cierra el breadcrumb. -->
                     </nav>
-                <!-- Cierra el bloque del título. -->
                 </div>
-                <!-- Botón principal (Crear). data-bs-toggle="modal" y data-bs-target="#modalUsuario" abren el modal del formulario. -->
-                <button type="button" class="btn btn-sena" data-bs-toggle="modal" data-bs-target="#modalUsuario">
-                    <!-- Ícono y texto del botón. -->
-                    <i class="bi bi-person-plus me-1"></i> Nuevo usuario
-                <!-- Cierra el botón. -->
-                </button>
+                <!-- Grupo de botones: Exportar (XLSX, CSV, PDF) + Nuevo usuario -->
+                <div class="d-flex gap-2">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="btnExportarUsuarios" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-download me-1"></i>Exportar
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="btnExportarUsuarios">
+                            <li><h6 class="dropdown-header">Seleccione el formato</h6></li>
+                            <li>
+                                <button type="button" class="dropdown-item btn-exportar-tabla" data-formato="xlsx" data-modulo="usuarios_attendx">
+                                    <i class="bi bi-file-earmark-excel text-success me-2"></i>Excel (.XLSX)
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item btn-exportar-tabla" data-formato="csv" data-modulo="usuarios_attendx">
+                                    <i class="bi bi-filetype-csv text-primary me-2"></i>Valores separados (.CSV)
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item btn-exportar-tabla" data-formato="pdf" data-modulo="usuarios_attendx">
+                                    <i class="bi bi-file-earmark-pdf text-danger me-2"></i>Documento (.PDF)
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn btn-sena" data-bs-toggle="modal" data-bs-target="#modalUsuario">
+                        <i class="bi bi-person-plus me-1"></i> Nuevo usuario
+                    </button>
+                </div>
             <!-- Cierra el encabezado. -->
             </div>
 
@@ -161,9 +175,9 @@
                                 <!-- Opción de rol. -->
                                 <option>Administrador</option>
                                 <!-- Opción de rol. -->
-                                <option>Vendedor</option>
+                                <option>Coordinación de Formación</option>
                                 <!-- Opción de rol. -->
-                                <option>Cliente</option>
+                                <option>Instructores</option>
                             <!-- Cierra la lista. -->
                             </select>
                         <!-- Cierra la columna. -->
@@ -283,7 +297,7 @@
                                     <!-- Documento. -->
                                     <td>CC 80.123.456</td>
                                     <!-- Rol en badge celeste. -->
-                                    <td><span class="badge text-bg-info">Vendedor</span></td>
+                                    <td><span class="badge text-bg-info">Coordinación de Formación</span></td>
                                     <!-- Estado activo. -->
                                     <td><span class="badge rounded-pill text-bg-success">Activo</span></td>
                                     <!-- Acciones. -->
@@ -321,7 +335,7 @@
                                     <!-- Documento (tarjeta de identidad). -->
                                     <td>TI 1.098.765.432</td>
                                     <!-- Rol en badge gris. -->
-                                    <td><span class="badge text-bg-secondary">Cliente</span></td>
+                                    <td><span class="badge text-bg-secondary">Instructor</span></td>
                                     <!-- Estado inactivo en rojo. -->
                                     <td><span class="badge rounded-pill text-bg-danger">Inactivo</span></td>
                                     <!-- Acciones. -->
@@ -389,29 +403,32 @@
                         <!-- Cuerpo con el formulario. -->
                         <div class="modal-body">
                             <!-- El formulario es una fila de la rejilla: así ponemos dos campos por línea. -->
-                            <form class="row g-3">
+                            <form id="formUsuario" class="row g-3 needs-validation" novalidate>
                                 <!-- Mitad del ancho desde tablet. -->
                                 <div class="col-md-6">
                                     <!-- Etiqueta. Usamos el prefijo usu en los id para no repetirlos con otros formularios. -->
-                                    <label for="usuNombres" class="form-label">Nombres</label>
+                                    <label for="usuNombres" class="form-label">Nombres <span class="text-danger">*</span></label>
                                     <!-- Campo obligatorio. -->
                                     <input type="text" class="form-control" id="usuNombres" placeholder="Ej: Laura" required>
+                                    <div class="invalid-feedback">Ingrese los nombres del usuario.</div>
                                 <!-- Cierra la columna. -->
                                 </div>
                                 <!-- Otra mitad. -->
                                 <div class="col-md-6">
                                     <!-- Etiqueta. -->
-                                    <label for="usuApellidos" class="form-label">Apellidos</label>
+                                    <label for="usuApellidos" class="form-label">Apellidos <span class="text-danger">*</span></label>
                                     <!-- Campo obligatorio. -->
                                     <input type="text" class="form-control" id="usuApellidos" placeholder="Ej: Pérez Rojas" required>
+                                    <div class="invalid-feedback">Ingrese los apellidos del usuario.</div>
                                 <!-- Cierra la columna. -->
                                 </div>
                                 <!-- Un tercio del ancho. -->
                                 <div class="col-md-4">
                                     <!-- Etiqueta. -->
-                                    <label for="usuTipoDoc" class="form-label">Tipo de documento</label>
-                                    <!-- Lista de tipos de documento. -->
-                                    <select class="form-select" id="usuTipoDoc">
+                                    <label for="usuTipoDoc" class="form-label">Tipo de documento <span class="text-danger">*</span></label>
+                                    <!-- Lista de tipos de documento, obligatoria. -->
+                                    <select class="form-select" id="usuTipoDoc" required>
+                                        <option value="" selected disabled>Seleccione…</option>
                                         <!-- Opción CC. -->
                                         <option value="CC">Cédula de ciudadanía</option>
                                         <!-- Opción TI. -->
@@ -422,14 +439,16 @@
                                         <option value="PP">Pasaporte</option>
                                     <!-- Cierra la lista. -->
                                     </select>
+                                    <div class="invalid-feedback">Seleccione un tipo de documento.</div>
                                 <!-- Cierra la columna. -->
                                 </div>
                                 <!-- Dos tercios del ancho (4 + 8 = 12). -->
                                 <div class="col-md-8">
                                     <!-- Etiqueta. -->
-                                    <label for="usuDocumento" class="form-label">Número de documento</label>
-                                    <!-- inputmode="numeric" muestra el teclado numérico en el celular. -->
-                                    <input type="text" class="form-control" id="usuDocumento" inputmode="numeric" placeholder="Sin puntos ni espacios">
+                                    <label for="usuDocumento" class="form-label">Número de documento <span class="text-danger">*</span></label>
+                                    <!-- Solo dígitos enteros (0-9): sin puntos, espacios, letras ni caracteres especiales. -->
+                                    <input type="text" class="form-control" id="usuDocumento" inputmode="numeric" pattern="[0-9]+" placeholder="Solo números (sin puntos ni espacios)" required>
+                                    <div class="invalid-feedback">Ingrese un número de documento válido (solo números enteros, sin puntos ni símbolos).</div>
                                 <!-- Cierra la columna. -->
                                 </div>
                                 <!-- Mitad. -->
@@ -437,7 +456,8 @@
                                     <!-- Etiqueta. -->
                                     <label for="usuCorreo" class="form-label">Correo electrónico</label>
                                     <!-- Campo de correo con validación del navegador. -->
-                                    <input type="email" class="form-control" id="usuCorreo" placeholder="nombre@correo.com" required>
+                                    <input type="email" class="form-control" id="usuCorreo" placeholder="nombre@correo.com">
+                                    <div class="invalid-feedback">Ingrese un correo electrónico válido.</div>
                                 <!-- Cierra la columna. -->
                                 </div>
                                 <!-- Mitad. -->
@@ -451,7 +471,7 @@
                                 <!-- Mitad. -->
                                 <div class="col-md-6">
                                     <!-- Etiqueta. -->
-                                    <label for="usuRol" class="form-label">Rol</label>
+                                    <label for="usuRol" class="form-label">Rol <span class="text-danger">*</span></label>
                                     <!-- Lista de roles, obligatoria. -->
                                     <select class="form-select" id="usuRol" required>
                                         <!-- Opción guía: disabled impide elegirla de nuevo y value="" hace que required la considere vacía. -->
@@ -459,94 +479,94 @@
                                         <!-- Rol. -->
                                         <option>Administrador</option>
                                         <!-- Rol. -->
-                                        <option>Vendedor</option>
+                                        <option>Coordinación de Formación</option>
                                         <!-- Rol. -->
-                                        <option>Cliente</option>
+                                        <option>Instructor</option>
                                     <!-- Cierra la lista. -->
                                     </select>
+                                    <div class="invalid-feedback">Seleccione un rol.</div>
                                 <!-- Cierra la columna. -->
                                 </div>
                                 <!-- Mitad. -->
                                 <div class="col-md-6">
                                     <!-- Etiqueta. -->
-                                    <label for="usuClave" class="form-label">Contraseña</label>
-                                    <!-- Campo de contraseña. aria-describedby lo conecta con el texto de ayuda de abajo. -->
-                                    <input type="password" class="form-control" id="usuClave" aria-describedby="ayudaClave">
-                                    <!-- form-text: texto de ayuda pequeño y gris bajo el campo. -->
-                                    <div id="ayudaClave" class="form-text">Mínimo 8 caracteres, con números y letras.</div>
+                                    <label for="usuPassword" class="form-label">Contraseña <span class="text-danger">*</span></label>
+                                    <!-- Campo de contraseña obligatorio con mínimo 6 caracteres. -->
+                                    <input type="password" class="form-control" id="usuPassword" minlength="6" placeholder="Mínimo 6 caracteres" required>
+                                    <div class="invalid-feedback">La contraseña es obligatoria y debe tener al menos 6 caracteres.</div>
                                 <!-- Cierra la columna. -->
                                 </div>
-                                <!-- Todo el ancho. -->
-                                <div class="col-12">
-                                    <!-- form-switch convierte la casilla en un interruptor. -->
-                                    <div class="form-check form-switch">
-                                        <!-- Interruptor encendido por defecto (checked). -->
-                                        <input class="form-check-input" type="checkbox" role="switch" id="usuActivo" checked>
-                                        <!-- Etiqueta del interruptor. -->
-                                        <label class="form-check-label" for="usuActivo">Usuario activo</label>
-                                    <!-- Cierra el interruptor. -->
-                                    </div>
-                                <!-- Cierra la columna. -->
+
+                                <div class="modal-footer px-0 pb-0 mt-4">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                    <button type="submit" class="btn btn-sena"><i class="bi bi-check-lg me-1"></i>Guardar</button>
                                 </div>
                             <!-- Cierra el formulario. -->
                             </form>
-                        <!-- Cierra el cuerpo. -->
+                        <!-- Cierra el cuerpo del modal. -->
                         </div>
-                        <!-- Pie con los botones. -->
-                        <div class="modal-footer">
-                            <!-- Cierra sin guardar. -->
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                            <!-- En el prototipo “Guardar” solo cierra el modal; en el sistema real enviará los datos al servidor. -->
-                            <button type="button" class="btn btn-sena" data-bs-dismiss="modal"><i class="bi bi-save me-1"></i>Guardar</button>
-                        <!-- Cierra el pie. -->
-                        </div>
-                    <!-- Cierra el contenido. -->
+                    <!-- Cierra el contenido del modal. -->
                     </div>
-                <!-- Cierra el diálogo. -->
+                <!-- Cierra el modal-dialog. -->
                 </div>
-            <!-- Cierra el modal del formulario. -->
+            <!-- Cierra el modal de usuario. -->
             </div>
 
-            <!-- Modal: confirmar eliminación -->
-            <!-- Modal destino de los botones de papelera. -->
+            <!-- Modal: eliminar usuario -->
             <div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="tituloModalEliminar" aria-hidden="true">
-                <!-- Centrado en pantalla y pequeño (modal-sm). -->
-                <div class="modal-dialog modal-dialog-centered modal-sm">
-                    <!-- Contenido. -->
+                <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
-                        <!-- Cuerpo centrado con buen relleno (este modal no tiene encabezado). -->
-                        <div class="modal-body text-center p-4">
-                            <!-- Ícono grande de advertencia en rojo. -->
-                            <i class="bi bi-exclamation-triangle text-danger display-5"></i>
-                            <!-- Pregunta clara. -->
-                            <h2 class="h5 mt-3" id="tituloModalEliminar">¿Eliminar este usuario?</h2>
-                            <!-- Advertencia de la consecuencia. -->
-                            <p class="text-secondary small mb-0">Esta acción no se puede deshacer.</p>
-                        <!-- Cierra el cuerpo. -->
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" id="tituloModalEliminar"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Confirmar eliminación</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                         </div>
-                        <!-- Pie con botones centrados, sin línea divisoria. -->
-                        <div class="modal-footer justify-content-center border-0 pt-0">
-                            <!-- Opción segura, con poco énfasis. -->
-                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
-                            <!-- Acción destructiva en rojo y con un texto que dice exactamente qué pasará. -->
-                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Sí, eliminar</button>
-                        <!-- Cierra el pie. -->
+                        <div class="modal-body">
+                            ¿Deseas eliminar este registro de usuario? Esta acción no se puede deshacer.
                         </div>
-                    <!-- Cierra el contenido. -->
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-danger">Eliminar</button>
+                        </div>
                     </div>
-                <!-- Cierra el diálogo. -->
                 </div>
-            <!-- Cierra el modal de eliminación. -->
             </div>
 <!-- FIN CONTENIDO -->
-        <!-- Cierra el contenido. -->
         </main>
     <!-- Cierra la zona derecha. -->
     </div>
 
-    <!-- JavaScript de Bootstrap: necesario para el menú deslizable, el desplegable del usuario y los modales. -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<!-- Cierra el cuerpo. -->
+    <script>
+        // Bloquea el guardado si falta algún campo obligatorio o no cumple las reglas.
+        (() => {
+            'use strict';
+            const formUsuario = document.getElementById('formUsuario');
+            const inputDocumento = document.getElementById('usuDocumento');
+
+            // Permite únicamente dígitos enteros (0-9) en el campo de documento
+            if (inputDocumento) {
+                inputDocumento.addEventListener('input', () => {
+                    inputDocumento.value = inputDocumento.value.replace(/[^0-9]/g, '');
+                });
+            }
+
+            if (!formUsuario) return;
+
+            formUsuario.addEventListener('submit', (event) => {
+                if (inputDocumento) {
+                    inputDocumento.value = inputDocumento.value.replace(/[^0-9]/g, '');
+                }
+
+                if (!formUsuario.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                } else {
+                    // Aquí conectas tu lógica de guardado cuando todos los campos estén válidos
+                    event.preventDefault();
+                }
+                formUsuario.classList.add('was-validated');
+            }, false);
+        })();
+    </script>
 </body>
-<!-- Cierra el documento. -->
 </html>
