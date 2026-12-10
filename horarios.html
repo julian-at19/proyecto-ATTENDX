@@ -303,38 +303,50 @@
 
         <!-- Template for add-class popover -->
         <div id="class-popup-template" class="panel-nueva-clase">
-            <form id="add-class-form" class="needs-validation" novalidate>
-                <h2 class="h5 mb-3">Nueva clase</h2>
-                <!-- Course Name -->
+            <form id="add-class-form" action="horarios.html" method="get">
+                <h2 class="h5 mb-2">Nueva clase</h2>
+                <p class="small text-secondary mb-3">Los campos marcados con * son obligatorios.</p>
+
+                <!-- Nombre obligatorio -->
                 <div class="form-group">
-                    <input class="form-control" autocomplete="off" id="add-class-name" placeholder="Programacion..." type="text" required>
-                    <div class="invalid-feedback">Por favor incresar un nombre de clase</div>
+                    <label class="form-label fw-semibold" for="add-class-name">Nombre de la clase *</label>
+                    <input class="form-control" autocomplete="off" id="add-class-name"
+                           name="nombre_clase" placeholder="Ejemplo: Programación" type="text" required>
                 </div>
 
                 <!-- Course Days selectors -->
                 <div id="add-meeting-period-container">
                     <div class="meeting-period">
-                        <label class="form-label fw-semibold">Días</label>
-                        <div class="d-flex flex-wrap gap-1 mb-3">
-                            <input type="checkbox" class="btn-check" id="dia-lunes" autocomplete="off">
+                        <label class="form-label fw-semibold">Días * <small class="fw-normal text-secondary">(seleccione al menos uno)</small></label>
+                        <select class="form-select form-select-sm mb-2" name="dia_principal" aria-label="Día principal obligatorio" required>
+                            <option value="" selected disabled>Seleccione el día principal</option>
+                            <option value="lunes">Lunes</option>
+                            <option value="martes">Martes</option>
+                            <option value="miercoles">Miércoles</option>
+                            <option value="jueves">Jueves</option>
+                            <option value="viernes">Viernes</option>
+                        </select>
+                        <div class="d-flex flex-wrap gap-1 mb-2">
+                            <input type="checkbox" class="btn-check" id="dia-lunes" name="dia" value="lunes" autocomplete="off">
                             <label class="btn btn-outline-primary btn-sm" for="dia-lunes">Lun</label>
-                            <input type="checkbox" class="btn-check" id="dia-martes" autocomplete="off">
+                            <input type="checkbox" class="btn-check" id="dia-martes" name="dia" value="martes" autocomplete="off">
                             <label class="btn btn-outline-primary btn-sm" for="dia-martes">Mar</label>
-                            <input type="checkbox" class="btn-check" id="dia-miercoles" autocomplete="off">
+                            <input type="checkbox" class="btn-check" id="dia-miercoles" name="dia" value="miercoles" autocomplete="off">
                             <label class="btn btn-outline-primary btn-sm" for="dia-miercoles">Mié</label>
-                            <input type="checkbox" class="btn-check" id="dia-jueves" autocomplete="off">
+                            <input type="checkbox" class="btn-check" id="dia-jueves" name="dia" value="jueves" autocomplete="off">
                             <label class="btn btn-outline-primary btn-sm" for="dia-jueves">Jue</label>
-                            <input type="checkbox" class="btn-check" id="dia-viernes" autocomplete="off">
+                            <input type="checkbox" class="btn-check" id="dia-viernes" name="dia" value="viernes" autocomplete="off">
                             <label class="btn btn-outline-primary btn-sm" for="dia-viernes">Vie</label>
                         </div>
+                        <small class="text-secondary d-block mb-2">Debe seleccionar al menos un día para crear la clase.</small>
                         <div class="row g-2">
                             <div class="col-6">
-                                <label class="form-label" for="hora-inicio">Hora inicial</label>
-                                <input type="time" class="form-control" id="hora-inicio" required>
+                                <label class="form-label" for="hora-inicio">Hora inicial *</label>
+                                <input type="time" class="form-control" id="hora-inicio" name="hora_inicio" required>
                             </div>
                             <div class="col-6">
-                                <label class="form-label" for="hora-final">Hora final</label>
-                                <input type="time" class="form-control" id="hora-final" required>
+                                <label class="form-label" for="hora-final">Hora final *</label>
+                                <input type="time" class="form-control" id="hora-final" name="hora_final" required>
                             </div>
                         </div>
                     </div>
@@ -367,10 +379,9 @@
                 </div>
 
                 <!-- Configuración visual para añadir una clase; no guarda cambios -->
-                <div class="form-inline justify-content-between">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <button class="btn btn-outline-secondary" type="reset">Limpiar campos</button>
-                    <button class="btn btn-outline-primary toggle-options" type="button" style="display: none;">Más opciones</button>
-                    <button class="btn btn-outline-primary toggle-options" type="button">Ocultar opciones</button>
+                    <button class="btn btn-sena" type="submit"><i class="bi bi-check2-circle me-1"></i>Enviar clase</button>
                 </div>
             </form>
         </div>

@@ -199,6 +199,107 @@
     </section>
 </div>
 
+<section class="card modulo-agregar-nota mt-4" aria-labelledby="titulo-agregar-nota">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h2 class="h5 mb-1" id="titulo-agregar-nota"><i class="bi bi-journal-plus me-2"></i>Agregar nueva nota</h2>
+            <small class="text-secondary">Los campos marcados con * son obligatorios.</small>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <form action="notas.html" method="get">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-ficha">Ficha *</label>
+                    <select class="form-select" id="nota-ficha" name="ficha" required>
+                        <option value="" selected disabled>Seleccione una ficha</option>
+                        <option value="2873973">2873973 - Programación de Software</option>
+                        <option value="2873981">2873981 - Inglés Técnico</option>
+                        <option value="2873996">2873996 - Justicia y Paz</option>
+                        <option value="2874002">2874002 - Investigación Aplicada</option>
+                        <option value="2874015">2874015 - Base de Datos</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-aprendiz">Aprendiz *</label>
+                    <select class="form-select" id="nota-aprendiz" name="aprendiz" required>
+                        <option value="" selected disabled>Seleccione un aprendiz</option>
+                        <option>María Fernández</option>
+                        <option>Juan Pérez</option>
+                        <option>Valentina Ruiz</option>
+                        <option>Santiago López</option>
+                        <option>Camila Vargas</option>
+                        <option>Andrés Castillo</option>
+                        <option>Laura Martínez</option>
+                        <option>Daniel Gómez</option>
+                        <option>Nicolás Rojas</option>
+                        <option>Paula Herrera</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-instructor">Instructor *</label>
+                    <select class="form-select" id="nota-instructor" name="instructor" required>
+                        <option value="" selected disabled>Seleccione un instructor</option>
+                        <option>Carlos Mendoza</option>
+                        <option>Laura Rodríguez</option>
+                        <option>Andrés Gómez</option>
+                        <option>Mónica Torres</option>
+                        <option>Julián Ramírez</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-actividad">Actividad / resultado *</label>
+                    <input class="form-control" id="nota-actividad" name="actividad"
+                           type="text" placeholder="Ejemplo: Proyecto final" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="nota-actividad-uno">Actividad 1 *</label>
+                    <input class="form-control" id="nota-actividad-uno" name="actividad_uno"
+                           type="number" min="0" max="5" step="0.1" placeholder="0.0 - 5.0" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="nota-actividad-dos">Actividad 2 *</label>
+                    <input class="form-control" id="nota-actividad-dos" name="actividad_dos"
+                           type="number" min="0" max="5" step="0.1" placeholder="0.0 - 5.0" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="nota-proyecto">Proyecto *</label>
+                    <input class="form-control" id="nota-proyecto" name="proyecto"
+                           type="number" min="0" max="5" step="0.1" placeholder="0.0 - 5.0" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-periodo">Periodo académico *</label>
+                    <select class="form-select" id="nota-periodo" name="periodo" required>
+                        <option value="" selected disabled>Seleccione un periodo</option>
+                        <option>Primer trimestre</option>
+                        <option>Segundo trimestre</option>
+                        <option>Final</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-observacion">Observación</label>
+                    <input class="form-control" id="nota-observacion" name="observacion"
+                           type="text" maxlength="150" placeholder="Observación opcional">
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <button type="reset" class="btn btn-outline-secondary">Limpiar</button>
+                <button type="submit" class="btn btn-sena"><i class="bi bi-check2-circle me-1"></i>Enviar nota</button>
+            </div>
+        </form>
+    </div>
+</section>
+
 </main>
 </div>
 </body>

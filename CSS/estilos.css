@@ -376,6 +376,33 @@ body {
     border-radius: .4rem;
 }
 
+/* ---------- Formulario para agregar notas ---------- */
+.modulo-agregar-nota {
+    border: 1px solid #dee2e6;
+    border-radius: .75rem;
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+}
+
+.modulo-agregar-nota .card-header {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.modulo-agregar-nota .card-body {
+    padding: 1.25rem;
+}
+
+.modulo-agregar-nota .form-control,
+.modulo-agregar-nota .form-select {
+    border-radius: .5rem;
+}
+
+.modulo-agregar-nota .form-control:focus,
+.modulo-agregar-nota .form-select:focus {
+    border-color: var(--sena-verde);
+    box-shadow: 0 0 0 .25rem rgba(231, 186, 8, .25);
+}
+
 /* Contenido principal fuera del menú lateral */
 .contenido {
     position: relative;
