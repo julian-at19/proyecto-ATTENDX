@@ -211,6 +211,7 @@
                             <strong>Programación</strong>
                             <small>07:00 - 09:00</small>
                             <small>Ambiente 204</small>
+                            <a href="#editar-clase-programacion" class="btn btn-sm btn-sena mt-1"><i class="bi bi-pencil-square me-1"></i>Editar</a>
                         </div>
                     </div>
                     <div class="col cal-col" id="cal-col-tuesday">
@@ -218,6 +219,7 @@
                             <strong>Inglés</strong>
                             <small>10:00 - 12:00</small>
                             <small>Ambiente 108</small>
+                            <a href="#eliminar-clase-ingles" class="btn btn-sm btn-outline-danger mt-1"><i class="bi bi-trash me-1"></i>Eliminar</a>
                         </div>
                     </div>
                     <div class="col cal-col" id="cal-col-wednesday">
@@ -385,8 +387,73 @@
                 </div>
             </form>
         </div>
+                <section class="card modulo-editar-clase mt-4" id="editar-clase-programacion" aria-labelledby="titulo-editar-clase">
+                    <div class="card-header">
+                        <h2 class="h5 mb-1" id="titulo-editar-clase"><i class="bi bi-pencil-square me-2"></i>Editar clase: Programación</h2>
+                        <small class="text-secondary">Todos los campos son obligatorios para actualizar la clase.</small>
+                    </div>
+                    <div class="card-body">
+                        <form action="horarios.html" method="get">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="editar-clase-nombre">Nombre de la clase *</label>
+                                    <input class="form-control" id="editar-clase-nombre" name="nombre_clase" type="text" value="Programación" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="editar-clase-dia">Día *</label>
+                                    <select class="form-select" id="editar-clase-dia" name="dia" required>
+                                        <option value="lunes" selected>Lunes</option>
+                                        <option value="martes">Martes</option>
+                                        <option value="miercoles">Miércoles</option>
+                                        <option value="jueves">Jueves</option>
+                                        <option value="viernes">Viernes</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold" for="editar-clase-inicio">Hora inicial *</label>
+                                    <input class="form-control" id="editar-clase-inicio" name="hora_inicio" type="time" value="07:00" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold" for="editar-clase-final">Hora final *</label>
+                                    <input class="form-control" id="editar-clase-final" name="hora_final" type="time" value="09:00" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold" for="editar-clase-ubicacion">Ubicación *</label>
+                                    <input class="form-control" id="editar-clase-ubicacion" name="ubicacion" type="text" value="Ambiente 204" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="editar-clase-instructor">Instructor *</label>
+                                    <input class="form-control" id="editar-clase-instructor" name="instructor" type="text" value="Carlos Mendoza" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="editar-clase-notas">Notas *</label>
+                                    <input class="form-control" id="editar-clase-notas" name="notas" type="text" value="Clase teórico-práctica" required>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="reset" class="btn btn-outline-secondary">Restablecer</button>
+                                <button type="submit" class="btn btn-sena"><i class="bi bi-check2-circle me-1"></i>Guardar cambios</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="card modulo-eliminar-clase mt-4" id="eliminar-clase-ingles" aria-labelledby="titulo-eliminar-clase">
+                    <div class="card-header">
+                        <h2 class="h5 mb-1" id="titulo-eliminar-clase"><i class="bi bi-trash me-2"></i>Eliminar clase</h2>
+                    </div>
+                    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <strong>Inglés</strong>
+                            <p class="text-secondary mb-0">Martes · 10:00 - 12:00 · Ambiente 108</p>
+                        </div>
+                        <form action="horarios.html" method="get">
+                            <input type="hidden" name="eliminar_clase" value="ingles">
+                            <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Eliminar clase</button>
+                        </form>
+                    </div>
+                </section>
         </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

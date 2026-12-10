@@ -403,6 +403,56 @@ body {
     box-shadow: 0 0 0 .25rem rgba(231, 186, 8, .25);
 }
 
+/* Acciones de edición y eliminación de notas */
+.modulo-editar-nota,
+.modulo-eliminar-estudiante {
+    border: 1px solid #dee2e6;
+    border-radius: .75rem;
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+}
+
+.modulo-editar-nota .card-header,
+.modulo-eliminar-estudiante .card-header {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.modulo-eliminar-estudiante {
+    border-left: 4px solid #dc3545;
+}
+
+.modulo-editar-nota {
+    border-left: 4px solid var(--sena-verde);
+}
+
+/* ---------- Acciones de edición y eliminación de clases ---------- */
+.modulo-editar-clase,
+.modulo-eliminar-clase {
+    border: 1px solid #dee2e6;
+    border-radius: .75rem;
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+}
+
+.modulo-editar-clase {
+    border-left: 4px solid var(--sena-verde);
+}
+
+.modulo-eliminar-clase {
+    border-left: 4px solid #dc3545;
+}
+
+.modulo-editar-clase .card-header,
+.modulo-eliminar-clase .card-header {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.clase-calendario .btn {
+    width: fit-content;
+    font-size: .72rem;
+    padding: .2rem .45rem;
+}
+
 /* Contenido principal fuera del menú lateral */
 .contenido {
     position: relative;
