@@ -1,12 +1,41 @@
-<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reportes | ATTENDX</title>
+    <meta name="description" content="Control de registro de asistencia de aprendices">
+    <title>Registro de asistencia | ATTENDX</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="css/estilos.css" rel="stylesheet">
+    <style>
+        .registro-tabla th,
+        .registro-tabla td {
+            vertical-align: middle;
+        }
+
+        .registro-tabla .form-select,
+        .registro-tabla .form-control {
+            min-width: 135px;
+        }
+
+        @media print {
+            .sidebar,
+            .navbar,
+            .acciones-pagina,
+            .filtros-registro,
+            .acciones-registro {
+                display: none !important;
+            }
+
+            .contenido {
+                margin: 0 !important;
+            }
+
+            main {
+                padding: 0 !important;
+            }
+        }
+    </style>
 </head>
 <body class="bg-body-tertiary">
     <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="menuLateral" aria-labelledby="tituloMenu">
@@ -23,9 +52,9 @@
                 <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="bi bi-person-circle me-2"></i>Usuarios</a></li>
                 <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-people me-2"></i>Aprendices</a></li>
                 <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-calendar-week me-2"></i>Horarios</a></li>
-                <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-qr-code-scan me-2"></i>Asistencia QR</a></li>
+                <li class="nav-item"><a href="registro.html" class="nav-link active" aria-current="page"><i class="bi bi-clipboard-check me-2"></i>Registro de asistencia</a></li>
                 <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-check-circle-fill me-2"></i>Justificaciones</a></li>
-                <li class="nav-item"><a href="reportes.html" class="nav-link active" aria-current="page"><i class="bi bi-file-bar-graph me-2"></i>Reportes</a></li>
+                <li class="nav-item"><a href="reportes.html" class="nav-link"><i class="bi bi-file-bar-graph me-2"></i>Reportes</a></li>
             </ul>
             <hr>
             <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-left me-1"></i>Cerrar sesión</a>
@@ -39,7 +68,7 @@
             </button>
             <span class="navbar-text fw-semibold d-none d-sm-inline">Panel de administración</span>
             <div class="dropdown ms-auto">
-                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="bi bi-person-circle fs-5"></i><span class="d-none d-md-inline">Administrador</span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow">
@@ -53,28 +82,50 @@
         <main class="p-3 p-md-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
                 <div>
-                    <h1 class="h3 mb-1">Reportes de asistencia</h1>
+                    <h1 class="h3 mb-1">Control de asistencia</h1>
+                    <p class="text-secondary mb-2">Registra la asistencia diaria de los aprendices de la ficha.</p>
                     <nav aria-label="Migas de pan">
                         <ol class="breadcrumb mb-0 small">
                             <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Reportes</li>
+                            <li class="breadcrumb-item active" aria-current="page">Registro de asistencia</li>
                         </ol>
                     </nav>
                 </div>
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 acciones-pagina">
                     <button type="button" class="btn btn-outline-secondary" id="btnImprimir"><i class="bi bi-printer me-1"></i>Imprimir</button>
-                    <button type="button" class="btn btn-sena" id="btnExportar"><i class="bi bi-download me-1"></i>Exportar CSV</button>
+                    <button type="button" class="btn btn-sena" id="btnGuardar"><i class="bi bi-floppy me-1"></i>Guardar asistencia</button>
                 </div>
             </div>
 
-            <div id="alertaReporte" class="alert d-none" role="status" aria-live="polite"></div>
+            <div id="mensajeEstado" class="alert d-none" role="status" aria-live="polite"></div>
 
-            <section class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4" aria-label="Indicadores de asistencia">
+            <section class="card border-0 shadow-sm mb-4" aria-labelledby="tituloDatosJornada">
+                <div class="card-body">
+                    <h2 class="h5 mb-3" id="tituloDatosJornada">Datos de la jornada</h2>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label for="fechaJornada" class="form-label">Fecha</label>
+                            <input type="date" class="form-control" id="fechaJornada" required>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label for="fichaJornada" class="form-label">Ficha</label>
+                            <input type="text" class="form-control" id="fichaJornada" value="2828473 - ADSO (ejemplo)" readonly>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label for="instructorJornada" class="form-label">Instructor</label>
+                            <input type="text" class="form-control" id="instructorJornada" value="Instructor de formación (ejemplo)" readonly>
+                        </div>
+                    </div>
+                    <p class="small text-secondary mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Datos y aprendices ficticios para demostración. Los cambios se guardan en este navegador, no en un servidor.</p>
+                </div>
+            </section>
+
+            <section class="row row-cols-2 row-cols-xl-5 g-3 mb-4" aria-label="Resumen de asistencia">
                 <div class="col">
                     <article class="card tarjeta-kpi shadow-sm h-100">
                         <div class="card-body d-flex align-items-center gap-3">
                             <div class="icono-kpi bg-primary-subtle text-primary"><i class="bi bi-people"></i></div>
-                            <div><p class="text-secondary small mb-0">Aprendices</p><h2 class="h4 mb-0" id="totalAprendices">0</h2></div>
+                            <div><p class="text-secondary small mb-0">Aprendices</p><h2 class="h4 mb-0" id="totalAprendices">24</h2></div>
                         </div>
                     </article>
                 </div>
@@ -98,7 +149,15 @@
                     <article class="card tarjeta-kpi shadow-sm h-100">
                         <div class="card-body d-flex align-items-center gap-3">
                             <div class="icono-kpi bg-danger-subtle text-danger"><i class="bi bi-person-x"></i></div>
-                            <div><p class="text-secondary small mb-0">Ausencias</p><h2 class="h4 mb-0" id="totalAusencias">0</h2></div>
+                            <div><p class="text-secondary small mb-0">Ausentes</p><h2 class="h4 mb-0" id="totalAusencias">0</h2></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card tarjeta-kpi shadow-sm h-100">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="icono-kpi bg-info-subtle text-info-emphasis"><i class="bi bi-file-earmark-check"></i></div>
+                            <div><p class="text-secondary small mb-0">Justificados</p><h2 class="h4 mb-0" id="totalJustificados">0</h2></div>
                         </div>
                     </article>
                 </div>
@@ -106,65 +165,269 @@
 
             <section class="card border-0 shadow-sm">
                 <div class="card-body">
-                    <h2 class="h5 mb-3">Detalle de asistencia</h2>
-                    <form class="row g-2 mb-3" id="formFiltros">
-                        <div class="col-12 col-lg-3">
-                            <label for="buscar" class="visually-hidden">Buscar</label>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="h5 mb-1">Lista de aprendices</h2>
+                            <p class="text-secondary small mb-0">Marca el estado y la hora de ingreso para cada persona.</p>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-sm acciones-registro" id="btnRestablecer">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i>Restablecer ejemplo
+                        </button>
+                    </div>
+                    <div class="row g-2 mb-3 filtros-registro">
+                        <div class="col-12 col-md-6">
+                            <label for="buscarAprendiz" class="visually-hidden">Buscar aprendiz</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="bi bi-search"></i></span>
-                                <input type="search" class="form-control" id="buscar" placeholder="Nombre o documento">
+                                <input type="search" class="form-control" id="buscarAprendiz" placeholder="Buscar por nombre o documento">
                             </div>
                         </div>
-                        <div class="col-6 col-lg-2">
-                            <label for="fechaDesde" class="visually-hidden">Desde</label>
-                            <input type="date" class="form-control" id="fechaDesde" aria-label="Fecha desde">
-                        </div>
-                        <div class="col-6 col-lg-2">
-                            <label for="fechaHasta" class="visually-hidden">Hasta</label>
-                            <input type="date" class="form-control" id="fechaHasta" aria-label="Fecha hasta">
-                        </div>
-                        <div class="col-6 col-lg-2">
-                            <label for="filtroFicha" class="visually-hidden">Ficha</label>
-                            <select class="form-select" id="filtroFicha"><option value="">Todas las fichas</option></select>
-                        </div>
-                        <div class="col-6 col-lg-2">
-                            <label for="filtroEstado" class="visually-hidden">Estado</label>
+                        <div class="col-12 col-md-4">
+                            <label for="filtroEstado" class="visually-hidden">Filtrar por estado</label>
                             <select class="form-select" id="filtroEstado">
                                 <option value="">Todos los estados</option>
-                                <option>A tiempo</option>
-                                <option>Tardanza</option>
-                                <option>Ausente</option>
-                                <option>Justificado</option>
+                                <option value="A tiempo">A tiempo</option>
+                                <option value="Tardanza">Tardanza</option>
+                                <option value="Ausente">Ausente</option>
+                                <option value="Justificado">Justificado</option>
                             </select>
                         </div>
-                        <div class="col-12 col-lg-1">
-                            <button type="reset" class="btn btn-outline-secondary w-100" title="Limpiar filtros">
-                                <i class="bi bi-x-lg"></i><span class="visually-hidden">Limpiar</span>
+                        <div class="col-12 col-md-2">
+                            <button type="button" class="btn btn-outline-secondary w-100" id="btnLimpiarFiltros">
+                                <i class="bi bi-x-lg me-1"></i>Limpiar
                             </button>
                         </div>
-                    </form>
+                    </div>
 
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0">
+                        <table class="table table-hover registro-tabla mb-0">
+                            <caption class="visually-hidden">Registro diario de asistencia para 24 aprendices de ejemplo</caption>
                             <thead class="table-light">
                                 <tr>
+                                    <th scope="col">#</th>
                                     <th scope="col">Aprendiz</th>
                                     <th scope="col">Documento</th>
-                                    <th scope="col">Ficha</th>
-                                    <th scope="col">Fecha</th>
-                                    <th scope="col">Entrada</th>
                                     <th scope="col">Estado</th>
-                                    <th scope="col">Registro</th>
+                                    <th scope="col">Hora de entrada</th>
                                 </tr>
                             </thead>
-                            <tbody id="tablaReportes"></tbody>
+                            <tbody id="tablaAprendices"></tbody>
                         </table>
                     </div>
-                    <p class="small text-secondary mt-3 mb-0" id="resumenReporte" aria-live="polite"></p>
+                    <p class="small text-secondary mt-3 mb-0" id="resumenLista" aria-live="polite"></p>
                 </div>
             </section>
         </main>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const aprendices = [
+            { nombre: "Valentina Rojas Gómez", documento: "100000001", estado: "A tiempo", entrada: "06:52" },
+            { nombre: "Juan David Martínez López", documento: "100000002", estado: "A tiempo", entrada: "06:55" },
+            { nombre: "Mariana Torres Castillo", documento: "100000003", estado: "A tiempo", entrada: "06:57" },
+            { nombre: "Samuel Herrera Díaz", documento: "100000004", estado: "A tiempo", entrada: "06:58" },
+            { nombre: "Isabella Ramírez Cruz", documento: "100000005", estado: "A tiempo", entrada: "06:59" },
+            { nombre: "Andrés Felipe Castro Mora", documento: "100000006", estado: "A tiempo", entrada: "07:00" },
+            { nombre: "Camila Vargas Jiménez", documento: "100000007", estado: "A tiempo", entrada: "06:54" },
+            { nombre: "Nicolás Ospina Reyes", documento: "100000008", estado: "A tiempo", entrada: "06:56" },
+            { nombre: "Sara Cárdenas Ruiz", documento: "100000009", estado: "A tiempo", entrada: "06:58" },
+            { nombre: "Mateo Sánchez Pardo", documento: "100000010", estado: "A tiempo", entrada: "06:59" },
+            { nombre: "Luciana Pérez Silva", documento: "100000011", estado: "A tiempo", entrada: "06:53" },
+            { nombre: "Daniela Moreno Gil", documento: "100000012", estado: "A tiempo", entrada: "06:57" },
+            { nombre: "Sebastián Álvarez León", documento: "100000013", estado: "A tiempo", entrada: "06:59" },
+            { nombre: "Gabriela Mendoza Ortiz", documento: "100000014", estado: "A tiempo", entrada: "06:56" },
+            { nombre: "Tomás Cifuentes Lara", documento: "100000015", estado: "Tardanza", entrada: "07:12" },
+            { nombre: "Salomé Pineda Hoyos", documento: "100000016", estado: "Tardanza", entrada: "07:18" },
+            { nombre: "Jerónimo Arias Franco", documento: "100000017", estado: "Tardanza", entrada: "07:09" },
+            { nombre: "Antonia Beltrán Cano", documento: "100000018", estado: "Tardanza", entrada: "07:25" },
+            { nombre: "Miguel Ángel Lozano Páez", documento: "100000019", estado: "Ausente", entrada: "" },
+            { nombre: "Paula Andrea Suárez Navas", documento: "100000020", estado: "Ausente", entrada: "" },
+            { nombre: "Felipe Duque Salazar", documento: "100000021", estado: "Ausente", entrada: "" },
+            { nombre: "Luisa Fernanda Gallego Marín", documento: "100000022", estado: "Ausente", entrada: "" },
+            { nombre: "Gabriel Osorio Muñoz", documento: "100000023", estado: "Justificado", entrada: "" },
+            { nombre: "Renata Valencia Correa", documento: "100000024", estado: "Justificado", entrada: "" }
+        ];
+
+        const estados = ["A tiempo", "Tardanza", "Ausente", "Justificado"];
+        const tabla = document.getElementById("tablaAprendices");
+        const fechaJornada = document.getElementById("fechaJornada");
+        const mensajeEstado = document.getElementById("mensajeEstado");
+        const claveAlmacenamiento = "attendx-registro-asistencia";
+
+        function obtenerFechaLocal() {
+            const ahora = new Date();
+            const zonaLocal = new Date(ahora.getTime() - ahora.getTimezoneOffset() * 60000);
+            return zonaLocal.toISOString().slice(0, 10);
+        }
+
+        function mostrarMensaje(texto, tipo) {
+            mensajeEstado.textContent = texto;
+            mensajeEstado.className = "alert alert-" + tipo;
+        }
+
+        function obtenerRegistros() {
+            return Array.from(tabla.querySelectorAll("tr")).map((fila) => ({
+                documento: fila.dataset.documento,
+                estado: fila.querySelector(".estado-aprendiz").value,
+                entrada: fila.querySelector(".hora-entrada").value
+            }));
+        }
+
+        function actualizarResumen() {
+            const registros = obtenerRegistros();
+            document.getElementById("totalAprendices").textContent = registros.length;
+            document.getElementById("totalATiempo").textContent = registros.filter((registro) => registro.estado === "A tiempo").length;
+            document.getElementById("totalTardanzas").textContent = registros.filter((registro) => registro.estado === "Tardanza").length;
+            document.getElementById("totalAusencias").textContent = registros.filter((registro) => registro.estado === "Ausente").length;
+            document.getElementById("totalJustificados").textContent = registros.filter((registro) => registro.estado === "Justificado").length;
+            aplicarFiltros();
+        }
+
+        function aplicarFiltros() {
+            const busqueda = document.getElementById("buscarAprendiz").value.trim().toLocaleLowerCase("es");
+            const estadoFiltrado = document.getElementById("filtroEstado").value;
+            let visibles = 0;
+
+            tabla.querySelectorAll("tr").forEach((fila) => {
+                const coincideTexto = fila.dataset.busqueda.includes(busqueda);
+                const coincideEstado = !estadoFiltrado || fila.querySelector(".estado-aprendiz").value === estadoFiltrado;
+                fila.hidden = !(coincideTexto && coincideEstado);
+                if (!fila.hidden) visibles += 1;
+            });
+
+            document.getElementById("resumenLista").textContent =
+                "Mostrando " + visibles + " de " + aprendices.length + " aprendices. Los indicadores corresponden a toda la ficha.";
+        }
+
+        function crearFila(aprendiz, indice) {
+            const fila = document.createElement("tr");
+            fila.dataset.documento = aprendiz.documento;
+            fila.dataset.busqueda = (aprendiz.nombre + " " + aprendiz.documento).toLocaleLowerCase("es");
+
+            const celdaNumero = document.createElement("th");
+            celdaNumero.scope = "row";
+            celdaNumero.textContent = String(indice + 1);
+            fila.appendChild(celdaNumero);
+
+            const celdaNombre = document.createElement("td");
+            celdaNombre.textContent = aprendiz.nombre;
+            fila.appendChild(celdaNombre);
+
+            const celdaDocumento = document.createElement("td");
+            celdaDocumento.textContent = aprendiz.documento;
+            fila.appendChild(celdaDocumento);
+
+            const celdaEstado = document.createElement("td");
+            const selectorEstado = document.createElement("select");
+            selectorEstado.className = "form-select form-select-sm estado-aprendiz";
+            selectorEstado.setAttribute("aria-label", "Estado de asistencia de " + aprendiz.nombre);
+            estados.forEach((estado) => {
+                const opcion = document.createElement("option");
+                opcion.value = estado;
+                opcion.textContent = estado;
+                selectorEstado.appendChild(opcion);
+            });
+            selectorEstado.value = aprendiz.estado;
+            celdaEstado.appendChild(selectorEstado);
+            fila.appendChild(celdaEstado);
+
+            const celdaEntrada = document.createElement("td");
+            const campoEntrada = document.createElement("input");
+            campoEntrada.type = "time";
+            campoEntrada.className = "form-control form-control-sm hora-entrada";
+            campoEntrada.value = aprendiz.entrada;
+            campoEntrada.setAttribute("aria-label", "Hora de entrada de " + aprendiz.nombre);
+            celdaEntrada.appendChild(campoEntrada);
+            fila.appendChild(celdaEntrada);
+
+            tabla.appendChild(fila);
+        }
+
+        function actualizarHoraSegunEstado(fila) {
+            const estado = fila.querySelector(".estado-aprendiz").value;
+            const campoHora = fila.querySelector(".hora-entrada");
+            const sinHora = estado === "Ausente" || estado === "Justificado";
+            campoHora.disabled = sinHora;
+            if (sinHora) {
+                campoHora.value = "";
+            } else if (!campoHora.value) {
+                campoHora.value = estado === "Tardanza" ? "07:15" : "07:00";
+            }
+        }
+
+        function cargarRegistro(fecha) {
+            tabla.replaceChildren();
+            let registros = aprendices.map((aprendiz) => ({ ...aprendiz }));
+
+            try {
+                const guardados = JSON.parse(localStorage.getItem(claveAlmacenamiento) || "{}");
+                if (Array.isArray(guardados[fecha]) && guardados[fecha].length === aprendices.length) {
+                    const porDocumento = new Map(guardados[fecha].map((registro) => [registro.documento, registro]));
+                    registros = aprendices.map((aprendiz) => {
+                        const guardado = porDocumento.get(aprendiz.documento);
+                        return guardado && estados.includes(guardado.estado)
+                            ? { ...aprendiz, estado: guardado.estado, entrada: guardado.entrada || "" }
+                            : { ...aprendiz };
+                    });
+                }
+            } catch (error) {
+                mostrarMensaje("No se pudo leer el registro guardado en este navegador. Se muestran los datos de ejemplo.", "warning");
+            }
+
+            registros.forEach((aprendiz, indice) => crearFila(aprendiz, indice));
+            tabla.querySelectorAll("tr").forEach(actualizarHoraSegunEstado);
+            actualizarResumen();
+        }
+
+        document.getElementById("btnGuardar").addEventListener("click", () => {
+            if (!fechaJornada.value) {
+                mostrarMensaje("Selecciona la fecha de la jornada antes de guardar.", "warning");
+                fechaJornada.focus();
+                return;
+            }
+
+            try {
+                const guardados = JSON.parse(localStorage.getItem(claveAlmacenamiento) || "{}");
+                guardados[fechaJornada.value] = obtenerRegistros();
+                localStorage.setItem(claveAlmacenamiento, JSON.stringify(guardados));
+                mostrarMensaje("Asistencia guardada en este navegador para el " + fechaJornada.value + ".", "success");
+            } catch (error) {
+                mostrarMensaje("No fue posible guardar la asistencia. Verifica que el navegador permita el almacenamiento local.", "danger");
+            }
+        });
+
+        document.getElementById("btnImprimir").addEventListener("click", () => window.print());
+        document.getElementById("btnRestablecer").addEventListener("click", () => {
+            try {
+                const guardados = JSON.parse(localStorage.getItem(claveAlmacenamiento) || "{}");
+                delete guardados[fechaJornada.value];
+                localStorage.setItem(claveAlmacenamiento, JSON.stringify(guardados));
+            } catch (error) {
+                mostrarMensaje("No fue posible borrar el registro guardado para esta fecha.", "danger");
+                return;
+            }
+            cargarRegistro(fechaJornada.value);
+            mostrarMensaje("Se restauraron los datos de ejemplo para esta fecha.", "info");
+        });
+        document.getElementById("btnLimpiarFiltros").addEventListener("click", () => {
+            document.getElementById("buscarAprendiz").value = "";
+            document.getElementById("filtroEstado").value = "";
+            aplicarFiltros();
+        });
+        document.getElementById("buscarAprendiz").addEventListener("input", aplicarFiltros);
+        document.getElementById("filtroEstado").addEventListener("change", aplicarFiltros);
+        fechaJornada.addEventListener("change", () => cargarRegistro(fechaJornada.value));
+        tabla.addEventListener("change", (evento) => {
+            if (evento.target.matches(".estado-aprendiz")) {
+                actualizarHoraSegunEstado(evento.target.closest("tr"));
+            }
+            actualizarResumen();
+        });
+
+        fechaJornada.value = obtenerFechaLocal();
+        cargarRegistro(fechaJornada.value);
+    </script>
 </body>
 </html>
+
