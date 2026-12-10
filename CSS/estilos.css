@@ -459,3 +459,148 @@ main.p-3.p-md-4 {
     background: #e8f5df;
     color: #214a16;
 }
+
+/* ---------- Gestión de notas ---------- */
+.notas-maestro-detalle {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 70%);
+    gap: 1rem;
+    align-items: start;
+}
+
+.lista-fichas,
+.detalle-ficha {
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: .75rem;
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+}
+
+.lista-fichas {
+    overflow: hidden;
+}
+
+.lista-fichas-header {
+    padding: 1rem;
+    border-bottom: 1px solid #dee2e6;
+    background: #f8f9fa;
+}
+
+.item-ficha {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    padding: .9rem 1rem;
+    color: #212529;
+    text-decoration: none;
+    border-bottom: 1px solid #e9ecef;
+    border-left: 4px solid transparent;
+}
+
+.item-ficha:last-child {
+    border-bottom: 0;
+}
+
+.item-ficha:hover {
+    background: #f8f9fa;
+    color: #212529;
+}
+
+.item-ficha.activo {
+    border-left-color: var(--sena-verde);
+    background: rgba(231, 186, 8, .12);
+}
+
+.item-ficha-ficha,
+.detalle-ficha-etiqueta {
+    color: #6c757d;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.detalle-ficha {
+    overflow: hidden;
+}
+
+.detalle-ficha-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.detalle-ficha-etiqueta {
+    display: inline-block;
+    margin-bottom: .25rem;
+    color: var(--sena-verde-oscuro);
+}
+
+.asignacion-instructor {
+    width: 260px;
+    max-width: 100%;
+}
+
+.tabla-notas-contenedor {
+    overflow-x: auto;
+}
+
+.tabla-notas {
+    min-width: 760px;
+}
+
+.tabla-notas thead th {
+    background: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap;
+}
+
+.estado-nota {
+    display: inline-block;
+    min-width: 92px;
+    padding: .32rem .55rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.estado-nota.aprobado {
+    color: #1e5e18;
+    background: #dff0d8;
+}
+
+.estado-nota.no-aprobado {
+    color: #842029;
+    background: #f8d7da;
+}
+
+@media (max-width: 991.98px) {
+    .notas-maestro-detalle {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-fichas {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lista-fichas-header {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .detalle-ficha-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .asignacion-instructor {
+        width: 100%;
+    }
+
+    .lista-fichas {
+        grid-template-columns: 1fr;
+    }
+}

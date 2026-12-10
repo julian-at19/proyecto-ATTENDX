@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horario | AttendX</title>
+    <title>Notas | AttendX</title>
     <!-- CSS de Bootstrap 5.3.3 desde URL predeterminada-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!--libreria de iconos de Bootstrap-->
@@ -47,7 +47,7 @@
                 <!--Modulo "RESULTADOS"-->
                 <li class="nav-item"><a href="" class="nav-link"><i class="bi bi-clipboard-check me-2"></i>Resultados</a></li>
                 <!--Modulo "NOTAS"-->
-                <li class="nav-item"><a href="notas.html" class="nav-link active" aria-current="page"><i class="bi feather me-2"></i>Notas</a></li>
+                <li class="nav-item"><a href="notas.html" class="nav-link active" aria-current="page"><i class="bi bi-feather me-2"></i>Notas</a></li>
                 <!--Modulo "REPORTES"-->
                 <li class="nav-item"><a href="" class="nav-link"><i class="bi bi-file-bar-graph me-2"></i>Reportes</a></li>
             </ul>
@@ -103,69 +103,104 @@
             <!--relleno 3 en celular y 4 desde tablet-->
             <main class="p-3 p-md-4">
 <!-- INICIO CONTENIDO -->
-            <!-- Encabezado del módulo -->
-            <!-- Flexbox con salto de línea en celular. -->
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
-        <h1 class="h3 mb-1">Gestión de Notas</h1>
-
+        <h1 class="h3 mb-1">Gestión de notas e instructores</h1>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0 small">
-                <li class="breadcrumb-item">
-                    <a href="dashboard.html">Dashboard</a>
-                </li>
-                <li class="breadcrumb-item active" aria-current="page">
-                    Notas
-                </li>
+                <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Notas</li>
             </ol>
         </nav>
     </div>
 </div>
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <div class="form-inline editSchedule">
-        <i id="editScheduleOptionCreate"
-           class="editScheduleOption fa fa-calendar fa-regular tip"
-           aria-hidden="true"
-           onclick="addNewSchedule();">
-            <span>Nuevo</span>
-        </i>
 
-        <i id="editScheduleOptionRename"
-           class="editScheduleOption fa fa-pencil tip"
-           aria-hidden="true"
-           onclick="renameSchedule();">
-            <span>Renombrar</span>
-        </i>
+<div class="notas-maestro-detalle">
+    <aside class="lista-fichas" aria-label="Fichas disponibles">
+        <div class="lista-fichas-header">
+            <h2 class="h5 mb-1">Fichas y cursos</h2>
+            <small>Asignación actual de instructores</small>
+        </div>
 
-        <i id="editScheduleOptionDuplicate"
-           class="editScheduleOption fa fa-clone tip"
-           aria-hidden="true"
-           onclick="copySchedule();">
-            <span>Duplicar</span>
-        </i>
+        <a href="#detalle-ficha" class="item-ficha activo" aria-current="true">
+            <span class="item-ficha-ficha">Ficha 2873973</span>
+            <strong>Programación de Software</strong>
+            <span><i class="bi bi-person me-1"></i>Carlos Mendoza</span>
+        </a>
+        <a href="#detalle-ficha" class="item-ficha">
+            <span class="item-ficha-ficha">Ficha 2873981</span>
+            <strong>Inglés Técnico</strong>
+            <span><i class="bi bi-person me-1"></i>Laura Rodríguez</span>
+        </a>
+        <a href="#detalle-ficha" class="item-ficha">
+            <span class="item-ficha-ficha">Ficha 2873996</span>
+            <strong>Justicia y Paz</strong>
+            <span><i class="bi bi-person me-1"></i>Andrés Gómez</span>
+        </a>
+        <a href="#detalle-ficha" class="item-ficha">
+            <span class="item-ficha-ficha">Ficha 2874002</span>
+            <strong>Investigación Aplicada</strong>
+            <span><i class="bi bi-person me-1"></i>Mónica Torres</span>
+        </a>
+        <a href="#detalle-ficha" class="item-ficha">
+            <span class="item-ficha-ficha">Ficha 2874015</span>
+            <strong>Base de Datos</strong>
+            <span><i class="bi bi-person me-1"></i>Julián Ramírez</span>
+        </a>
+    </aside>
 
-        <i id="editScheduleOptionExportSchedule"
-           class="editScheduleOption fa fa-image tip"
-           aria-hidden="true"
-           onclick="saveImage();">
-            <span>Guardar</span>
-        </i>
+    <section class="detalle-ficha" id="detalle-ficha">
+        <header class="detalle-ficha-header">
+            <div>
+                <span class="detalle-ficha-etiqueta">Ficha 2873973</span>
+                <h2 class="h4 mb-1">Programación de Software</h2>
+                <p class="text-secondary mb-0">10 aprendices registrados</p>
+            </div>
+            <div class="asignacion-instructor">
+                <label class="form-label fw-semibold" for="instructor-ficha">Instructor asignado</label>
+                <select class="form-select" id="instructor-ficha">
+                    <option selected>Carlos Mendoza</option>
+                    <option>Laura Rodríguez</option>
+                    <option>Andrés Gómez</option>
+                    <option>Mónica Torres</option>
+                    <option>Julián Ramírez</option>
+                </select>
+            </div>
+        </header>
 
-        <i id="editScheduleOptionPrint"
-           class="editScheduleOption fa fa-print tip"
-           aria-hidden="true">
-            <span>Imprimir</span>
-        </i>
-
-        <i id="editScheduleOptionCalendar"
-           class="editScheduleOption fa fa-share-square-o tip"
-           aria-hidden="true">
-            <span>Exportar</span>
-        </i>
-    </div>
-
-    <div id="add-class-btn">
-        <span id="plusNextToAddClass">+</span> Nueva Nota
-    </div>
+        <div class="tabla-notas-contenedor">
+            <table class="table table-hover align-middle mb-0 tabla-notas">
+                <thead>
+                    <tr>
+                        <th>Aprendiz</th>
+                        <th>Documento</th>
+                        <th class="text-center">Actividad 1</th>
+                        <th class="text-center">Actividad 2</th>
+                        <th class="text-center">Proyecto</th>
+                        <th class="text-center">Promedio</th>
+                        <th class="text-center">Estado</th>
+                        <th class="text-center">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>María Fernández</strong></td><td>1023456789</td><td class="text-center">4.5</td><td class="text-center">4.2</td><td class="text-center">4.7</td><td class="text-center fw-bold">4.5</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><button type="button" class="btn btn-sm btn-outline-secondary">Ver</button></td></tr>
+                    <tr><td><strong>Juan Pérez</strong></td><td>1034567890</td><td class="text-center">3.8</td><td class="text-center">4.0</td><td class="text-center">3.9</td><td class="text-center fw-bold">3.9</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><button type="button" class="btn btn-sm btn-outline-secondary">Ver</button></td></tr>
+                    <tr><td><strong>Valentina Ruiz</strong></td><td>1045678901</td><td class="text-center">4.8</td><td class="text-center">4.6</td><td class="text-center">4.9</td><td class="text-center fw-bold">4.8</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><button type="button" class="btn btn-sm btn-outline-secondary">Ver</button></td></tr>
+                    <tr><td><strong>Santiago López</strong></td><td>1056789012</td><td class="text-center">2.9</td><td class="text-center">3.1</td><td class="text-center">3.0</td><td class="text-center fw-bold">3.0</td><td class="text-center"><span class="estado-nota no-aprobado">No aprobado</span></td><td class="text-center"><button type="button" class="btn btn-sm btn-outline-secondary">Ver</button></td></tr>
+                    <tr><td><strong>Camila Vargas</strong></td><td>1067890123</td><td class="text-center">4.1</td><td class="text-center">3.7</td><td class="text-center">4.2</td><td class="text-center fw-bold">4.0</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><button type="button" class="btn btn-sm btn-outline-secondary">Ver</button></td></tr>
+                    <tr><td><strong>Andrés Castillo</strong></td><td>1078901234</td><td class="text-center">3.5</td><td class="text-center">3.9</td><td class="text-center">3.8</td><td class="text-center fw-bold">3.7</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><button type="button" class="btn btn-sm btn-outline-secondary">Ver</button></td></tr>
+                    <tr><td><strong>Laura Martínez</strong></td><td>1089012345</td><td class="text-center">2.5</td><td class="text-center">2.8</td><td class="text-center">3.0</td><td class="text-center fw-bold">2.8</td><td class="text-center"><span class="estado-nota no-aprobado">No aprobado</span></td><td class="text-center"><button type="button" class="btn btn-sm btn-outline-secondary">Ver</button></td></tr>
+                    <tr><td><strong>Daniel Gómez</strong></td><td>1090123456</td><td class="text-center">4.3</td><td class="text-center">4.5</td><td class="text-center">4.4</td><td class="text-center fw-bold">4.4</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><button type="button" class="btn btn-sm btn-outline-secondary">Ver</button></td></tr>
+                    <tr><td><strong>Nicolás Rojas</strong></td><td>1101234567</td><td class="text-center">3.2</td><td class="text-center">2.9</td><td class="text-center">3.4</td><td class="text-center fw-bold">3.2</td><td class="text-center"><span class="estado-nota no-aprobado">No aprobado</span></td><td class="text-center"><button type="button" class="btn btn-sm btn-outline-secondary">Ver</button></td></tr>
+                    <tr><td><strong>Paula Herrera</strong></td><td>1112345678</td><td class="text-center">4.6</td><td class="text-center">4.4</td><td class="text-center">4.5</td><td class="text-center fw-bold">4.5</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><button type="button" class="btn btn-sm btn-outline-secondary">Ver</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 </div>
+
+</main>
+</div>
+</body>
+</html>
 
