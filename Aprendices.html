@@ -1,107 +1,64 @@
-<!DOCTYPE html> <!-- Documento HTML5. -->
-<!-- Raíz en español. -->
+<!DOCTYPE html>
 <html lang="es">
-<!-- Abre la cabecera. -->
 <head>
-    <!-- Codificación UTF-8. -->
     <meta charset="UTF-8">
-    <!-- Diseño adaptable. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Título de la pestaña. Cambia en cada módulo. -->
-    <title>Aprendices | Attendx</title>
-    <!-- CSS de Bootstrap. -->
+    <title>Aprendices | ATTENDX</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Íconos. -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- Nuestros estilos (después de Bootstrap). -->
     <link href="css/estilos.css" rel="stylesheet">
-<!-- Cierra la cabecera. -->
 </head>
-<!-- Fondo gris muy claro para que las tarjetas blancas resalten. -->
 <body class="bg-body-tertiary">
 
-    <!-- ===================== MENÚ LATERAL ===================== -->
-    <!-- offcanvas-lg: en pantallas menores a lg es un panel oculto que se desliza; desde lg se muestra normal. offcanvas-start lo hace salir por la izquierda. sidebar es nuestra clase. El id lo usa el botón que lo abre. -->
+    <!-- MENÚ LATERAL -->
     <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="menuLateral" aria-labelledby="tituloMenu">
-        <!-- Encabezado del panel; Bootstrap solo lo muestra en celular. -->
         <div class="offcanvas-header border-bottom border-secondary">
-            <!-- Nombre del sistema en el panel móvil. -->
-            <h5 class="offcanvas-title" id="tituloMenu"><i class="bi bi-shop me-2"></i>TiendaSENA</h5>
-            <!-- Botón “X” blanco que cierra el panel. data-bs-target indica cuál panel cerrar. -->
+            <h5 class="offcanvas-title" id="tituloMenu"><i class="bi bi-qr-code-scan me-2"></i>ATTENDX</h5>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
-        <!-- Cierra el encabezado móvil. -->
         </div>
-        <!-- Cuerpo del menú: Flexbox en columna para apilar logo, enlaces y botón de salida. -->
         <div class="offcanvas-body d-flex flex-column p-3">
-            <!-- Logo que solo se ve en computador (d-none d-lg-flex): en celular ya está en el encabezado del panel. Al hacer clic vuelve al dashboard. -->
             <a href="dashboard.html" class="d-none d-lg-flex align-items-center mb-3 text-white text-decoration-none fs-5 fw-bold">
-                <!-- Ícono verde y nombre. -->
-                <i class="bi bi-shop me-2 text-sena"></i> Attendx
-            <!-- Cierra el logo. -->
+                <i class="bi bi-qr-code-scan me-2 text-sena"></i> ATTENDX
             </a>
-            <!-- Lista de navegación en columna (flex-column). nav-pills da forma de “píldora” al enlace activo. mb-auto empuja lo que sigue hasta el fondo. -->
             <ul class="nav nav-pills flex-column mb-auto">
-                <!-- Enlace al dashboard. active lo resalta en verde y aria-current="page" avisa a los lectores de pantalla que es la página actual. **En cada módulo, el active pasa a su propio enlace.** -->
-                <li class="nav-item"><a href="Aprendices.html" class="nav-link active" aria-current="page"><i class="bi bi-mortarboard me-2"></i>Aprendices</a></li>
-                <!-- Enlace a categorías (clase 6). -->
-            <!-- Cierra la lista de navegación. -->
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-house me-2"></i>Inicio</a></li>
+                <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="bi bi-people me-2"></i>Usuarios</a></li>
+                <li class="nav-item"><a href="aprendices.html" class="nav-link active" aria-current="page">⮞ <i class="bi bi-backpack3 me-2"></i>Aprendices</a></li>
+                <li class="nav-item"><a href="fichas.html" class="nav-link"><i class="bi bi-journals me-2"></i>Fichas</a></li>
+                <li class="nav-item"><a href="horarios.html" class="nav-link"><i class="bi bi-calendar-week me-2"></i>Horarios</a></li>
+                <li class="nav-item"><a href="competencias.html" class="nav-link"><i class="bi bi-boxes me-2"></i>Competencias</a></li>
+                <li class="nav-item"><a href="asistencia-qr.html" class="nav-link"><i class="bi bi-qr-code me-2"></i>Asistencia QR</a></li>
+                <li class="nav-item"><a href="justificaciones.html" class="nav-link"><i class="bi bi-check2-all me-2"></i>Justificaciones</a></li>
+                <li class="nav-item"><a href="resultados.html" class="nav-link"><i class="bi bi-clipboard-check me-2"></i>Resultados</a></li>
+                <li class="nav-item"><a href="reportes.html" class="nav-link"><i class="bi bi-file-bar-graph me-2"></i>Reportes</a></li>
             </ul>
-            <!-- Línea divisoria. -->
             <hr>
-            <!-- Botón que vuelve al login (index.html): así “se cierra la sesión” en el prototipo. -->
             <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-left me-1"></i>Cerrar sesión</a>
-        <!-- Cierra el cuerpo del menú. -->
         </div>
-    <!-- Cierra el menú lateral. -->
     </aside>
 
-    <!-- ===================== ZONA DERECHA ===================== -->
-    <!-- Nuestra clase contenido aplica el margin-left en computador. -->
+    <!-- ZONA DERECHA -->
     <div class="contenido">
-
-        <!-- Barra superior -->
-        <!-- Barra blanca con borde inferior. sticky-top la deja pegada arriba al hacer scroll. -->
         <nav class="navbar bg-white border-bottom px-3 sticky-top">
-            <!-- Botón para abrir el menú en celular. d-lg-none lo oculta en computador (allá el menú siempre se ve). data-bs-toggle="offcanvas" + data-bs-target="#menuLateral" abren el panel. -->
             <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
-                <!-- Ícono de “hamburguesa”. -->
                 <i class="bi bi-list"></i>
-            <!-- Cierra el botón. -->
             </button>
-            <!-- Texto de la barra; se oculta en celulares muy pequeños (d-none d-sm-inline). -->
             <span class="navbar-text fw-semibold d-none d-sm-inline">Panel de administración</span>
-            <!-- Menú desplegable del usuario; ms-auto lo empuja a la derecha. -->
             <div class="dropdown ms-auto">
-                <!-- Botón que abre el desplegable. dropdown-toggle dibuja la flechita; data-bs-toggle="dropdown" lo hace funcionar. -->
                 <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <!-- Ícono de usuario. -->
                     <i class="bi bi-person-circle fs-5"></i>
-                    <!-- Nombre del usuario, visible desde tablet. -->
                     <span class="d-none d-md-inline">Admin SENA</span>
-                <!-- Cierra el botón. -->
                 </button>
-                <!-- Lista de opciones. dropdown-menu-end la alinea a la derecha para que no se salga de la pantalla. -->
                 <ul class="dropdown-menu dropdown-menu-end shadow">
-                    <!-- Encabezado no clicable dentro del menú. -->
                     <li><h6 class="dropdown-header">admin@sena.edu.co</h6></li>
-                    <!-- Opción del menú (pantalla aún no construida). -->
                     <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Mi perfil</a></li>
-                    <!-- Línea separadora. -->
                     <li><hr class="dropdown-divider"></li>
-                    <!-- Otra forma de salir, en rojo (text-danger). -->
                     <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-left me-2"></i>Cerrar sesión</a></li>
-                <!-- Cierra la lista. -->
                 </ul>
-            <!-- Cierra el desplegable. -->
             </div>
-        <!-- Cierra la barra superior. -->
         </nav>
 
-        <!-- Contenido de la página -->
-        <!-- Relleno 3 en celular y 4 desde tablet. -->
         <main class="p-3 p-md-4">
-<!-- INICIO CONTENIDO -->
-            <!-- Encabezado del módulo -->
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
                 <div>
                     <h1 class="h3 mb-1">Gestión de aprendices</h1>
@@ -112,35 +69,46 @@
                         </ol>
                     </nav>
                 </div>
-                <button type="button" class="btn btn-sena" data-bs-toggle="modal" data-bs-target="#modalAprendiz">
-                    <i class="bi bi-person-plus me-1"></i> Nuevo aprendiz
-                </button>
+                <div class="d-flex gap-2">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="btnExportarAprendices" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-download me-1"></i>Exportar
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="btnExportarAprendices">
+                            <li><h6 class="dropdown-header">Seleccione el formato</h6></li>
+                            <li><button type="button" class="dropdown-item btn-exportar-tabla" data-formato="xlsx" data-modulo="aprendices_attendx"><i class="bi bi-file-earmark-excel text-success me-2"></i>Excel (.XLSX)</button></li>
+                            <li><button type="button" class="dropdown-item btn-exportar-tabla" data-formato="csv" data-modulo="aprendices_attendx"><i class="bi bi-filetype-csv text-primary me-2"></i>Valores separados (.CSV)</button></li>
+                            <li><button type="button" class="dropdown-item btn-exportar-tabla" data-formato="pdf" data-modulo="aprendices_attendx"><i class="bi bi-file-earmark-pdf text-danger me-2"></i>Documento (.PDF)</button></li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn btn-sena" id="btnNuevoAprendiz" data-bs-toggle="modal" data-bs-target="#modalAprendiz">
+                        <i class="bi bi-person-plus me-1"></i>Nuevo aprendiz
+                    </button>
+                </div>
             </div>
 
-            <!-- Tarjeta con filtros y listado -->
+            <div id="alertaAprendices" class="alert d-none" role="alert"></div>
+
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
                     <form class="row g-2 mb-3" role="search">
-                        <div class="col-md-6">
+                        <div class="col-12 col-md-6">
                             <div class="input-group">
                                 <span class="input-group-text"><i class="bi bi-search"></i></span>
-                                <input type="search" class="form-control" placeholder="Buscar por nombre, documento o ficha..." aria-label="Buscar aprendiz">
+                                <input type="search" class="form-control" placeholder="Buscar por nombre, documento o correo..." aria-label="Buscar aprendiz">
                             </div>
                         </div>
-                        <div class="col-6 col-md-3">
-                            <select class="form-select" aria-label="Filtrar por programa">
-                                <option selected>Todos los programas</option>
-                                <option>Análisis y Desarrollo de Software</option>
-                                <option>Gestión Administrativa</option>
-                                <option>Contabilidad</option>
+                        <div class="col-6 col-md-4">
+                            <select class="form-select" aria-label="Filtrar por estado del aprendiz">
+                                <option value="" selected>Todos los estados</option>
+                                <option>Etapa electiva</option>
+                                <option>Etapa productiva</option>
+                                <option>Finalizado</option>
+                                <option>Aspirante</option>
                             </select>
                         </div>
-                        <div class="col-6 col-md-3">
-                            <select class="form-select" aria-label="Filtrar por estado">
-                                <option selected>Todos los estados</option>
-                                <option>Activo</option>
-                                <option>Inactivo</option>
-                            </select>
+                        <div class="col-6 col-md-2">
+                            <button type="reset" class="btn btn-outline-secondary w-100"><i class="bi bi-x-circle me-1"></i>Limpiar</button>
                         </div>
                     </form>
 
@@ -149,38 +117,350 @@
                             <thead class="table-light">
                                 <tr>
                                     <th scope="col">#</th>
-                                    <th scope="col">Aprendiz</th>
+                                    <th scope="col">Aprendiz y Correo</th>
                                     <th scope="col">Documento</th>
-                                    <th scope="col">Ficha</th>
-                                    <th scope="col">Programa de formación</th>
-                                    <th scope="col">Estado</th>
+                                    <th scope="col">Teléfono</th>
+                                    <th scope="col">Estado del aprendiz</th>
                                     <th scope="col" class="text-end">Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="cuerpoTablaAprendices">
                                 <tr>
                                     <td>1</td>
                                     <td>
                                         <div class="d-flex align-items-center gap-2">
-                                            <span class="avatar bg-success-subtle text-success">JP</span>
+                                            <span class="avatar bg-success-subtle text-success">VR</span>
                                             <div>
-                                                <div class="fw-semibold">Juan Pérez</div>
-                                                <div class="small text-secondary">juan.perez@correo.com</div>
+                                                <div class="fw-semibold nombre-apr">Valentina Rojas Gómez</div>
+                                                <div class="small text-secondary correo-apr">valentina.rojas@soy.sena.edu.co</div>
                                             </div>
                                         </div>
                                     </td>
-                                    <td>CC 1.023.456.789</td>
-                                    <td>3411009</td>
-                                    <td>Análisis y Desarrollo de Software</td>
-                                    <td><span class="badge rounded-pill text-bg-success">Activo</span></td>
+                                    <td class="doc-apr">1023456789</td>
+                                    <td class="tel-apr">3104829104</td>
+                                    <td><span class="badge rounded-pill text-bg-success estado-apr">Etapa electiva</span></td>
                                     <td class="text-end text-nowrap">
-                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalAprendiz" title="Editar"><i class="bi bi-pencil"></i></button>
-                                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminarAprendiz" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-primary btn-editar-apr" data-bs-toggle="modal" data-bs-target="#modalAprendiz" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-apr" data-bs-toggle="modal" data-bs-target="#modalEliminarAprendiz" title="Eliminar"><i class="bi bi-trash"></i></button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>2</td>
                                     <td>
                                         <div class="d-flex align-items-center gap-2">
-                                            <span class="avatar bg-primary-subtle text-primary">MG</span>
+                                            <span class="avatar bg-primary-subtle text-primary">JM</span>
                                             <div>
+                                                <div class="fw-semibold nombre-apr">Juan David Martínez López</div>
+                                                <div class="small text-secondary correo-apr">juan.martinez@soy.sena.edu.co</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="doc-apr">1098765432</td>
+                                    <td class="tel-apr">3157741209</td>
+                                    <td><span class="badge rounded-pill text-bg-primary estado-apr">Etapa productiva</span></td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary btn-editar-apr" data-bs-toggle="modal" data-bs-target="#modalAprendiz" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-apr" data-bs-toggle="modal" data-bs-target="#modalEliminarAprendiz" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="avatar bg-secondary-subtle text-secondary">MT</span>
+                                            <div>
+                                                <div class="fw-semibold nombre-apr">Mariana Torres Castillo</div>
+                                                <div class="small text-secondary correo-apr">mariana.torres@soy.sena.edu.co</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="doc-apr">1012345678</td>
+                                    <td class="tel-apr">3209014478</td>
+                                    <td><span class="badge rounded-pill text-bg-secondary estado-apr">Finalizado</span></td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary btn-editar-apr" data-bs-toggle="modal" data-bs-target="#modalAprendiz" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-apr" data-bs-toggle="modal" data-bs-target="#modalEliminarAprendiz" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="avatar bg-warning-subtle text-warning-emphasis">SH</span>
+                                            <div>
+                                                <div class="fw-semibold nombre-apr">Samuel Herrera Díaz</div>
+                                                <div class="small text-secondary correo-apr">samuel.herrera@correo.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="doc-apr">1032498112</td>
+                                    <td class="tel-apr">3006192837</td>
+                                    <td><span class="badge rounded-pill text-bg-warning estado-apr">Aspirante</span></td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary btn-editar-apr" data-bs-toggle="modal" data-bs-target="#modalAprendiz" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-apr" data-bs-toggle="modal" data-bs-target="#modalEliminarAprendiz" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <small class="text-secondary">Mostrando registros de aprendices</small>
+                        <nav aria-label="Paginación de aprendices">
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal para crear o editar aprendices -->
+            <div class="modal fade" id="modalAprendiz" tabindex="-1" aria-labelledby="tituloModalAprendiz" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" id="tituloModalAprendiz"><i class="bi bi-backpack3 me-2"></i>Datos del aprendiz</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="formAprendiz" class="row g-3 needs-validation" novalidate>
+                                <div class="col-md-6">
+                                    <label for="aprNombres" class="form-label">Nombres <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="aprNombres" placeholder="Ej: Valentina" required>
+                                    <div class="invalid-feedback">Ingrese los nombres del aprendiz.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="aprApellidos" class="form-label">Apellidos <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="aprApellidos" placeholder="Ej: Rojas Gómez" required>
+                                    <div class="invalid-feedback">Ingrese los apellidos del aprendiz.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="aprDocumento" class="form-label">Documento <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control solo-enteros" id="aprDocumento" inputmode="numeric" pattern="[0-9]+" placeholder="Solo números sin puntos" required>
+                                    <div class="invalid-feedback">El documento es obligatorio (solo números).</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="aprTelefono" class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control solo-enteros" id="aprTelefono" inputmode="numeric" placeholder="Ej: 3104829104">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="aprEstado" class="form-label">Estado del aprendiz <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="aprEstado" required>
+                                        <option value="" selected disabled>Seleccione estado…</option>
+                                        <option value="Etapa electiva">Etapa electiva</option>
+                                        <option value="Etapa productiva">Etapa productiva</option>
+                                        <option value="Finalizado">Finalizado</option>
+                                        <option value="Aspirante">Aspirante</option>
+                                    </select>
+                                    <div class="invalid-feedback">Seleccione el estado del aprendiz.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="aprCorreo" class="form-label">Correo electrónico <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="aprCorreo" placeholder="nombre@soy.sena.edu.co" required>
+                                    <div class="invalid-feedback">Ingrese un correo electrónico válido.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="aprPassword" class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control" id="aprPassword" minlength="6" placeholder="Mínimo 6 caracteres">
+                                    <div class="invalid-feedback">La contraseña debe tener al menos 6 caracteres.</div>
+                                </div>
+                                <div class="modal-footer px-0 pb-0 mt-4">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                    <button type="submit" class="btn btn-sena"><i class="bi bi-save me-1"></i>Guardar aprendiz</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de confirmación para eliminar -->
+            <div class="modal fade" id="modalEliminarAprendiz" tabindex="-1" aria-labelledby="tituloEliminarAprendiz" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-body text-center p-4">
+                            <i class="bi bi-exclamation-triangle text-danger display-5"></i>
+                            <h2 class="h5 mt-3" id="tituloEliminarAprendiz">¿Eliminar este aprendiz?</h2>
+                            <p class="text-secondary small mb-0" id="textoEliminarAprendiz">Esta acción no se puede deshacer.</p>
+                        </div>
+                        <div class="modal-footer justify-content-center border-0 pt-0">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-danger" id="btnConfirmarEliminarAprendiz">Sí, eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script>
+        (() => {
+            'use strict';
+
+            const alerta = document.getElementById('alertaAprendices');
+            const mostrarAlerta = (texto, tipo = 'success') => {
+                if (!alerta) return;
+                alerta.textContent = texto;
+                alerta.className = `alert alert-${tipo}`;
+            };
+
+            document.querySelectorAll('.solo-enteros').forEach((campo) => {
+                campo.addEventListener('input', () => {
+                    campo.value = campo.value.replace(/[^0-9]/g, '');
+                });
+            });
+
+            const formAprendiz = document.getElementById('formAprendiz');
+            const modalAprendizEl = document.getElementById('modalAprendiz');
+            const tituloModal = document.getElementById('tituloModalAprendiz');
+            let filaEditando = null;
+            let filaEliminar = null;
+
+            document.getElementById('btnNuevoAprendiz')?.addEventListener('click', () => {
+                filaEditando = null;
+                formAprendiz.reset();
+                formAprendiz.classList.remove('was-validated');
+                tituloModal.innerHTML = '<i class="bi bi-person-plus me-2"></i>Nuevo aprendiz';
+            });
+
+            document.getElementById('cuerpoTablaAprendices')?.addEventListener('click', (e) => {
+                const btnEdit = e.target.closest('.btn-editar-apr');
+                if (btnEdit) {
+                    filaEditando = btnEdit.closest('tr');
+                    formAprendiz.classList.remove('was-validated');
+                    tituloModal.innerHTML = '<i class="bi bi-pencil-square me-2"></i>Editar aprendiz';
+
+                    const nombreCompleto = filaEditando.querySelector('.nombre-apr')?.textContent.trim() || '';
+                    const partes = nombreCompleto.split(' ');
+                    document.getElementById('aprNombres').value = partes.slice(0, -1).join(' ') || nombreCompleto;
+                    document.getElementById('aprApellidos').value = partes.length > 1 ? partes.slice(-1).join(' ') : '';
+                    document.getElementById('aprDocumento').value = filaEditando.querySelector('.doc-apr')?.textContent.trim() || '';
+                    document.getElementById('aprTelefono').value = filaEditando.querySelector('.tel-apr')?.textContent.trim() || '';
+                    document.getElementById('aprCorreo').value = filaEditando.querySelector('.correo-apr')?.textContent.trim() || '';
+                    document.getElementById('aprEstado').value = filaEditando.querySelector('.estado-apr')?.textContent.trim() || '';
+                    document.getElementById('aprPassword').value = '';
+                    return;
+                }
+
+                const btnDel = e.target.closest('.btn-eliminar-apr');
+                if (btnDel) {
+                    filaEliminar = btnDel.closest('tr');
+                    const nombre = filaEliminar.querySelector('.nombre-apr')?.textContent.trim() || 'este aprendiz';
+                    document.getElementById('textoEliminarAprendiz').textContent = `¿Deseas eliminar a ${nombre}? Esta acción no se puede deshacer.`;
+                }
+            });
+
+            formAprendiz?.addEventListener('submit', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                if (!formAprendiz.checkValidity()) {
+                    formAprendiz.classList.add('was-validated');
+                    return;
+                }
+
+                const nombres = document.getElementById('aprNombres').value.trim();
+                const apellidos = document.getElementById('aprApellidos').value.trim();
+                const nombreCompleto = `${nombres} ${apellidos}`.trim();
+                const doc = document.getElementById('aprDocumento').value.trim();
+                const tel = document.getElementById('aprTelefono').value.trim() || '—';
+                const correo = document.getElementById('aprCorreo').value.trim();
+                const estado = document.getElementById('aprEstado').value;
+                const badgeClass = estado === 'Etapa electiva' ? 'text-bg-success'
+                    : estado === 'Etapa productiva' ? 'text-bg-primary'
+                    : estado === 'Aspirante' ? 'text-bg-warning' : 'text-bg-secondary';
+
+                if (filaEditando) {
+                    filaEditando.querySelector('.nombre-apr').textContent = nombreCompleto;
+                    filaEditando.querySelector('.correo-apr').textContent = correo;
+                    filaEditando.querySelector('.doc-apr').textContent = doc;
+                    filaEditando.querySelector('.tel-apr').textContent = tel;
+                    const badge = filaEditando.querySelector('.estado-apr');
+                    badge.className = `badge rounded-pill ${badgeClass} estado-apr`;
+                    badge.textContent = estado;
+                    mostrarAlerta(`Datos de ${nombreCompleto} actualizados correctamente.`, 'success');
+                } else {
+                    const tbody = document.getElementById('cuerpoTablaAprendices');
+                    const nuevoNum = tbody.querySelectorAll('tr').length + 1;
+                    const iniciales = `${nombres[0] || ''}${apellidos[0] || ''}`.toUpperCase() || 'AP';
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${nuevoNum}</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="avatar bg-success-subtle text-success">${iniciales}</span>
+                                <div>
+                                    <div class="fw-semibold nombre-apr">${nombreCompleto}</div>
+                                    <div class="small text-secondary correo-apr">${correo}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="doc-apr">${doc}</td>
+                        <td class="tel-apr">${tel}</td>
+                        <td><span class="badge rounded-pill ${badgeClass} estado-apr">${estado}</span></td>
+                        <td class="text-end text-nowrap">
+                            <button type="button" class="btn btn-sm btn-outline-primary btn-editar-apr" data-bs-toggle="modal" data-bs-target="#modalAprendiz" title="Editar"><i class="bi bi-pencil"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-apr" data-bs-toggle="modal" data-bs-target="#modalEliminarAprendiz" title="Eliminar"><i class="bi bi-trash"></i></button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                    mostrarAlerta(`Aprendiz ${nombreCompleto} registrado correctamente.`, 'success');
+                }
+
+                bootstrap.Modal.getOrCreateInstance(modalAprendizEl).hide();
+            });
+
+            document.getElementById('btnConfirmarEliminarAprendiz')?.addEventListener('click', () => {
+                if (filaEliminar) {
+                    const nombre = filaEliminar.querySelector('.nombre-apr')?.textContent.trim() || 'Aprendiz';
+                    filaEliminar.remove();
+                    filaEliminar = null;
+                    mostrarAlerta(`Se eliminó a ${nombre} del listado de aprendices.`, 'info');
+                }
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('modalEliminarAprendiz')).hide();
+            });
+
+            const obtenerDatosTabla = () => {
+                const tabla = document.querySelector('table');
+                if (!tabla) return [];
+                return Array.from(tabla.querySelectorAll('tr')).map((fila) => {
+                    const celdas = Array.from(fila.querySelectorAll('th, td'));
+                    return celdas.slice(0, -1).map((celda) => celda.innerText.replace(/\s+/g, ' ').trim());
+                });
+            };
+
+            document.querySelectorAll('.btn-exportar-tabla').forEach((boton) => {
+                boton.addEventListener('click', () => {
+                    const formato = boton.getAttribute('data-formato');
+                    const nombreBase = boton.getAttribute('data-modulo') || 'aprendices_attendx';
+                    const datos = obtenerDatosTabla();
+                    if (!datos.length) return;
+
+                    if (formato === 'csv') {
+                        const contenidoCsv = datos.map((f) => f.map((v) => `"${v.replace(/"/g, '""')}"`).join(';')).join('\n');
+                        const blob = new Blob(['\uFEFF' + contenidoCsv], { type: 'text/csv;charset=utf-8;' });
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(blob);
+                        a.download = `${nombreBase}.csv`;
+                        a.click();
+                        URL.revokeObjectURL(a.href);
+                    } else if (formato === 'xlsx') {
+                        const libro = XLSX.utils.book_new();
+                        const hoja = XLSX.utils.aoa_to_sheet(datos);
+                        XLSX.utils.book_append_sheet(libro, hoja, 'Datos');
+                        XLSX.writeFile(libro, `${nombreBase}.xlsx`);
+                    } else if (formato === 'pdf') {
+                        window.print();
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

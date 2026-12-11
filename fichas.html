@@ -1,0 +1,940 @@
+<!--//////////////      PROPIEDADES DEL HTML5        //////////////-->
+<!DOCTYPE html>
+<html lang="es">
+<!--//////////////      CABECERA DEL HTML5        //////////////-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fichas | ATTENDX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
+</head>
+<!--//////////////      PROPIEDADES DEL HTML5        //////////////-->
+<body class="bg-body-tertiary">
+
+    <!--|==============| MENÚ LATERAL |==============|-->
+    <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="menuLateral" aria-labelledby="tituloMenu">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title" id="tituloMenu"><i class="bi bi-qr-code-scan me-2"></i>ATTENDX</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-3">
+            <a href="dashboard.html" class="d-none d-lg-flex align-items-center mb-3 text-white text-decoration-none fs-5 fw-bold">
+                <i class="bi bi-qr-code-scan me-2 text-sena"></i> ATTENDX
+            </a>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-house me-2"></i>Inicio</a></li>
+                <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="bi bi-people me-2"></i>Usuarios</a></li>
+                <li class="nav-item"><a href="aprendices.html" class="nav-link"><i class="bi bi-backpack3 me-2"></i>Aprendices</a></li>
+                <li class="nav-item"><a href="fichas.html" class="nav-link active" aria-current="page">⮞ <i class="bi bi-journals me-2"></i>Fichas</a></li>
+                <li class="nav-item"><a href="horarios.html" class="nav-link"><i class="bi bi-calendar-week me-2"></i>Horarios</a></li>
+                <li class="nav-item"><a href="competencias.html" class="nav-link"><i class="bi bi-boxes me-2"></i>Competencias</a></li>
+                <li class="nav-item"><a href="asistencia-qr.html" class="nav-link"><i class="bi bi-qr-code me-2"></i>Asistencia QR</a></li>
+                <li class="nav-item"><a href="justificaciones.html" class="nav-link"><i class="bi bi-check2-all me-2"></i>Justificaciones</a></li>
+                <li class="nav-item"><a href="resultados.html" class="nav-link"><i class="bi bi-clipboard-check me-2"></i>Resultados</a></li>
+                <li class="nav-item"><a href="reportes.html" class="nav-link"><i class="bi bi-file-bar-graph me-2"></i>Reportes</a></li>
+            </ul>
+            <!--|==============| LÍNEA DIVISORIA |==============|-->
+            <hr>
+            <!-- Botón que vuelve al login (index.html): así “se cierra la sesión” en el prototipo. -->
+            <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-left me-1"></i>Cerrar sesión</a>
+        <!-- Cierra el cuerpo del menú. -->
+        </div>
+    <!-- Cierra el menú lateral. -->
+    </aside>
+
+    <!-- ===================== ZONA DERECHA ===================== -->
+    <!-- Nuestra clase contenido aplica el margin-left en computador. -->
+    <div class="contenido">
+
+        <!-- Barra superior -->
+        <!-- Barra blanca con borde inferior. sticky-top la deja pegada arriba al hacer scroll. -->
+        <nav class="navbar bg-white border-bottom px-3 sticky-top">
+            <!-- Botón para abrir el menú en celular. d-lg-none lo oculta en computador (allá el menú siempre se ve). data-bs-toggle="offcanvas" + data-bs-target="#menuLateral" abren el panel. -->
+            <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
+                <!-- Ícono de “hamburguesa”. -->
+                <i class="bi bi-list"></i>
+            <!-- Cierra el botón. -->
+            </button>
+            <!-- Texto de la barra; se oculta en celulares muy pequeños (d-none d-sm-inline). -->
+            <span class="navbar-text fw-semibold d-none d-sm-inline">Panel de administración</span>
+            <!-- Menú desplegable del usuario; ms-auto lo empuja a la derecha. -->
+            <div class="dropdown ms-auto">
+                <!-- Botón que abre el desplegable. dropdown-toggle dibuja la flechita; data-bs-toggle="dropdown" lo hace funcionar. -->
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <!-- Ícono de usuario. -->
+                    <i class="bi bi-person-circle fs-5"></i>
+                    <!-- Nombre del usuario, visible desde tablet. -->
+                    <span class="d-none d-md-inline">Admin SENA</span>
+                <!-- Cierra el botón. -->
+                </button>
+                <!-- Lista de opciones. dropdown-menu-end la alinea a la derecha para que no se salga de la pantalla. -->
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+                    <!-- Encabezado no clicable dentro del menú. -->
+                    <li><h6 class="dropdown-header">admin@sena.edu.co</h6></li>
+                    <!-- Opción del menú (pantalla aún no construida). -->
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Mi perfil</a></li>
+                    <!-- Línea separadora. -->
+                    <li><hr class="dropdown-divider"></li>
+                    <!-- Otra forma de salir, en rojo (text-danger). -->
+                    <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-left me-2"></i>Cerrar sesión</a></li>
+                <!-- Cierra la lista. -->
+                </ul>
+            <!-- Cierra el desplegable. -->
+            </div>
+        <!-- Cierra la barra superior. -->
+        </nav>
+
+        <!-- Contenido de la página -->
+        <!-- Relleno 3 en celular y 4 desde tablet. -->
+        <main class="p-3 p-md-4">
+<!-- INICIO CONTENIDO -->
+            <!-- Encabezado del módulo -->
+            <!-- Flexbox con salto de línea. -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <!-- Bloque del título. -->
+                <div>
+                    <!-- Título. -->
+                    <h1 class="h3 mb-1">Gestión de fichas</h1>
+                    <!-- Migas de pan. -->
+                    <nav aria-label="breadcrumb">
+                        <!-- Lista. -->
+                        <ol class="breadcrumb mb-0 small">
+                            <!-- Nivel 1. -->
+                            <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                            <!-- Nivel actual. -->
+                            <li class="breadcrumb-item active" aria-current="page">Fichas</li>
+                        <!-- Cierra la lista. -->
+                        </ol>
+                    <!-- Cierra las migas. -->
+                    </nav>
+                <!-- Cierra el bloque. -->
+                </div>
+                <!-- Grupo de botones con espacio entre ellos. -->
+                <div class="d-flex flex-wrap gap-2">
+                    <!-- Acción secundaria: desplegable para elegir formato XLSX, CSV o PDF -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="btnExportarFichas" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-download me-1"></i>Exportar
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="btnExportarFichas">
+                            <li><h6 class="dropdown-header">Seleccione el formato</h6></li>
+                            <li>
+                                <button type="button" class="dropdown-item btn-exportar-tabla" data-formato="xlsx" data-modulo="fichas_attendx">
+                                    <i class="bi bi-file-earmark-excel text-success me-2"></i>Excel (.XLSX)
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item btn-exportar-tabla" data-formato="csv" data-modulo="fichas_attendx">
+                                    <i class="bi bi-filetype-csv text-primary me-2"></i>Valores separados (.CSV)
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item btn-exportar-tabla" data-formato="pdf" data-modulo="fichas_attendx">
+                                    <i class="bi bi-file-earmark-pdf text-danger me-2"></i>Documento (.PDF)
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Botón Asociar usuarios -->
+                    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalAsociarUsuarios">
+                        <i class="bi bi-person-lines-fill me-1"></i>Asociar usuarios
+                    </button>
+                    <!-- Acción principal: abre el formulario. -->
+                    <button type="button" class="btn btn-sena" data-bs-toggle="modal" data-bs-target="#modalFicha"><i class="bi bi-plus-lg me-1"></i>Nueva ficha</button>
+                <!-- Cierra el grupo. -->
+                </div>
+            <!-- Cierra el encabezado. -->
+            </div>
+
+            <!-- Tarjeta con filtros, tabla y paginación. -->
+            <div class="card border-0 shadow-sm">
+                <!-- Cuerpo. -->
+                <div class="card-body">
+
+                    <!-- Filtros -->
+                    <form class="mb-3" role="search">
+                        <!-- Barra principal: únicamente buscador de número de ficha y botón para desplegar filtros -->
+                        <div class="row g-2 align-items-center">
+                            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                    <input type="text" class="form-control solo-enteros" inputmode="numeric" placeholder="Buscar ficha" aria-label="Buscar ficha">
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-4 col-md-auto">
+                                <button type="button" class="btn btn-outline-secondary w-100" data-bs-toggle="collapse" data-bs-target="#panelFiltrosAvanzados" aria-expanded="false" aria-controls="panelFiltrosAvanzados">
+                                    <i class="bi bi-sliders me-1"></i>Filtros
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Resto de filtros ocultos hasta presionar el botón "Filtros" -->
+                        <div class="collapse mt-3" id="panelFiltrosAvanzados">
+                            <div class="border rounded bg-light p-3">
+                                <div class="row g-2">
+                                    <!-- Buscar programas -->
+                                    <div class="col-12 col-md-6 col-lg-4">
+                                        <select class="form-select lista-programas" aria-label="Buscar programas">
+                                            <option value="" selected>Buscar programas</option>
+                                            <option value="Análisis de desarrollo y software (ADSO)" data-icon="bi-code-slash">Análisis de desarrollo y software (ADSO)</option>
+                                            <option value="Gestión de redes (GDR)" data-icon="bi-hdd-network">Gestión de redes (GDR)</option>
+                                            <option value="Contabilidad y Finanzas" data-icon="bi-calculator">Contabilidad y Finanzas</option>
+                                        </select>
+                                    </div>
+                                    <!-- Buscar centros -->
+                                    <div class="col-12 col-md-6 col-lg-4">
+                                        <select class="form-select lista-centros" aria-label="Buscar centros">
+                                            <option value="" selected>Buscar centros</option>
+                                            <option value="Centro de Electricidad, Electrónica y Telecomunicaciones (CEET)">Centro de Electricidad, Electrónica y Telecomunicaciones (CEET)</option>
+                                            <option value="Centro de Servicios Financieros">Centro de Servicios Financieros</option>
+                                        </select>
+                                    </div>
+                                    <!-- Filtro de modalidad -->
+                                    <div class="col-6 col-md-4 col-lg-2">
+                                        <select class="form-select" aria-label="Filtrar por modalidad">
+                                            <option value="" selected>Todas las modalidades</option>
+                                            <option>Presencial</option>
+                                            <option>Virtual</option>
+                                            <option>A distancia</option>
+                                        </select>
+                                    </div>
+                                    <!-- Filtro de jornada (sin Virtual) -->
+                                    <div class="col-6 col-md-4 col-lg-2">
+                                        <select class="form-select" aria-label="Filtrar por jornada">
+                                            <option value="" selected>Todas las jornadas</option>
+                                            <option>Diurna</option>
+                                            <option>Mixta</option>
+                                            <option>Nocturna</option>
+                                            <option>Madrugada</option>
+                                        </select>
+                                    </div>
+                                    <!-- Filtro de nivel de programación -->
+                                    <div class="col-12 col-md-4 col-lg-3">
+                                        <select class="form-select" aria-label="Filtrar por nivel de programación">
+                                            <option value="" selected>Todos los niveles</option>
+                                            <option>Tecnólogo</option>
+                                            <option>Técnico</option>
+                                            <option>Complementación de formación</option>
+                                        </select>
+                                    </div>
+                                    <!-- Fecha de comienzo -->
+                                    <div class="col-6 col-md-4 col-lg-3">
+                                        <div class="input-group">
+                                            <span class="input-group-text small">Fecha de comienzo</span>
+                                            <input type="date" class="form-control" aria-label="Fecha de comienzo">
+                                        </div>
+                                    </div>
+                                    <!-- Fecha de finalización -->
+                                    <div class="col-6 col-md-4 col-lg-4">
+                                        <div class="input-group">
+                                            <span class="input-group-text small">Fecha de finalización</span>
+                                            <input type="date" class="form-control" aria-label="Fecha de finalización">
+                                        </div>
+                                    </div>
+                                    <!-- Botón para limpiar filtros -->
+                                    <div class="col-12 col-lg-2">
+                                        <button type="reset" class="btn btn-outline-secondary w-100"><i class="bi bi-x-circle me-1"></i>Limpiar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <!-- Cierra los filtros. -->
+                    </form>
+
+                    <!-- Tabla de fichas -->
+                    <!-- Desplazamiento en celular. -->
+                    <div class="table-responsive">
+                        <!-- Tabla. -->
+                        <table class="table table-hover align-middle">
+                            <!-- Encabezado. -->
+                            <thead class="table-light">
+                                <!-- Fila de títulos. -->
+                                <tr>
+                                    <th scope="col">Ficha y Programa</th>
+                                    <th scope="col">Centro y Nivel</th>
+                                    <th scope="col">Modalidad / Jornada</th>
+                                    <th scope="col" class="text-center">Fechas</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col" class="text-end">Acciones</th>
+                                </tr>
+                            <!-- Cierra el encabezado. -->
+                            </thead>
+                            <!-- Cuerpo. -->
+                            <tbody>
+                                <!-- Ficha 1. -->
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="miniatura"><i class="bi bi-code-slash"></i></div>
+                                            <div>
+                                                <div class="fw-semibold">Ficha 2875412</div>
+                                                <div class="small text-secondary">Análisis de desarrollo y software (ADSO)</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>Centro de Electricidad, Electrónica y Telecomunicaciones (CEET)</div>
+                                        <div class="small text-secondary">Tecnólogo</div>
+                                    </td>
+                                    <td>
+                                        <div>Presencial</div>
+                                        <div class="small text-secondary">Diurna</div>
+                                    </td>
+                                    <td class="text-center small">
+                                        <div>Comienzo: 2026-01-26</div>
+                                        <div class="text-secondary">Finalización: 2028-04-25</div>
+                                    </td>
+                                    <td><span class="badge rounded-pill text-bg-success">En ejecución</span></td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalFicha" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminar" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <!-- Ficha 2. -->
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="miniatura"><i class="bi bi-hdd-network"></i></div>
+                                            <div>
+                                                <div class="fw-semibold">Ficha 2901845</div>
+                                                <div class="small text-secondary">Gestión de redes (GDR)</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>Centro de Electricidad, Electrónica y Telecomunicaciones (CEET)</div>
+                                        <div class="small text-secondary">Técnico</div>
+                                    </td>
+                                    <td>
+                                        <div>Presencial</div>
+                                        <div class="small text-secondary">Nocturna</div>
+                                    </td>
+                                    <td class="text-center small">
+                                        <div>Comienzo: 2026-04-13</div>
+                                        <div class="text-secondary">Finalización: 2027-07-12</div>
+                                    </td>
+                                    <td><span class="badge rounded-pill text-bg-success">En ejecución</span></td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalFicha" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminar" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <!-- Ficha 3. -->
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="miniatura"><i class="bi bi-calculator"></i></div>
+                                            <div>
+                                                <div class="fw-semibold">Ficha 2749103</div>
+                                                <div class="small text-secondary">Contabilidad y Finanzas</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>Centro de Servicios Financieros</div>
+                                        <div class="small text-secondary">Complementación de formación</div>
+                                    </td>
+                                    <td>
+                                        <div>Virtual</div>
+                                        <div class="small text-secondary">Diurna</div>
+                                    </td>
+                                    <td class="text-center small">
+                                        <div>Comienzo: 2025-10-01</div>
+                                        <div class="text-secondary">Finalización: 2026-11-30</div>
+                                    </td>
+                                    <td><span class="badge rounded-pill text-bg-secondary">Finalizada</span></td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalFicha" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminar" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            <!-- Cierra el cuerpo. -->
+                            </tbody>
+                        <!-- Cierra la tabla. -->
+                        </table>
+                    <!-- Cierra la envoltura. -->
+                    </div>
+
+                    <!-- Paginación -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <small class="text-secondary">Mostrando 1 a 3 de 36 fichas</small>
+                        <nav aria-label="Paginación de fichas">
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+                            </ul>
+                        </nav>
+                    <!-- Cierra la paginación. -->
+                    </div>
+                <!-- Cierra el cuerpo de la tarjeta. -->
+                </div>
+            <!-- Cierra la tarjeta. -->
+            </div>
+
+            <!-- Modal: Asociar usuarios (Aprendices / Instructor) -->
+            <div class="modal fade" id="modalAsociarUsuarios" tabindex="-1" aria-labelledby="tituloModalAsociarUsuarios" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" id="tituloModalAsociarUsuarios"><i class="bi bi-person-lines-fill me-2"></i>Asociar usuarios a ficha</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="asocFichaSelect" class="form-label small fw-semibold">Seleccione la ficha</label>
+                                <select class="form-select" id="asocFichaSelect">
+                                    <option value="2875412" selected>Ficha 2875412 — ADSO</option>
+                                    <option value="2901845">Ficha 2901845 — GDR</option>
+                                    <option value="2749103">Ficha 2749103 — Contabilidad y Finanzas</option>
+                                </select>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-sena py-2 fw-semibold" id="btnAsociarAprendices">
+                                    <i class="bi bi-backpack3 me-2"></i>Asociar aprendices
+                                </button>
+                                <button type="button" class="btn btn-outline-primary py-2 fw-semibold" id="btnAsociarInstructor">
+                                    <i class="bi bi-person-badge me-2"></i>Asociar instructor
+                                </button>
+                            </div>
+                            <div id="panelDetalleAsociacion" class="border rounded bg-light p-3 mt-3 d-none">
+                                <div class="fw-semibold small mb-2" id="tituloDetalleAsociacion"></div>
+                                <div id="contenidoDetalleAsociacion"></div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal: crear / editar ficha -->
+            <div class="modal fade" id="modalFicha" tabindex="-1" aria-labelledby="tituloModalFicha" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <!-- Encabezado. -->
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" id="tituloModalFicha"><i class="bi bi-journals me-2"></i>Datos de la ficha</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <!-- Cuerpo. -->
+                        <div class="modal-body">
+                            <form id="formFicha" class="row g-3 needs-validation" novalidate>
+                                <!-- 1. Número de ficha (obligatorio, solo números enteros int) -->
+                                <div class="col-md-4">
+                                    <label for="ficNumero" class="form-label">Número de ficha <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control solo-enteros" id="ficNumero" inputmode="numeric" pattern="[0-9]+" placeholder="Ej: 2875412" required>
+                                    <div class="invalid-feedback">Ingrese el número de ficha (solo números enteros).</div>
+                                </div>
+
+                                <!-- 2. Programa de formación (obligatorio + agregar nuevo con elección de ícono) -->
+                                <div class="col-md-8">
+                                    <label for="ficPrograma" class="form-label">Programa de formación <span class="text-danger">*</span></label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text" id="iconoProgramaSeleccionado"><i class="bi bi-journal-bookmark"></i></span>
+                                        <select class="form-select lista-programas" id="ficPrograma" required>
+                                            <option value="" selected disabled>Seleccione…</option>
+                                            <option value="Análisis de desarrollo y software (ADSO)" data-icon="bi-code-slash">Análisis de desarrollo y software (ADSO)</option>
+                                            <option value="Gestión de redes (GDR)" data-icon="bi-hdd-network">Gestión de redes (GDR)</option>
+                                            <option value="Contabilidad y Finanzas" data-icon="bi-calculator">Contabilidad y Finanzas</option>
+                                        </select>
+                                        <button type="button" class="btn btn-outline-secondary" id="btnToggleNuevoPrograma" title="Agregar nuevo programa">
+                                            <i class="bi bi-plus-lg"></i> Nuevo
+                                        </button>
+                                        <div class="invalid-feedback">Seleccione un programa de formación.</div>
+                                    </div>
+
+                                    <!-- Panel para crear nuevo programa + elegir ícono -->
+                                    <div class="border rounded bg-light p-3 mt-2 d-none" id="panelNuevoPrograma">
+                                        <div class="row g-2 align-items-end">
+                                            <div class="col-md-7">
+                                                <label for="inputNuevoPrograma" class="form-label small fw-semibold mb-1">Nombre del nuevo programa</label>
+                                                <input type="text" class="form-control form-control-sm" id="inputNuevoPrograma" placeholder="Ej: Ciberseguridad y Cloud">
+                                            </div>
+                                            <div class="col-md-5">
+                                                <label for="selectIconoPrograma" class="form-label small fw-semibold mb-1">Ícono del programa</label>
+                                                <div class="input-group input-group-sm">
+                                                    <span class="input-group-text" id="previewIconoNuevoPrograma"><i class="bi bi-laptop"></i></span>
+                                                    <select class="form-select form-select-sm" id="selectIconoPrograma">
+                                                        <option value="bi-laptop" selected>Computador / Software</option>
+                                                        <option value="bi-code-slash">Código / Desarrollo</option>
+                                                        <option value="bi-hdd-network">Redes / Conectividad</option>
+                                                        <option value="bi-calculator">Contabilidad / Finanzas</option>
+                                                        <option value="bi-cpu">Electrónica / Hardware</option>
+                                                        <option value="bi-shield-check">Seguridad / Normativa</option>
+                                                        <option value="bi-graph-up-arrow">Gestión / Proyectos</option>
+                                                        <option value="bi-tools">Mantenimiento / Industria</option>
+                                                        <option value="bi-journals">Formación / Académico</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCancelarNuevoPrograma">Cancelar</button>
+                                                <button type="button" class="btn btn-sm btn-sena" id="btnGuardarNuevoPrograma"><i class="bi bi-check2 me-1"></i>Agregar programa</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 3. Nivel de programación (obligatorio) -->
+                                <div class="col-md-6">
+                                    <label for="ficNivel" class="form-label">Nivel de programación <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="ficNivel" required>
+                                        <option value="" selected disabled>Seleccione…</option>
+                                        <option value="Tecnólogo">Tecnólogo</option>
+                                        <option value="Técnico">Técnico</option>
+                                        <option value="Complementación de formación">Complementación de formación</option>
+                                    </select>
+                                    <div class="invalid-feedback">Seleccione el nivel de programación.</div>
+                                </div>
+
+                                <!-- 4. Modalidad (obligatorio) -->
+                                <div class="col-md-6">
+                                    <label for="ficModalidad" class="form-label">Modalidad <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="ficModalidad" required>
+                                        <option value="" selected disabled>Seleccione…</option>
+                                        <option value="Presencial">Presencial</option>
+                                        <option value="Virtual">Virtual</option>
+                                        <option value="A distancia">A distancia</option>
+                                    </select>
+                                    <div class="invalid-feedback">Seleccione una modalidad.</div>
+                                </div>
+
+                                <!-- 5. Jornada (obligatorio, sin Virtual) -->
+                                <div class="col-md-4">
+                                    <label for="ficJornada" class="form-label">Jornada <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="ficJornada" required>
+                                        <option value="" selected disabled>Seleccione…</option>
+                                        <option value="Diurna">Diurna</option>
+                                        <option value="Mixta">Mixta</option>
+                                        <option value="Nocturna">Nocturna</option>
+                                        <option value="Madrugada">Madrugada</option>
+                                    </select>
+                                    <div class="invalid-feedback">Seleccione una jornada.</div>
+                                </div>
+
+                                <!-- 6. Fecha de comienzo (obligatorio, solo fecha sin hora) -->
+                                <div class="col-md-4">
+                                    <label for="ficFechaComienzo" class="form-label">Fecha de comienzo <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="ficFechaComienzo" required>
+                                    <div class="invalid-feedback">Seleccione la fecha de comienzo.</div>
+                                </div>
+
+                                <!-- 7. Fecha de finalización (obligatorio, solo fecha sin hora) -->
+                                <div class="col-md-4">
+                                    <label for="ficFechaFinalizacion" class="form-label">Fecha de finalización <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="ficFechaFinalizacion" required>
+                                    <div class="invalid-feedback">Seleccione la fecha de finalización.</div>
+                                </div>
+
+                                <!-- 8. Centro (obligatorio + botón para agregar nuevo centro) -->
+                                <div class="col-12">
+                                    <label for="ficCentro" class="form-label">Centro <span class="text-danger">*</span></label>
+                                    <div class="input-group has-validation">
+                                        <select class="form-select lista-centros" id="ficCentro" required>
+                                            <option value="" selected disabled>Seleccione…</option>
+                                            <option value="Centro de Electricidad, Electrónica y Telecomunicaciones (CEET)">Centro de Electricidad, Electrónica y Telecomunicaciones (CEET)</option>
+                                            <option value="Centro de Servicios Financieros">Centro de Servicios Financieros</option>
+                                        </select>
+                                        <button type="button" class="btn btn-outline-secondary" id="btnToggleNuevoCentro" title="Agregar nuevo centro">
+                                            <i class="bi bi-plus-lg"></i> Nuevo centro
+                                        </button>
+                                        <div class="invalid-feedback">Seleccione un centro de formación.</div>
+                                    </div>
+
+                                    <!-- Subformulario para crear un nuevo centro -->
+                                    <div class="border rounded bg-light p-3 mt-2 d-none" id="panelNuevoCentro">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="small fw-bold text-secondary"><i class="bi bi-building-add me-1"></i>Nuevo centro de formación SENA</span>
+                                            <button type="button" class="btn-close btn-sm" id="btnCerrarNuevoCentro" aria-label="Cerrar"></button>
+                                        </div>
+
+                                        <div class="row g-2">
+                                            <!-- Nombre del centro (Obligatorio) -->
+                                            <div class="col-12">
+                                                <label for="cenNombre" class="form-label small fw-semibold mb-1">Nombre del centro <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control form-control-sm" id="cenNombre" placeholder="Ej: Centro de Gestión de Mercados, Logística y TI">
+                                            </div>
+
+                                            <!-- Departamento SENA en Colombia -->
+                                            <div class="col-md-6">
+                                                <label for="cenDepartamento" class="form-label small fw-semibold mb-1">Departamento</label>
+                                                <select class="form-select form-select-sm" id="cenDepartamento">
+                                                    <option value="" selected disabled>Seleccione un departamento…</option>
+                                                    <option>Bogotá, D.C.</option>
+                                                    <option>Amazonas</option>
+                                                    <option>Antioquia</option>
+                                                    <option>Arauca</option>
+                                                    <option>Atlántico</option>
+                                                    <option>Bolívar</option>
+                                                    <option>Boyacá</option>
+                                                    <option>Caldas</option>
+                                                    <option>Caquetá</option>
+                                                    <option>Casanare</option>
+                                                    <option>Cauca</option>
+                                                    <option>Cesar</option>
+                                                    <option>Chocó</option>
+                                                    <option>Córdoba</option>
+                                                    <option>Cundinamarca</option>
+                                                    <option>Guainía</option>
+                                                    <option>Guaviare</option>
+                                                    <option>Huila</option>
+                                                    <option>La Guajira</option>
+                                                    <option>Magdalena</option>
+                                                    <option>Meta</option>
+                                                    <option>Nariño</option>
+                                                    <option>Norte de Santander</option>
+                                                    <option>Putumayo</option>
+                                                    <option>Quindío</option>
+                                                    <option>Risaralda</option>
+                                                    <option>San Andrés, Providencia y Santa Catalina</option>
+                                                    <option>Santander</option>
+                                                    <option>Sucre</option>
+                                                    <option>Tolima</option>
+                                                    <option>Valle del Cauca</option>
+                                                    <option>Vaupés</option>
+                                                    <option>Vichada</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Barrio (Tipo texto, no obligatorio) -->
+                                            <div class="col-md-6">
+                                                <label for="cenBarrio" class="form-label small fw-semibold mb-1">Barrio</label>
+                                                <input type="text" class="form-control form-control-sm" id="cenBarrio" placeholder="Ej: Ricaurte / El Restrepo / Chapinero Central (opcional)">
+                                            </div>
+
+                                            <!-- Dirección (Obligatorio): campo moderno con constructor estructurado y vista previa -->
+                                            <div class="col-12">
+                                                <label class="form-label small fw-semibold mb-1">Dirección <span class="text-danger">*</span></label>
+                                                <div class="row g-2">
+                                                    <div class="col-6 col-md-3">
+                                                        <select class="form-select form-select-sm dir-part" id="dirTipoVia" aria-label="Tipo de vía">
+                                                            <option value="Calle" selected>Calle (CL)</option>
+                                                            <option value="Carrera">Carrera (KR)</option>
+                                                            <option value="Avenida">Avenida (AV)</option>
+                                                            <option value="Diagonal">Diagonal (DG)</option>
+                                                            <option value="Transversal">Transversal (TV)</option>
+                                                            <option value="Autopista">Autopista (AUTO)</option>
+                                                            <option value="Kilómetro">Kilómetro (KM)</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-6 col-md-3">
+                                                        <input type="text" class="form-control form-control-sm dir-part" id="dirPrincipal" placeholder="Vía / # (Ej: 30 o 57)">
+                                                    </div>
+                                                    <div class="col-6 col-md-3">
+                                                        <input type="text" class="form-control form-control-sm dir-part" id="dirPlaca" placeholder="Placa # (Ej: 17-91 Sur)">
+                                                    </div>
+                                                    <div class="col-6 col-md-3">
+                                                        <input type="text" class="form-control form-control-sm dir-part" id="dirComplemento" placeholder="Bloque / Sede / Piso">
+                                                    </div>
+                                                </div>
+                                                <div class="input-group input-group-sm mt-2">
+                                                    <span class="input-group-text"><i class="bi bi-geo-alt-fill text-danger"></i></span>
+                                                    <input type="text" class="form-control" id="cenDireccion" placeholder="Dirección formateada (Ej: Carrera 30 # 17-91 Sur)">
+                                                </div>
+                                                <div class="form-text small" id="errorNuevoCentro" style="display: none;"></div>
+                                            </div>
+
+                                            <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCancelarNuevoCentro">Cancelar</button>
+                                                <button type="button" class="btn btn-sm btn-sena" id="btnGuardarNuevoCentro"><i class="bi bi-building-check me-1"></i>Guardar centro</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Pie dentro del formulario para controlar submit obligatorio -->
+                                <div class="modal-footer px-0 pb-0 mt-4">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                    <button type="submit" class="btn btn-sena"><i class="bi bi-save me-1"></i>Guardar ficha</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal: confirmar eliminación -->
+            <div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="tituloModalEliminar" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-body text-center p-4">
+                            <i class="bi bi-exclamation-triangle text-danger display-5"></i>
+                            <h2 class="h5 mt-3" id="tituloModalEliminar">¿Eliminar esta ficha?</h2>
+                            <p class="text-secondary small mb-0">Esta acción no se puede deshacer.</p>
+                        </div>
+                        <div class="modal-footer justify-content-center border-0 pt-0">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Sí, eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<!-- FIN CONTENIDO -->
+        </main>
+    <!-- Cierra la zona derecha. -->
+    </div>
+
+    <!-- JavaScript de Bootstrap: necesario para el menú deslizable, el desplegable del usuario y los modales. -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (() => {
+            'use strict';
+
+            // 1. Solo permitir números enteros (int) en número de ficha (filtro y modal)
+            document.querySelectorAll('.solo-enteros').forEach((campo) => {
+                campo.addEventListener('input', () => {
+                    campo.value = campo.value.replace(/[^0-9]/g, '');
+                });
+            });
+
+            // 2. Programa de formación: actualizar ícono al elegir y permitir agregar nuevo con ícono
+            const selectProgramaModal = document.getElementById('ficPrograma');
+            const badgeIconoPrograma = document.getElementById('iconoProgramaSeleccionado');
+            const btnTogglePrograma = document.getElementById('btnToggleNuevoPrograma');
+            const panelNuevoPrograma = document.getElementById('panelNuevoPrograma');
+            const inputNuevoPrograma = document.getElementById('inputNuevoPrograma');
+            const selectIconoPrograma = document.getElementById('selectIconoPrograma');
+            const previewIconoNuevo = document.getElementById('previewIconoNuevoPrograma');
+            const btnGuardarPrograma = document.getElementById('btnGuardarNuevoPrograma');
+            const btnCancelarPrograma = document.getElementById('btnCancelarNuevoPrograma');
+
+            const actualizarIconoProgramaModal = () => {
+                if (!selectProgramaModal || !badgeIconoPrograma) return;
+                const opcionActiva = selectProgramaModal.options[selectProgramaModal.selectedIndex];
+                const icono = opcionActiva?.getAttribute('data-icon') || 'bi-journal-bookmark';
+                badgeIconoPrograma.innerHTML = `<i class="bi ${icono}"></i>`;
+            };
+
+            if (selectProgramaModal) {
+                selectProgramaModal.addEventListener('change', actualizarIconoProgramaModal);
+            }
+
+            if (selectIconoPrograma && previewIconoNuevo) {
+                selectIconoPrograma.addEventListener('change', () => {
+                    previewIconoNuevo.innerHTML = `<i class="bi ${selectIconoPrograma.value}"></i>`;
+                });
+            }
+
+            if (btnTogglePrograma && panelNuevoPrograma && inputNuevoPrograma) {
+                btnTogglePrograma.addEventListener('click', () => {
+                    panelNuevoPrograma.classList.toggle('d-none');
+                    if (!panelNuevoPrograma.classList.contains('d-none')) {
+                        inputNuevoPrograma.focus();
+                    }
+                });
+            }
+
+            if (btnCancelarPrograma && panelNuevoPrograma && inputNuevoPrograma) {
+                btnCancelarPrograma.addEventListener('click', () => {
+                    inputNuevoPrograma.value = '';
+                    panelNuevoPrograma.classList.add('d-none');
+                });
+            }
+
+            if (btnGuardarPrograma && inputNuevoPrograma && selectIconoPrograma && selectProgramaModal && panelNuevoPrograma) {
+                btnGuardarPrograma.addEventListener('click', () => {
+                    const nombre = inputNuevoPrograma.value.trim();
+                    const icono = selectIconoPrograma.value || 'bi-journal-bookmark';
+                    if (!nombre) {
+                        inputNuevoPrograma.focus();
+                        return;
+                    }
+
+                    document.querySelectorAll('.lista-programas').forEach((select) => {
+                        const yaExiste = Array.from(select.options).some(
+                            (opt) => opt.value.toLowerCase() === nombre.toLowerCase()
+                        );
+                        if (!yaExiste) {
+                            const opcion = document.createElement('option');
+                            opcion.value = nombre;
+                            opcion.textContent = nombre;
+                            opcion.setAttribute('data-icon', icono);
+                            select.appendChild(opcion);
+                        }
+                    });
+
+                    selectProgramaModal.value = nombre;
+                    actualizarIconoProgramaModal();
+                    inputNuevoPrograma.value = '';
+                    panelNuevoPrograma.classList.add('d-none');
+                });
+            }
+
+            // 3. Centro: botón para agregar nuevo centro con Nombre, Departamento, Barrio y Dirección
+            const btnToggleCentro = document.getElementById('btnToggleNuevoCentro');
+            const panelNuevoCentro = document.getElementById('panelNuevoCentro');
+            const btnCerrarCentro = document.getElementById('btnCerrarNuevoCentro');
+            const btnCancelarCentro = document.getElementById('btnCancelarNuevoCentro');
+            const btnGuardarCentro = document.getElementById('btnGuardarNuevoCentro');
+            const selectCentroModal = document.getElementById('ficCentro');
+
+            const cenNombre = document.getElementById('cenNombre');
+            const cenDepartamento = document.getElementById('cenDepartamento');
+            const cenBarrio = document.getElementById('cenBarrio');
+            const cenDireccion = document.getElementById('cenDireccion');
+            const dirTipoVia = document.getElementById('dirTipoVia');
+            const dirPrincipal = document.getElementById('dirPrincipal');
+            const dirPlaca = document.getElementById('dirPlaca');
+            const dirComplemento = document.getElementById('dirComplemento');
+            const errorNuevoCentro = document.getElementById('errorNuevoCentro');
+
+            const construirDireccion = () => {
+                if (!cenDireccion) return;
+                const tipo = dirTipoVia?.value || '';
+                const principal = dirPrincipal?.value.trim() || '';
+                const placa = dirPlaca?.value.trim() || '';
+                const comp = dirComplemento?.value.trim() || '';
+
+                let partes = [];
+                if (principal) partes.push(`${tipo} ${principal}`);
+                if (placa) partes.push(`# ${placa}`);
+                if (comp) partes.push(`(${comp})`);
+
+                if (partes.length > 0) {
+                    cenDireccion.value = partes.join(' ');
+                }
+            };
+
+            document.querySelectorAll('.dir-part').forEach((campoDir) => {
+                campoDir.addEventListener('input', construirDireccion);
+                campoDir.addEventListener('change', construirDireccion);
+            });
+
+            const mostrarErrorCentro = (mensaje) => {
+                if (!errorNuevoCentro) return;
+                errorNuevoCentro.textContent = mensaje;
+                errorNuevoCentro.className = 'form-text small text-danger fw-semibold';
+                errorNuevoCentro.style.display = 'block';
+            };
+
+            const limpiarPanelCentro = () => {
+                if (cenNombre) cenNombre.value = '';
+                if (cenDepartamento) cenDepartamento.selectedIndex = 0;
+                if (cenBarrio) cenBarrio.value = '';
+                if (dirPrincipal) dirPrincipal.value = '';
+                if (dirPlaca) dirPlaca.value = '';
+                if (dirComplemento) dirComplemento.value = '';
+                if (cenDireccion) cenDireccion.value = '';
+                if (errorNuevoCentro) {
+                    errorNuevoCentro.textContent = '';
+                    errorNuevoCentro.style.display = 'none';
+                }
+            };
+
+            if (btnToggleCentro && panelNuevoCentro && cenNombre) {
+                btnToggleCentro.addEventListener('click', () => {
+                    panelNuevoCentro.classList.toggle('d-none');
+                    if (!panelNuevoCentro.classList.contains('d-none')) {
+                        cenNombre.focus();
+                    }
+                });
+            }
+
+            [btnCerrarCentro, btnCancelarCentro].forEach((btn) => {
+                if (btn && panelNuevoCentro) {
+                    btn.addEventListener('click', () => {
+                        limpiarPanelCentro();
+                        panelNuevoCentro.classList.add('d-none');
+                    });
+                }
+            });
+
+            if (btnGuardarCentro && selectCentroModal && panelNuevoCentro) {
+                btnGuardarCentro.addEventListener('click', () => {
+                    construirDireccion();
+                    const nombre = cenNombre?.value.trim() || '';
+                    const direccion = cenDireccion?.value.trim() || '';
+
+                    if (!nombre) {
+                        mostrarErrorCentro('El campo Nombre del centro es obligatorio.');
+                        cenNombre?.focus();
+                        return;
+                    }
+                    if (!direccion) {
+                        mostrarErrorCentro('El campo Dirección es obligatorio.');
+                        cenDireccion?.focus();
+                        return;
+                    }
+
+                    document.querySelectorAll('.lista-centros').forEach((select) => {
+                        const yaExiste = Array.from(select.options).some(
+                            (opt) => opt.value.toLowerCase() === nombre.toLowerCase()
+                        );
+                        if (!yaExiste) {
+                            const opcion = document.createElement('option');
+                            opcion.value = nombre;
+                            opcion.textContent = nombre;
+                            select.appendChild(opcion);
+                        }
+                    });
+
+                    selectCentroModal.value = nombre;
+                    limpiarPanelCentro();
+                    panelNuevoCentro.classList.add('d-none');
+                });
+            }
+
+            // 4. Validación obligatoria al guardar ficha (no permite guardar hasta completar todos los campos)
+            const formFicha = document.getElementById('formFicha');
+            const modalFichaEl = document.getElementById('modalFicha');
+
+            if (formFicha) {
+                formFicha.addEventListener('submit', (event) => {
+                    if (!formFicha.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    } else {
+                        event.preventDefault();
+                        const modalInstance = bootstrap.Modal.getInstance(modalFichaEl);
+                        if (modalInstance) modalInstance.hide();
+                    }
+                    formFicha.classList.add('was-validated');
+                }, false);
+            }
+
+            // 5. Modal Asociar usuarios (Aprendices / Instructor)
+            const panelDetalle = document.getElementById('panelDetalleAsociacion');
+            const tituloDetalle = document.getElementById('tituloDetalleAsociacion');
+            const contenidoDetalle = document.getElementById('contenidoDetalleAsociacion');
+            const asocFichaSelect = document.getElementById('asocFichaSelect');
+
+            document.getElementById('btnAsociarAprendices')?.addEventListener('click', () => {
+                const ficha = asocFichaSelect?.value || '2875412';
+                tituloDetalle.textContent = `Asociar aprendices a la ficha ${ficha}`;
+                contenidoDetalle.innerHTML = `
+                    <div class="mb-2">
+                        <input type="text" class="form-control form-control-sm" placeholder="Buscar aprendiz por nombre o documento...">
+                    </div>
+                    <div class="form-check small"><input class="form-check-input" type="checkbox" id="aprA" checked><label class="form-check-label" for="aprA">Valentina Rojas Gómez (1023456789)</label></div>
+                    <div class="form-check small"><input class="form-check-input" type="checkbox" id="aprB" checked><label class="form-check-label" for="aprB">Juan David Martínez López (1098765432)</label></div>
+                    <div class="form-check small"><input class="form-check-input" type="checkbox" id="aprC"><label class="form-check-label" for="aprC">Mariana Torres Castillo (1012345678)</label></div>
+                    <button type="button" class="btn btn-sm btn-sena mt-2" onclick="this.closest('#panelDetalleAsociacion').innerHTML='<div class=\\'text-success small fw-semibold\\'><i class=\\'bi bi-check-circle me-1\\'></i>Aprendices asociados a la ficha ${ficha}.</div>'">Guardar aprendices</button>
+                `;
+                panelDetalle.classList.remove('d-none');
+            });
+
+            document.getElementById('btnAsociarInstructor')?.addEventListener('click', () => {
+                const ficha = asocFichaSelect?.value || '2875412';
+                tituloDetalle.textContent = `Asociar instructor a la ficha ${ficha}`;
+                contenidoDetalle.innerHTML = `
+                    <select class="form-select form-select-sm mb-2">
+                        <option selected>Carlos Andrés Méndez — Desarrollo de Software</option>
+                        <option>Laura Patricia Gómez — Ingeniería y Calidad</option>
+                        <option>Diego Fernando Ortiz — Gestión de Proyectos</option>
+                    </select>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="this.closest('#panelDetalleAsociacion').innerHTML='<div class=\\'text-primary small fw-semibold\\'><i class=\\'bi bi-check-circle me-1\\'></i>Instructor asociado a la ficha ${ficha}.</div>'">Guardar instructor</button>
+                `;
+                panelDetalle.classList.remove('d-none');
+            });
+        })();
+    </script>
+<!-- Cierra el cuerpo. -->
+</body>
+<!-- Cierra el documento. -->
+</html>

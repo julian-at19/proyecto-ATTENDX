@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas | AttendX</title>
+    <!-- CSS de Bootstrap 5.3.3 desde URL predeterminada-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--libreria de iconos de Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!--llama a los estios personalizados-->
+    <link href="CSS/estilos.css" rel="stylesheet">
+
+</head>
+<body class="bg-body-tertiary">
+    <!--menu lateral-->
+    <!--offcambas en las pantallas menores al IG es un manel ociulto que se desliza-->
+    <!--desde el Ig se muestra normal. offcamvas-strat lo hace salir por la izquierda. didebar es muestra de la clase el id usa el boton q lo abre-->
+    <!-- MENÚ LATERAL -->
+    <aside class="offcanvas-lg offcanvas-start sidebar"
+           tabindex="-1" id="menuLateral" aria-labelledby="tituloMenu">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title" id="tituloMenu"><i class="bi bi-qr-code-scan me-2"></i>ATTENDX</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-3">
+            <a href="dashboard.html" class="d-none d-lg-flex align-items-center mb-3 text-white text-decoration-none fs-5 fw-bold">
+                <i class="bi bi-qr-code-scan me-2 text-sena"></i> ATTENDX
+            </a>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <!--Modulo "INICIO"-->
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-house me-2"></i>Inicio</a></li>
+                <!--Modulo "USUARIOS"-->
+                <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="bi bi-people me-2"></i>Usuarios</a></li>
+                <!--Modulo "APRENDICES"-->
+                <li class="nav-item"><a href="" class="nav-link"><i class="bi bi-backpack3 me-2"></i>Aprendices</a></li>
+                <!--Modulo "FICHAS" y activo para resaltar en amarillo-->
+                <li class="nav-item"><a href="fichas.html" class="nav-link"><i class="bi bi-journals me-2"></i>Fichas</a></li>
+                <!--Modulo "HORARIOS"-->
+                <li class="nav-item"><a href="horarios.html" class="nav-link"><i class="bi bi-calendar-week me-2"></i>Horarios</a></li>
+                <!--Modulo "ASISTENCIA QR"-->
+                <li class="nav-item"><a href="" class="nav-link"><i class="bi bi-hand-index me-2"></i>Asistencia QR</a></li>
+                <!--Modulo "JUSTIFICACIONES"-->
+                <li class="nav-item"><a href="" class="nav-link"><i class="bi bi-check2-all me-2"></i>Justificaciones</a></li>
+                <!--Modulo "COMPETENCIAS"-->
+                <li class="nav-item"><a href="" class="nav-link"><i class="bi bi-boxes me-2"></i>Competencias</a></li>
+                <!--Modulo "RESULTADOS"-->
+                <li class="nav-item"><a href="" class="nav-link"><i class="bi bi-clipboard-check me-2"></i>Resultados</a></li>
+                <!--Modulo "NOTAS"-->
+                <li class="nav-item"><a href="notas.html" class="nav-link active" aria-current="page"><i class="bi bi-feather me-2"></i>Notas</a></li>
+                <!--Modulo "REPORTES"-->
+                <li class="nav-item"><a href="" class="nav-link"><i class="bi bi-file-bar-graph me-2"></i>Reportes</a></li>
+            </ul>
+
+            <hr>
+            <a href="index.html" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-box-arrow-left me-1"></i>Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+        <!--zona derecha-->
+        <!--Muestra clase contenido aplica el margin-left en computador-->
+        <div class="contenido">
+            <!--Barra superior-->
+            <!--Barra blanca con borde inferior, sticky-top la deja pegada arriba al hacer scroll-->
+            <nav class="navbar bg-white border-bottom px-3 sticky-top">
+                <!--boton para abrir el menu en celular, d-lg none lo oculta en computador (alla el menu siembre se ve) data-bs-toggle="offcanvas"-->
+                <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menu">
+                    <!--icono de hamburguesa-->
+                    <i class="bi bi-list"></i>
+                    <!--cierra el boton-->
+                </button>
+                <!--Texto de la barra; se culta en celulares  muy pequenos (d-none d-sm-incline)-->
+                <span class="navbar-text fw-semibold d-none d-sm-inline">Panel de administración</span>
+                <!--Menu desplegable del usuario; ms-auto lo empula a la derecha-->
+                <div class="dropdown ms-auto">
+                    <!--Boton que abre el desplegable, dropdown-toggle dibuja la flechita; fata-bs-toggle lo hace funcionar-->
+                    <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <!--icono de usuario-->
+                        <i class="bi bi-person-circle fs-5"></i>
+                        <!--Nombre del usuario, visible desde tablet-->
+                        <span class="d-none d-md-inline">Admin AttendX</span>
+                        <!--Cierra el boton-->
+                    </button>
+                    <!--lista de opciones, dropdown-menu-end la alinea a la derecha para que no se slaga de la pantalla-->
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
+                        <!--encabezado no clicable dentro del menu-->
+                        <li><h6 class="dropdown-header">admin@sena.edu.co</h6></li>
+                        <!--opcion del menu (pantall aun no construida)-->
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Mi perfil</a></li>
+                        <!--linea separadora-->
+                        <li><hr class="dropdown-divider"></li>
+                        <!--otra forma de salir, en rojo (text-danger)-->
+                        <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-left me-2"></i>Cerrar sesión</a></li>
+                        <!--cierra la lista-->
+                    </ul>
+                    <!--cierra el desplegable-->
+                </div>
+                <!--cierra la barra superior-->
+            </nav>
+            <!--contenido de la pagina-->
+            <!--relleno 3 en celular y 4 desde tablet-->
+            <main class="p-3 p-md-4">
+<!-- INICIO CONTENIDO -->
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Gestión de notas e instructores</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Notas</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="notas-maestro-detalle">
+    <aside class="lista-fichas" aria-label="Fichas disponibles">
+        <div class="lista-fichas-header">
+            <h2 class="h5 mb-1">Fichas y cursos</h2>
+            <small>Asignación actual de instructores</small>
+        </div>
+
+        <a href="#detalle-ficha" class="item-ficha activo" aria-current="true">
+            <span class="item-ficha-ficha">Ficha 2873973</span>
+            <strong>Programación de Software</strong>
+            <span><i class="bi bi-person me-1"></i>Carlos Mendoza</span>
+        </a>
+        <a href="#detalle-ficha" class="item-ficha">
+            <span class="item-ficha-ficha">Ficha 2873981</span>
+            <strong>Inglés Técnico</strong>
+            <span><i class="bi bi-person me-1"></i>Laura Rodríguez</span>
+        </a>
+        <a href="#detalle-ficha" class="item-ficha">
+            <span class="item-ficha-ficha">Ficha 2873996</span>
+            <strong>Justicia y Paz</strong>
+            <span><i class="bi bi-person me-1"></i>Andrés Gómez</span>
+        </a>
+        <a href="#detalle-ficha" class="item-ficha">
+            <span class="item-ficha-ficha">Ficha 2874002</span>
+            <strong>Investigación Aplicada</strong>
+            <span><i class="bi bi-person me-1"></i>Mónica Torres</span>
+        </a>
+        <a href="#detalle-ficha" class="item-ficha">
+            <span class="item-ficha-ficha">Ficha 2874015</span>
+            <strong>Base de Datos</strong>
+            <span><i class="bi bi-person me-1"></i>Julián Ramírez</span>
+        </a>
+    </aside>
+
+    <section class="detalle-ficha" id="detalle-ficha">
+        <header class="detalle-ficha-header">
+            <div>
+                <span class="detalle-ficha-etiqueta">Ficha 2873973</span>
+                <h2 class="h4 mb-1">Programación de Software</h2>
+                <p class="text-secondary mb-0">10 aprendices registrados</p>
+            </div>
+            <div class="asignacion-instructor">
+                <label class="form-label fw-semibold" for="instructor-ficha">Instructor asignado</label>
+                <select class="form-select" id="instructor-ficha">
+                    <option selected>Carlos Mendoza</option>
+                    <option>Laura Rodríguez</option>
+                    <option>Andrés Gómez</option>
+                    <option>Mónica Torres</option>
+                    <option>Julián Ramírez</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="tabla-notas-contenedor">
+            <table class="table table-hover align-middle mb-0 tabla-notas">
+                <thead>
+                    <tr>
+                        <th>Aprendiz</th>
+                        <th>Documento</th>
+                        <th class="text-center">Actividad 1</th>
+                        <th class="text-center">Actividad 2</th>
+                        <th class="text-center">Proyecto</th>
+                        <th class="text-center">Promedio</th>
+                        <th class="text-center">Estado</th>
+                        <th class="text-center">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>María Fernández</strong></td><td>1023456789</td><td class="text-center">4.5</td><td class="text-center">4.2</td><td class="text-center">4.7</td><td class="text-center fw-bold">4.5</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><div class="d-flex justify-content-center gap-1"><a href="#editar-nota-maria" class="btn btn-sm btn-sena"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar María Fernández</span></a><a href="#eliminar-estudiante-general" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Eliminar María Fernández</span></a></div></td></tr>
+                    <tr><td><strong>Juan Pérez</strong></td><td>1034567890</td><td class="text-center">3.8</td><td class="text-center">4.0</td><td class="text-center">3.9</td><td class="text-center fw-bold">3.9</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><div class="d-flex justify-content-center gap-1"><a href="#editar-nota-general" class="btn btn-sm btn-sena"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar Juan Pérez</span></a><a href="#eliminar-estudiante-juan" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Eliminar Juan Pérez</span></a></div></td></tr>
+                    <tr><td><strong>Valentina Ruiz</strong></td><td>1045678901</td><td class="text-center">4.8</td><td class="text-center">4.6</td><td class="text-center">4.9</td><td class="text-center fw-bold">4.8</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><div class="d-flex justify-content-center gap-1"><a href="#editar-nota-general" class="btn btn-sm btn-sena"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar Valentina Ruiz</span></a><a href="#eliminar-estudiante-general" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Eliminar Valentina Ruiz</span></a></div></td></tr>
+                    <tr><td><strong>Santiago López</strong></td><td>1056789012</td><td class="text-center">2.9</td><td class="text-center">3.1</td><td class="text-center">3.0</td><td class="text-center fw-bold">3.0</td><td class="text-center"><span class="estado-nota no-aprobado">No aprobado</span></td><td class="text-center"><div class="d-flex justify-content-center gap-1"><a href="#editar-nota-general" class="btn btn-sm btn-sena"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar Santiago López</span></a><a href="#eliminar-estudiante-general" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Eliminar Santiago López</span></a></div></td></tr>
+                    <tr><td><strong>Camila Vargas</strong></td><td>1067890123</td><td class="text-center">4.1</td><td class="text-center">3.7</td><td class="text-center">4.2</td><td class="text-center fw-bold">4.0</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><div class="d-flex justify-content-center gap-1"><a href="#editar-nota-general" class="btn btn-sm btn-sena"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar Camila Vargas</span></a><a href="#eliminar-estudiante-general" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Eliminar Camila Vargas</span></a></div></td></tr>
+                    <tr><td><strong>Andrés Castillo</strong></td><td>1078901234</td><td class="text-center">3.5</td><td class="text-center">3.9</td><td class="text-center">3.8</td><td class="text-center fw-bold">3.7</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><div class="d-flex justify-content-center gap-1"><a href="#editar-nota-general" class="btn btn-sm btn-sena"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar Andrés Castillo</span></a><a href="#eliminar-estudiante-general" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Eliminar Andrés Castillo</span></a></div></td></tr>
+                    <tr><td><strong>Laura Martínez</strong></td><td>1089012345</td><td class="text-center">2.5</td><td class="text-center">2.8</td><td class="text-center">3.0</td><td class="text-center fw-bold">2.8</td><td class="text-center"><span class="estado-nota no-aprobado">No aprobado</span></td><td class="text-center"><div class="d-flex justify-content-center gap-1"><a href="#editar-nota-general" class="btn btn-sm btn-sena"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar Laura Martínez</span></a><a href="#eliminar-estudiante-general" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Eliminar Laura Martínez</span></a></div></td></tr>
+                    <tr><td><strong>Daniel Gómez</strong></td><td>1090123456</td><td class="text-center">4.3</td><td class="text-center">4.5</td><td class="text-center">4.4</td><td class="text-center fw-bold">4.4</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><div class="d-flex justify-content-center gap-1"><a href="#editar-nota-general" class="btn btn-sm btn-sena"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar Daniel Gómez</span></a><a href="#eliminar-estudiante-general" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Eliminar Daniel Gómez</span></a></div></td></tr>
+                    <tr><td><strong>Nicolás Rojas</strong></td><td>1101234567</td><td class="text-center">3.2</td><td class="text-center">2.9</td><td class="text-center">3.4</td><td class="text-center fw-bold">3.2</td><td class="text-center"><span class="estado-nota no-aprobado">No aprobado</span></td><td class="text-center"><div class="d-flex justify-content-center gap-1"><a href="#editar-nota-general" class="btn btn-sm btn-sena"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar Nicolás Rojas</span></a><a href="#eliminar-estudiante-general" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Eliminar Nicolás Rojas</span></a></div></td></tr>
+                    <tr><td><strong>Paula Herrera</strong></td><td>1112345678</td><td class="text-center">4.6</td><td class="text-center">4.4</td><td class="text-center">4.5</td><td class="text-center fw-bold">4.5</td><td class="text-center"><span class="estado-nota aprobado">Aprobado</span></td><td class="text-center"><div class="d-flex justify-content-center gap-1"><a href="#editar-nota-general" class="btn btn-sm btn-sena"><i class="bi bi-pencil-square"></i><span class="visually-hidden">Editar Paula Herrera</span></a><a href="#eliminar-estudiante-general" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Eliminar Paula Herrera</span></a></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<section class="card modulo-agregar-nota mt-4" aria-labelledby="titulo-agregar-nota">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h2 class="h5 mb-1" id="titulo-agregar-nota"><i class="bi bi-journal-plus me-2"></i>Agregar nueva nota</h2>
+            <small class="text-secondary">Los campos marcados con * son obligatorios.</small>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <form action="notas.html" method="get">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-ficha">Ficha *</label>
+                    <select class="form-select" id="nota-ficha" name="ficha" required>
+                        <option value="" selected disabled>Seleccione una ficha</option>
+                        <option value="2873973">2873973 - Programación de Software</option>
+                        <option value="2873981">2873981 - Inglés Técnico</option>
+                        <option value="2873996">2873996 - Justicia y Paz</option>
+                        <option value="2874002">2874002 - Investigación Aplicada</option>
+                        <option value="2874015">2874015 - Base de Datos</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-aprendiz">Aprendiz *</label>
+                    <select class="form-select" id="nota-aprendiz" name="aprendiz" required>
+                        <option value="" selected disabled>Seleccione un aprendiz</option>
+                        <option>María Fernández</option>
+                        <option>Juan Pérez</option>
+                        <option>Valentina Ruiz</option>
+                        <option>Santiago López</option>
+                        <option>Camila Vargas</option>
+                        <option>Andrés Castillo</option>
+                        <option>Laura Martínez</option>
+                        <option>Daniel Gómez</option>
+                        <option>Nicolás Rojas</option>
+                        <option>Paula Herrera</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-instructor">Instructor *</label>
+                    <select class="form-select" id="nota-instructor" name="instructor" required>
+                        <option value="" selected disabled>Seleccione un instructor</option>
+                        <option>Carlos Mendoza</option>
+                        <option>Laura Rodríguez</option>
+                        <option>Andrés Gómez</option>
+                        <option>Mónica Torres</option>
+                        <option>Julián Ramírez</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-actividad">Actividad / resultado *</label>
+                    <input class="form-control" id="nota-actividad" name="actividad"
+                           type="text" placeholder="Ejemplo: Proyecto final" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="nota-actividad-uno">Actividad 1 *</label>
+                    <input class="form-control" id="nota-actividad-uno" name="actividad_uno"
+                           type="number" min="0" max="5" step="0.1" placeholder="0.0 - 5.0" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="nota-actividad-dos">Actividad 2 *</label>
+                    <input class="form-control" id="nota-actividad-dos" name="actividad_dos"
+                           type="number" min="0" max="5" step="0.1" placeholder="0.0 - 5.0" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="nota-proyecto">Proyecto *</label>
+                    <input class="form-control" id="nota-proyecto" name="proyecto"
+                           type="number" min="0" max="5" step="0.1" placeholder="0.0 - 5.0" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-periodo">Periodo académico *</label>
+                    <select class="form-select" id="nota-periodo" name="periodo" required>
+                        <option value="" selected disabled>Seleccione un periodo</option>
+                        <option>Primer trimestre</option>
+                        <option>Segundo trimestre</option>
+                        <option>Final</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="nota-observacion">Observación</label>
+                    <input class="form-control" id="nota-observacion" name="observacion"
+                           type="text" maxlength="150" placeholder="Observación opcional">
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <button type="reset" class="btn btn-outline-secondary">Limpiar</button>
+                <button type="submit" class="btn btn-sena"><i class="bi bi-check2-circle me-1"></i>Enviar nota</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="card modulo-editar-nota mt-4" id="editar-nota-maria" aria-labelledby="titulo-editar-nota">
+    <div class="card-header">
+        <h2 class="h5 mb-1" id="titulo-editar-nota"><i class="bi bi-pencil-square me-2"></i>Editar nota de María Fernández</h2>
+        <small class="text-secondary">Todos los campos son obligatorios para actualizar la nota.</small>
+    </div>
+    <div class="card-body">
+        <form action="notas.html" method="get">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="editar-nombre-maria">Aprendiz *</label>
+                    <input class="form-control" id="editar-nombre-maria" name="aprendiz" type="text" value="María Fernández" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="editar-documento-maria">Documento *</label>
+                    <input class="form-control" id="editar-documento-maria" name="documento" type="text" value="1023456789" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="editar-actividad-uno-maria">Actividad 1 *</label>
+                    <input class="form-control" id="editar-actividad-uno-maria" name="actividad_uno" type="number" min="0" max="5" step="0.1" value="4.5" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="editar-actividad-dos-maria">Actividad 2 *</label>
+                    <input class="form-control" id="editar-actividad-dos-maria" name="actividad_dos" type="number" min="0" max="5" step="0.1" value="4.2" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="editar-proyecto-maria">Proyecto *</label>
+                    <input class="form-control" id="editar-proyecto-maria" name="proyecto" type="number" min="0" max="5" step="0.1" value="4.7" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="editar-instructor-maria">Instructor *</label>
+                    <select class="form-select" id="editar-instructor-maria" name="instructor" required>
+                        <option selected>Carlos Mendoza</option>
+                        <option>Laura Rodríguez</option>
+                        <option>Andrés Gómez</option>
+                        <option>Mónica Torres</option>
+                        <option>Julián Ramírez</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="editar-observacion-maria">Observación *</label>
+                    <input class="form-control" id="editar-observacion-maria" name="observacion" type="text" value="Desempeño aprobado" required>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <button type="reset" class="btn btn-outline-secondary">Restablecer</button>
+                <button type="submit" class="btn btn-sena"><i class="bi bi-check2-circle me-1"></i>Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="card modulo-editar-nota mt-4" id="editar-nota-general" aria-labelledby="titulo-editar-general">
+    <div class="card-header"><h2 class="h5 mb-1" id="titulo-editar-general"><i class="bi bi-pencil-square me-2"></i>Editar nota del estudiante</h2><small class="text-secondary">Todos los campos son obligatorios.</small></div>
+    <div class="card-body">
+        <form action="notas.html" method="get">
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label fw-semibold" for="editar-aprendiz-general">Aprendiz *</label>
+                    <select class="form-select" id="editar-aprendiz-general" name="aprendiz" required><option value="" selected disabled>Seleccione un estudiante</option><option>María Fernández</option><option>Juan Pérez</option><option>Valentina Ruiz</option><option>Santiago López</option><option>Camila Vargas</option><option>Andrés Castillo</option><option>Laura Martínez</option><option>Daniel Gómez</option><option>Nicolás Rojas</option><option>Paula Herrera</option></select>
+                </div>
+                <div class="col-md-6"><label class="form-label fw-semibold" for="editar-documento-general">Documento *</label><input class="form-control" id="editar-documento-general" name="documento" type="text" placeholder="Número de documento" required></div>
+                <div class="col-md-4"><label class="form-label fw-semibold" for="editar-actividad-uno-general">Actividad 1 *</label><input class="form-control" id="editar-actividad-uno-general" name="actividad_uno" type="number" min="0" max="5" step="0.1" required></div>
+                <div class="col-md-4"><label class="form-label fw-semibold" for="editar-actividad-dos-general">Actividad 2 *</label><input class="form-control" id="editar-actividad-dos-general" name="actividad_dos" type="number" min="0" max="5" step="0.1" required></div>
+                <div class="col-md-4"><label class="form-label fw-semibold" for="editar-proyecto-general">Proyecto *</label><input class="form-control" id="editar-proyecto-general" name="proyecto" type="number" min="0" max="5" step="0.1" required></div>
+                <div class="col-md-12"><label class="form-label fw-semibold" for="editar-observacion-general">Observación *</label><input class="form-control" id="editar-observacion-general" name="observacion" type="text" maxlength="150" required></div>
+            </div>
+            <div class="d-flex justify-content-end gap-2 mt-4"><button type="reset" class="btn btn-outline-secondary">Restablecer</button><button type="submit" class="btn btn-sena">Guardar cambios</button></div>
+        </form>
+    </div>
+</section>
+
+<section class="card modulo-eliminar-estudiante mt-4" id="eliminar-estudiante-juan" aria-labelledby="titulo-eliminar-estudiante">
+    <div class="card-header">
+        <h2 class="h5 mb-1" id="titulo-eliminar-estudiante"><i class="bi bi-trash me-2"></i>Eliminar estudiante</h2>
+    </div>
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <strong>Juan Pérez</strong>
+            <p class="text-secondary mb-0">Documento 1034567890 · Ficha 2873973</p>
+        </div>
+        <form action="notas.html" method="get">
+            <input type="hidden" name="eliminar_estudiante" value="1034567890">
+            <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Eliminar estudiante</button>
+        </form>
+    </div>
+</section>
+
+<section class="card modulo-eliminar-estudiante mt-4" id="eliminar-estudiante-general" aria-labelledby="titulo-eliminar-general">
+    <div class="card-header"><h2 class="h5 mb-1" id="titulo-eliminar-general"><i class="bi bi-trash me-2"></i>Eliminar estudiante</h2></div>
+    <div class="card-body">
+        <form action="notas.html" method="get" class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div class="flex-grow-1"><label class="form-label fw-semibold" for="eliminar-aprendiz-general">Estudiante *</label>
+                <select class="form-select" id="eliminar-aprendiz-general" name="eliminar_estudiante" required><option value="" selected disabled>Seleccione un estudiante</option><option value="1023456789">María Fernández</option><option value="1034567890">Juan Pérez</option><option value="1045678901">Valentina Ruiz</option><option value="1056789012">Santiago López</option><option value="1067890123">Camila Vargas</option><option value="1078901234">Andrés Castillo</option><option value="1089012345">Laura Martínez</option><option value="1090123456">Daniel Gómez</option><option value="1101234567">Nicolás Rojas</option><option value="1112345678">Paula Herrera</option></select>
+            </div>
+            <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Eliminar estudiante</button>
+        </form>
+    </div>
+</section>
+
+</main>
+</div>
+</body>
+</html>
+

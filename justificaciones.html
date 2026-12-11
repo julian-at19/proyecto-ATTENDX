@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Registro de justificaciones de asistencia para aprendices SENA">
+    <title>Justificaciones de asistencia | ATTENDX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
+    <style>
+        @media print {
+            .sidebar,
+            .navbar,
+            .acciones-pagina,
+            .formulario-justificacion,
+            .filtros {
+                display: none !important;
+            }
+
+            .contenido {
+                margin: 0 !important;
+            }
+
+            main {
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-body-tertiary">
+    <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="menuLateral" aria-labelledby="tituloMenu">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h2 class="offcanvas-title fs-5" id="tituloMenu"><i class="bi bi-qr-code-scan me-2"></i>ATTENDX</h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-3">
+            <a href="dashboard.html" class="d-none d-lg-flex align-items-center mb-3 text-white text-decoration-none fs-5 fw-bold">
+                <i class="bi bi-qr-code-scan me-2 text-sena"></i>ATTENDX
+            </a>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-house me-2"></i>Inicio</a></li>
+                <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="bi bi-people me-2"></i>Usuarios</a></li>
+                <li class="nav-item"><a href="aprendices.html" class="nav-link"><i class="bi bi-backpack3 me-2"></i>Aprendices</a></li>
+                <li class="nav-item"><a href="fichas.html" class="nav-link"><i class="bi bi-journals me-2"></i>Fichas</a></li>
+                <li class="nav-item"><a href="horarios.html" class="nav-link"><i class="bi bi-calendar-week me-2"></i>Horarios</a></li>
+                <li class="nav-item"><a href="competencias.html" class="nav-link"><i class="bi bi-boxes me-2"></i>Competencias</a></li>
+                <li class="nav-item"><a href="asistencia-qr.html" class="nav-link"><i class="bi bi-qr-code me-2"></i>Asistencia QR</a></li>
+                <li class="nav-item"><a href="justificaciones.html" class="nav-link active" aria-current="page">⮞ <i class="bi bi-check2-all me-2"></i>Justificaciones</a></li>
+                <li class="nav-item"><a href="resultados.html" class="nav-link"><i class="bi bi-clipboard-check me-2"></i>Resultados</a></li>
+                <li class="nav-item"><a href="reportes.html" class="nav-link"><i class="bi bi-file-bar-graph me-2"></i>Reportes</a></li>
+            </ul>
+            <hr>
+            <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-left me-1"></i>Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <div class="contenido">
+        <nav class="navbar bg-white border-bottom px-3 sticky-top">
+            <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-label="Abrir menú">
+                <i class="bi bi-list"></i>
+            </button>
+            <span class="navbar-text fw-semibold d-none d-sm-inline">Panel de administración SENA</span>
+            <div class="dropdown ms-auto">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-person-circle fs-5"></i><span class="d-none d-md-inline">Administrador</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+                    <li><h6 class="dropdown-header">Administrador ATTENDX</h6></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-left me-2"></i>Cerrar sesión</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="p-3 p-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h1 class="h3 mb-1">Justificaciones de asistencia</h1>
+                    <p class="text-secondary mb-2">Gestiona las novedades y solicitudes de los aprendices de la ficha.</p>
+                    <nav aria-label="Migas de pan">
+                        <ol class="breadcrumb mb-0 small">
+                            <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Justificaciones</li>
+                        </ol>
+                    </nav>
+                </div>
+                <button type="button" class="btn btn-outline-secondary acciones-pagina" id="btnImprimir"><i class="bi bi-printer me-1"></i>Imprimir</button>
+            </div>
+
+            <div id="mensajeEstado" class="alert d-none" role="status" aria-live="polite"></div>
+
+            <section class="row row-cols-2 row-cols-xl-4 g-3 mb-4" aria-label="Resumen de solicitudes">
+                <div class="col"><article class="card tarjeta-kpi shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3"><div class="icono-kpi bg-primary-subtle text-primary"><i class="bi bi-file-earmark-text"></i></div><div><p class="text-secondary small mb-0">Solicitudes</p><h2 class="h4 mb-0" id="totalSolicitudes">0</h2></div></div></article></div>
+                <div class="col"><article class="card tarjeta-kpi shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3"><div class="icono-kpi bg-warning-subtle text-warning-emphasis"><i class="bi bi-hourglass-split"></i></div><div><p class="text-secondary small mb-0">Pendientes</p><h2 class="h4 mb-0" id="totalPendientes">0</h2></div></div></article></div>
+                <div class="col"><article class="card tarjeta-kpi shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3"><div class="icono-kpi bg-success-subtle text-success"><i class="bi bi-check-circle"></i></div><div><p class="text-secondary small mb-0">Aprobadas</p><h2 class="h4 mb-0" id="totalAprobadas">0</h2></div></div></article></div>
+                <div class="col"><article class="card tarjeta-kpi shadow-sm h-100"><div class="card-body d-flex align-items-center gap-3"><div class="icono-kpi bg-danger-subtle text-danger"><i class="bi bi-x-circle"></i></div><div><p class="text-secondary small mb-0">Rechazadas</p><h2 class="h4 mb-0" id="totalRechazadas">0</h2></div></div></article></div>
+            </section>
+
+            <section class="card border-0 shadow-sm mb-4 formulario-justificacion" aria-labelledby="tituloFormulario">
+                <div class="card-body">
+                    <h2 class="h5 mb-3" id="tituloFormulario">Registrar una justificación</h2>
+                    <form id="formJustificacion" class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="aprendiz" class="form-label">Aprendiz (ficha de ejemplo: ADSO 2828473)</label>
+                            <select class="form-select" id="aprendiz" required>
+                                <option value="">Selecciona un aprendiz</option>
+                                <option value="100000001">Valentina Rojas Gómez — 100000001</option>
+                                <option value="100000002">Juan David Martínez López — 100000002</option>
+                                <option value="100000003">Mariana Torres Castillo — 100000003</option>
+                                <option value="100000004">Samuel Herrera Díaz — 100000004</option>
+                                <option value="100000005">Isabella Ramírez Cruz — 100000005</option>
+                                <option value="100000006">Andrés Felipe Castro Mora — 100000006</option>
+                                <option value="100000007">Camila Vargas Jiménez — 100000007</option>
+                                <option value="100000008">Nicolás Ospina Reyes — 100000008</option>
+                                <option value="100000009">Sara Cárdenas Ruiz — 100000009</option>
+                                <option value="100000010">Mateo Sánchez Pardo — 100000010</option>
+                                <option value="100000011">Luciana Pérez Silva — 100000011</option>
+                                <option value="100000012">Daniela Moreno Gil — 100000012</option>
+                                <option value="100000013">Sebastián Álvarez León — 100000013</option>
+                                <option value="100000014">Gabriela Mendoza Ortiz — 100000014</option>
+                                <option value="100000015">Tomás Cifuentes Lara — 100000015</option>
+                                <option value="100000016">Salomé Pineda Hoyos — 100000016</option>
+                                <option value="100000017">Jerónimo Arias Franco — 100000017</option>
+                                <option value="100000018">Antonia Beltrán Cano — 100000018</option>
+                                <option value="100000019">Miguel Ángel Lozano Páez — 100000019</option>
+                                <option value="100000020">Paula Andrea Suárez Navas — 100000020</option>
+                                <option value="100000021">Felipe Duque Salazar — 100000021</option>
+                                <option value="100000022">Luisa Fernanda Gallego Marín — 100000022</option>
+                                <option value="100000023">Gabriel Osorio Muñoz — 100000023</option>
+                                <option value="100000024">Renata Valencia Correa — 100000024</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label for="fechaEvento" class="form-label">Fecha de la novedad</label>
+                            <input type="date" class="form-control" id="fechaEvento" required>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label for="tipo" class="form-label">Tipo de novedad</label>
+                            <select class="form-select" id="tipo" required>
+                                <option value="">Selecciona el tipo</option>
+                                <option>Inasistencia</option>
+                                <option>Tardanza</option>
+                                <option>Permiso</option>
+                                <option>Cita médica</option>
+                                <option>Calamidad familiar</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="motivo" class="form-label">Motivo</label>
+                            <textarea class="form-control" id="motivo" rows="3" maxlength="500" placeholder="Explica brevemente el motivo de la solicitud." required></textarea>
+                            <div class="form-text">Comparte solo la información necesaria; evita incluir datos personales o médicos sensibles.</div>
+                        </div>
+                        <div class="col-12 col-md-7">
+                            <label for="soporte" class="form-label">Soporte (opcional)</label>
+                            <input type="file" class="form-control" id="soporte" accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="form-text">Prototipo académico: se guarda el nombre del archivo en este navegador; no se carga al SENA.</div>
+                        </div>
+                        <div class="col-12 col-md-5 d-flex align-items-end gap-2">
+                            <button type="submit" class="btn btn-sena flex-grow-1" id="btnGuardar"><i class="bi bi-send me-1"></i>Registrar solicitud</button>
+                            <button type="button" class="btn btn-outline-secondary d-none" id="btnCancelarEdicion">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm" aria-labelledby="tituloTabla">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h2 class="h5 mb-1" id="tituloTabla">Solicitudes registradas</h2>
+                        <p class="text-secondary small mb-0">Filtra las solicitudes y revisa su estado.</p>
+                    </div>
+                    <form class="row g-2 mb-3 filtros" id="formFiltros">
+                        <div class="col-12 col-md-7">
+                            <label for="buscar" class="visually-hidden">Buscar por aprendiz o documento</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input type="search" class="form-control" id="buscar" placeholder="Buscar por aprendiz o documento">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-5">
+                            <label for="filtroEstado" class="visually-hidden">Filtrar por estado</label>
+                            <select class="form-select" id="filtroEstado">
+                                <option value="">Todos los estados</option>
+                                <option>Pendiente</option>
+                                <option>Aprobada</option>
+                                <option>Rechazada</option>
+                            </select>
+                        </div>
+                    </form>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <caption class="visually-hidden">Solicitudes de justificación de asistencia de aprendices</caption>
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Aprendiz</th>
+                                    <th scope="col">Fecha</th>
+                                    <th scope="col">Novedad y motivo</th>
+                                    <th scope="col">Soporte</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaSolicitudes"></tbody>
+                        </table>
+                    </div>
+                    <p class="small text-secondary mt-3 mb-0" id="resumenSolicitudes" aria-live="polite"></p>
+                </div>
+            </section>
+            <p class="small text-secondary mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>ATTENDX es un prototipo académico; los datos son ficticios y las solicitudes no se envían a una plataforma oficial del SENA.</p>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const aprendices = new Map([
+            ["100000001", "Valentina Rojas Gómez"], ["100000002", "Juan David Martínez López"],
+            ["100000003", "Mariana Torres Castillo"], ["100000004", "Samuel Herrera Díaz"],
+            ["100000005", "Isabella Ramírez Cruz"], ["100000006", "Andrés Felipe Castro Mora"],
+            ["100000007", "Camila Vargas Jiménez"], ["100000008", "Nicolás Ospina Reyes"],
+            ["100000009", "Sara Cárdenas Ruiz"], ["100000010", "Mateo Sánchez Pardo"],
+            ["100000011", "Luciana Pérez Silva"], ["100000012", "Daniela Moreno Gil"],
+            ["100000013", "Sebastián Álvarez León"], ["100000014", "Gabriela Mendoza Ortiz"],
+            ["100000015", "Tomás Cifuentes Lara"], ["100000016", "Salomé Pineda Hoyos"],
+            ["100000017", "Jerónimo Arias Franco"], ["100000018", "Antonia Beltrán Cano"],
+            ["100000019", "Miguel Ángel Lozano Páez"], ["100000020", "Paula Andrea Suárez Navas"],
+            ["100000021", "Felipe Duque Salazar"], ["100000022", "Luisa Fernanda Gallego Marín"],
+            ["100000023", "Gabriel Osorio Muñoz"], ["100000024", "Renata Valencia Correa"]
+        ]);
+        const ejemplos = [
+            { id: 1, documento: "100000020", fecha: "2026-12-08", tipo: "Inasistencia", motivo: "Inconveniente de transporte; solicita revisión de la novedad.", soporte: "soporte_transporte.pdf", estado: "Pendiente" },
+            { id: 2, documento: "100000019", fecha: "2026-12-07", tipo: "Cita médica", motivo: "Asistió a una cita médica programada.", soporte: "constancia_cita.pdf", estado: "Aprobada" },
+            { id: 3, documento: "100000023", fecha: "2026-12-05", tipo: "Tardanza", motivo: "Retraso por situación familiar informada al instructor.", soporte: "", estado: "Rechazada" }
+        ];
+        const claveAlmacenamiento = "attendx-justificaciones";
+        const tabla = document.getElementById("tablaSolicitudes");
+        const mensaje = document.getElementById("mensajeEstado");
+        const formulario = document.getElementById("formJustificacion");
+        const botonGuardar = document.getElementById("btnGuardar");
+        const botonCancelarEdicion = document.getElementById("btnCancelarEdicion");
+        let solicitudes = [];
+        let solicitudEnEdicion = null;
+
+        function mostrarMensaje(texto, tipo) {
+            mensaje.textContent = texto;
+            mensaje.className = "alert alert-" + tipo;
+        }
+
+        function guardarSolicitudes() {
+            try {
+                localStorage.setItem(claveAlmacenamiento, JSON.stringify(solicitudes));
+                return true;
+            } catch (error) {
+                mostrarMensaje("No se pudieron guardar los cambios en este navegador.", "danger");
+                return false;
+            }
+        }
+
+        function agregarCelda(fila, texto) {
+            const celda = document.createElement("td");
+            celda.textContent = texto;
+            fila.appendChild(celda);
+            return celda;
+        }
+
+        function actualizarResumen() {
+            document.getElementById("totalSolicitudes").textContent = solicitudes.length;
+            document.getElementById("totalPendientes").textContent = solicitudes.filter((item) => item.estado === "Pendiente").length;
+            document.getElementById("totalAprobadas").textContent = solicitudes.filter((item) => item.estado === "Aprobada").length;
+            document.getElementById("totalRechazadas").textContent = solicitudes.filter((item) => item.estado === "Rechazada").length;
+        }
+
+        function reiniciarFormulario() {
+            solicitudEnEdicion = null;
+            formulario.reset();
+            document.getElementById("fechaEvento").value = obtenerFechaLocal();
+            document.getElementById("tituloFormulario").textContent = "Registrar una justificación";
+            botonGuardar.innerHTML = '<i class="bi bi-send me-1"></i>Registrar solicitud';
+            botonCancelarEdicion.classList.add("d-none");
+        }
+
+        function renderizarSolicitudes() {
+            const texto = document.getElementById("buscar").value.trim().toLocaleLowerCase("es");
+            const estado = document.getElementById("filtroEstado").value;
+            const filtradas = solicitudes.filter((item) => {
+                const nombre = aprendices.get(item.documento) || "Aprendiz no encontrado";
+                return (nombre + " " + item.documento).toLocaleLowerCase("es").includes(texto)
+                    && (!estado || item.estado === estado);
+            });
+
+            tabla.replaceChildren();
+            filtradas.forEach((item) => {
+                const fila = document.createElement("tr");
+                agregarCelda(fila, (aprendices.get(item.documento) || "Aprendiz no encontrado") + " · " + item.documento);
+                agregarCelda(fila, item.fecha);
+                agregarCelda(fila, item.tipo + ": " + item.motivo);
+                agregarCelda(fila, item.soporte || "No adjunto");
+
+                const celdaEstado = document.createElement("td");
+                const etiqueta = document.createElement("span");
+                etiqueta.className = "badge " + (item.estado === "Aprobada" ? "text-bg-success" : item.estado === "Rechazada" ? "text-bg-danger" : "text-bg-warning");
+                etiqueta.textContent = item.estado;
+                celdaEstado.appendChild(etiqueta);
+                fila.appendChild(celdaEstado);
+
+                const celdaAcciones = document.createElement("td");
+                if (item.estado === "Pendiente") {
+                    ["Aprobada", "Rechazada"].forEach((nuevoEstado) => {
+                        const boton = document.createElement("button");
+                        boton.type = "button";
+                        boton.className = "btn btn-sm " + (nuevoEstado === "Aprobada" ? "btn-outline-success" : "btn-outline-danger") + " me-1 mb-1";
+                        boton.dataset.id = String(item.id);
+                        boton.dataset.estado = nuevoEstado;
+                        boton.textContent = nuevoEstado;
+                        celdaAcciones.appendChild(boton);
+                    });
+                }
+
+                const botonEditar = document.createElement("button");
+                botonEditar.type = "button";
+                botonEditar.className = "btn btn-sm btn-outline-primary me-1 mb-1";
+                botonEditar.dataset.id = String(item.id);
+                botonEditar.dataset.accion = "editar";
+                botonEditar.innerHTML = '<i class="bi bi-pencil-square me-1"></i>Editar';
+                celdaAcciones.appendChild(botonEditar);
+
+                const botonEliminar = document.createElement("button");
+                botonEliminar.type = "button";
+                botonEliminar.className = "btn btn-sm btn-outline-danger mb-1";
+                botonEliminar.dataset.id = String(item.id);
+                botonEliminar.dataset.accion = "eliminar";
+                botonEliminar.innerHTML = '<i class="bi bi-trash me-1"></i>Eliminar';
+                celdaAcciones.appendChild(botonEliminar);
+                fila.appendChild(celdaAcciones);
+                tabla.appendChild(fila);
+            });
+
+            document.getElementById("resumenSolicitudes").textContent =
+                "Mostrando " + filtradas.length + " de " + solicitudes.length + " solicitudes.";
+            actualizarResumen();
+        }
+
+        formulario.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+            const archivo = document.getElementById("soporte").files[0];
+            const datos = {
+                documento: document.getElementById("aprendiz").value,
+                fecha: document.getElementById("fechaEvento").value,
+                tipo: document.getElementById("tipo").value,
+                motivo: document.getElementById("motivo").value.trim(),
+                soporte: archivo ? archivo.name : ""
+            };
+
+            if (solicitudEnEdicion) {
+                const solicitud = solicitudes.find((item) => item.id === solicitudEnEdicion);
+                if (!solicitud) return;
+                const datosAnterior = { ...solicitud };
+                Object.assign(solicitud, datos);
+                if (!archivo) solicitud.soporte = datosAnterior.soporte;
+                if (!guardarSolicitudes()) {
+                    Object.assign(solicitud, datosAnterior);
+                    return;
+                }
+                reiniciarFormulario();
+                renderizarSolicitudes();
+                mostrarMensaje("La solicitud se modificó correctamente.", "success");
+            } else {
+                const solicitud = {
+                    id: Date.now(),
+                    ...datos,
+                    soporte: datos.soporte,
+                    estado: "Pendiente"
+                };
+                solicitudes.unshift(solicitud);
+                if (!guardarSolicitudes()) {
+                    solicitudes.shift();
+                    return;
+                }
+                reiniciarFormulario();
+                renderizarSolicitudes();
+                mostrarMensaje("La justificación se registró y quedó pendiente de revisión.", "success");
+            }
+        });
+
+        tabla.addEventListener("click", (evento) => {
+            const boton = evento.target.closest("button[data-id]");
+            if (!boton) return;
+            const solicitud = solicitudes.find((item) => String(item.id) === boton.dataset.id);
+            if (!solicitud) return;
+
+            if (boton.dataset.accion === "editar") {
+                solicitudEnEdicion = solicitud.id;
+                document.getElementById("aprendiz").value = solicitud.documento;
+                document.getElementById("fechaEvento").value = solicitud.fecha;
+                document.getElementById("tipo").value = solicitud.tipo;
+                document.getElementById("motivo").value = solicitud.motivo;
+                document.getElementById("tituloFormulario").textContent = "Modificar justificación";
+                botonGuardar.innerHTML = '<i class="bi bi-check-circle me-1"></i>Guardar cambios';
+                botonCancelarEdicion.classList.remove("d-none");
+                document.getElementById("tituloFormulario").scrollIntoView({ behavior: "smooth", block: "start" });
+                return;
+            }
+
+            if (boton.dataset.accion === "eliminar") {
+                const nombre = aprendices.get(solicitud.documento) || "el aprendiz";
+                if (!window.confirm("¿Eliminar la solicitud de " + nombre + "?")) return;
+                const indice = solicitudes.findIndex((item) => item.id === solicitud.id);
+                const eliminada = solicitudes.splice(indice, 1)[0];
+                if (!guardarSolicitudes()) {
+                    solicitudes.splice(indice, 0, eliminada);
+                    return;
+                }
+                if (solicitudEnEdicion === solicitud.id) reiniciarFormulario();
+                renderizarSolicitudes();
+                mostrarMensaje("La solicitud se eliminó correctamente.", "success");
+                return;
+            }
+
+            const estadoAnterior = solicitud.estado;
+            solicitud.estado = boton.dataset.estado;
+            if (!guardarSolicitudes()) {
+                solicitud.estado = estadoAnterior;
+                return;
+            }
+            renderizarSolicitudes();
+            mostrarMensaje("La solicitud quedó " + solicitud.estado.toLowerCase() + ".", "success");
+        });
+
+        botonCancelarEdicion.addEventListener("click", reiniciarFormulario);
+
+        function obtenerFechaLocal() {
+            const ahora = new Date();
+            const fechaLocal = new Date(ahora.getTime() - ahora.getTimezoneOffset() * 60000);
+            return fechaLocal.toISOString().slice(0, 10);
+        }
+
+        document.getElementById("buscar").addEventListener("input", renderizarSolicitudes);
+        document.getElementById("filtroEstado").addEventListener("change", renderizarSolicitudes);
+        document.getElementById("btnImprimir").addEventListener("click", () => window.print());
+        document.getElementById("fechaEvento").value = obtenerFechaLocal();
+
+        try {
+            const guardadas = JSON.parse(localStorage.getItem(claveAlmacenamiento) || "null");
+            solicitudes = Array.isArray(guardadas) ? guardadas : ejemplos;
+        } catch (error) {
+            solicitudes = ejemplos;
+            mostrarMensaje("No se pudieron leer las solicitudes guardadas; se muestran los datos de ejemplo.", "warning");
+        }
+        renderizarSolicitudes();
+    </script>
+</body>
+</html>

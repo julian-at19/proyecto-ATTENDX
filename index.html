@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | ATTENDX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body class="login-fondo">
+
+    <main class="login-card">
+        <header class="login-encabezado">
+            <i class="bi bi-qr-code-scan display-4 text-sena"></i>
+            <h1 class="h3 fw-bold mt-2">ATTENDX</h1>
+            <p class="text-secondary mb-0">Sistema de control de asistencia SENA</p>
+        </header>
+
+        <form action="dashboard.html" method="get">
+            <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="correo" placeholder="correo@sena.edu.co" required>
+                <label for="correo"><i class="bi bi-envelope me-1"></i>Correo electrónico</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="password" class="form-control" id="clave" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                <label for="clave"><i class="bi bi-lock me-1"></i>Contraseña</label>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="recordar">
+                    <label class="form-check-label small" for="recordar">Recordar mis credenciales</label>
+                </div>
+                <a href="#" class="small text-decoration-none">¿Olvidó su contraseña?</a>
+            </div>
+
+            <button type="submit" class="btn btn-sena w-100 py-2 fw-semibold">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Ingresar
+            </button>
+        </form>
+
+        <p class="login-pie small text-secondary">¿No tienes cuenta? contacte con el administrador para su registro</p>
+        <footer class="login-pie small text-secondary">ATTENDX &copy; 2026 &middot; Todos los derechos reservados</footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

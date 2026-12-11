@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados de aprendizaje | ATTENDX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body class="bg-body-tertiary">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="menuLateral" aria-labelledby="tituloMenu">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title" id="tituloMenu"><i class="bi bi-qr-code-scan me-2"></i>ATTENDX</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-3">
+            <a href="dashboard.html" class="d-none d-lg-flex align-items-center mb-3 text-white text-decoration-none fs-5 fw-bold">
+                <i class="bi bi-qr-code-scan me-2 text-sena"></i> ATTENDX
+            </a>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-house me-2"></i>Inicio</a></li>
+                <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="bi bi-people me-2"></i>Usuarios</a></li>
+                <li class="nav-item"><a href="aprendices.html" class="nav-link"><i class="bi bi-backpack3 me-2"></i>Aprendices</a></li>
+                <li class="nav-item"><a href="fichas.html" class="nav-link"><i class="bi bi-journals me-2"></i>Fichas</a></li>
+                <li class="nav-item"><a href="horarios.html" class="nav-link"><i class="bi bi-calendar-week me-2"></i>Horarios</a></li>
+                <li class="nav-item"><a href="competencias.html" class="nav-link"><i class="bi bi-boxes me-2"></i>Competencias</a></li>
+                <li class="nav-item"><a href="asistencia-qr.html" class="nav-link"><i class="bi bi-qr-code me-2"></i>Asistencia QR</a></li>
+                <li class="nav-item"><a href="justificaciones.html" class="nav-link"><i class="bi bi-check2-all me-2"></i>Justificaciones</a></li>
+                <li class="nav-item"><a href="resultados.html" class="nav-link active" aria-current="page">⮞ <i class="bi bi-clipboard-check me-2"></i>Resultados</a></li>
+                <li class="nav-item"><a href="reportes.html" class="nav-link"><i class="bi bi-file-bar-graph me-2"></i>Reportes</a></li>
+            </ul>
+            <hr>
+            <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-left me-1"></i>Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <!-- ZONA DERECHA -->
+    <div class="contenido">
+        <nav class="navbar bg-white border-bottom px-3 sticky-top">
+            <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
+                <i class="bi bi-list"></i>
+            </button>
+            <span class="navbar-text fw-semibold d-none d-sm-inline">Panel de administración</span>
+            <div class="dropdown ms-auto">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-person-circle fs-5"></i>
+                    <span class="d-none d-md-inline">Admin SENA</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+                    <li><h6 class="dropdown-header">admin@sena.edu.co</h6></li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Mi perfil</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-left me-2"></i>Cerrar sesión</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="p-3 p-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <div>
+                    <h1 class="h3 mb-1">Resultados de aprendizaje</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 small">
+                            <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Resultados</li>
+                        </ol>
+                    </nav>
+                </div>
+                <button type="button" class="btn btn-sena" id="btnNuevoResultado" data-bs-toggle="modal" data-bs-target="#modalResultado">
+                    <i class="bi bi-plus-lg me-1"></i>Nuevo resultado
+                </button>
+            </div>
+
+            <div id="alertaResultados" class="alert d-none" role="alert"></div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <form class="row g-2 mb-3" role="search">
+                        <div class="col-12 col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input type="search" class="form-control" placeholder="Buscar resultado o competencia..." aria-label="Buscar resultado">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <select class="form-select" aria-label="Filtrar por competencia">
+                                <option value="" selected>Todas las competencias</option>
+                                <option>220501092 - Establecer requisitos de software</option>
+                                <option>220501093 - Evaluar requisitos de software</option>
+                                <option>220501096 - Desarrollar la solución de software</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <select class="form-select" aria-label="Filtrar por calificación">
+                                <option value="" selected>Todas las notas</option>
+                                <option>Aprobado (A)</option>
+                                <option>No aprobado (D)</option>
+                            </select>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Resultado de aprendizaje</th>
+                                    <th scope="col">Competencia</th>
+                                    <th scope="col">Evidencias / Actividades</th>
+                                    <th scope="col">Adjuntos</th>
+                                    <th scope="col" class="text-center">Nota</th>
+                                    <th scope="col" class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoTablaResultados">
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold nombre-res">Identificar las necesidades del cliente según el alcance</div>
+                                        <div class="small text-secondary desc-res">Levantamiento de requerimientos funcionales y no funcionales.</div>
+                                    </td>
+                                    <td class="comp-res">
+                                        <div class="fw-semibold">220501092</div>
+                                        <div class="small text-secondary">Establecer requisitos de la solución</div>
+                                    </td>
+                                    <td class="evid-res">
+                                        <span class="badge text-bg-light border">GA1-220501092-AA1: Informe IEEE 830</span>
+                                    </td>
+                                    <td class="small text-secondary adj-res"><i class="bi bi-paperclip me-1"></i>guia_ieee830.pdf</td>
+                                    <td class="text-center"><span class="badge rounded-pill text-bg-success nota-res">A (4.6)</span></td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary btn-editar-res" data-bs-toggle="modal" data-bs-target="#modalResultado" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-res" data-bs-toggle="modal" data-bs-target="#modalEliminarResultado" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold nombre-res">Construir el modelo de base de datos relacional</div>
+                                        <div class="small text-secondary desc-res">Normalización hasta 3FN y script DDL en motor SQL.</div>
+                                    </td>
+                                    <td class="comp-res">
+                                        <div class="fw-semibold">220501096</div>
+                                        <div class="small text-secondary">Desarrollar la solución de software</div>
+                                    </td>
+                                    <td class="evid-res">
+                                        <span class="badge text-bg-light border">GA3-220501096-AA2: Modelo ER y SQL</span>
+                                    </td>
+                                    <td class="small text-secondary adj-res"><i class="bi bi-paperclip me-1"></i>rubrica_bd.pdf</td>
+                                    <td class="text-center"><span class="badge rounded-pill text-bg-success nota-res">A (4.8)</span></td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary btn-editar-res" data-bs-toggle="modal" data-bs-target="#modalResultado" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-res" data-bs-toggle="modal" data-bs-target="#modalEliminarResultado" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold nombre-res">Ejecutar pruebas unitarias y de integración</div>
+                                        <div class="small text-secondary desc-res">Documentación de casos de prueba y reporte de defectos.</div>
+                                    </td>
+                                    <td class="comp-res">
+                                        <div class="fw-semibold">220501093</div>
+                                        <div class="small text-secondary">Evaluar requisitos de la solución</div>
+                                    </td>
+                                    <td class="evid-res">
+                                        <span class="badge text-bg-light border">GA4-220501093-AA1: Matriz de pruebas</span>
+                                    </td>
+                                    <td class="small text-secondary adj-res">Sin adjunto</td>
+                                    <td class="text-center"><span class="badge rounded-pill text-bg-danger nota-res">D (2.5)</span></td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary btn-editar-res" data-bs-toggle="modal" data-bs-target="#modalResultado" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-res" data-bs-toggle="modal" data-bs-target="#modalEliminarResultado" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <small class="text-secondary">Mostrando resultados de aprendizaje registrados</small>
+                        <nav aria-label="Paginación de resultados">
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal: Crear / Editar Resultado de Aprendizaje -->
+            <div class="modal fade" id="modalResultado" tabindex="-1" aria-labelledby="tituloModalResultado" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" id="tituloModalResultado"><i class="bi bi-clipboard-check me-2"></i>Datos del resultado de aprendizaje</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="formResultado" class="row g-3 needs-validation" novalidate>
+                                <div class="col-md-8">
+                                    <label for="resNombre" class="form-label">Nombre de resultado <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="resNombre" placeholder="Ej: Construir el modelo de base de datos relacional" required>
+                                    <div class="invalid-feedback">El nombre del resultado es obligatorio.</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="resNota" class="form-label">Nota <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="resNota" required>
+                                        <option value="" selected disabled>Seleccione calificación…</option>
+                                        <option value="A (4.6)">A - Aprobado</option>
+                                        <option value="D (2.5)">D - No aprobado</option>
+                                    </select>
+                                    <div class="invalid-feedback">La nota es obligatoria.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="resCompetencia" class="form-label">Competencia asociada <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="resCompetencia" required>
+                                        <option value="" selected disabled>Seleccione una competencia…</option>
+                                        <option value="220501092">220501092 - Establecer requisitos de la solución de software</option>
+                                        <option value="220501093">220501093 - Evaluar requisitos de la solución de software</option>
+                                        <option value="220501096">220501096 - Desarrollar la solución de software</option>
+                                    </select>
+                                    <div class="invalid-feedback">Seleccione la competencia asociada.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="resDescripcion" class="form-label">Descripción</label>
+                                    <textarea class="form-control" id="resDescripcion" rows="2" placeholder="Describe los criterios de evaluación del resultado..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label for="resAdjuntos" class="form-label">Adjuntos (Guías, rúbricas o material de apoyo)</label>
+                                    <input type="file" class="form-control" id="resAdjuntos" multiple>
+                                </div>
+
+                                <!-- Evidencias: actividades que el instructor crea para que el aprendiz suba -->
+                                <div class="col-12">
+                                    <div class="border rounded bg-light p-3">
+                                        <label class="form-label fw-semibold mb-1"><i class="bi bi-journal-arrow-up me-1 text-sena"></i>Evidencias (Actividades a subir por el aprendiz)</label>
+                                        <p class="small text-secondary mb-2">Crea las actividades de evidencia que los aprendices deberán cargar para aprobar este resultado.</p>
+                                        <div class="row g-2 mb-2">
+                                            <div class="col-md-5">
+                                                <input type="text" class="form-control form-control-sm" id="inputNombreEvidencia" placeholder="Nombre actividad (Ej: Taller Normalización)">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <select class="form-select form-select-sm" id="selectTipoEvidencia">
+                                                    <option value="Producto">Evidencia de Producto</option>
+                                                    <option value="Desempeño">Evidencia de Desempeño</option>
+                                                    <option value="Conocimiento">Evidencia de Conocimiento</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button type="button" class="btn btn-sm btn-sena w-100" id="btnAgregarEvidencia">
+                                                    <i class="bi bi-plus-lg me-1"></i>Crear actividad
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <ul class="list-group list-group-flush small rounded border" id="listaEvidenciasCreadas">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span><strong>GA1-AA1:</strong> Documento de requerimientos <span class="badge text-bg-secondary ms-1">Producto</span></span>
+                                                <button type="button" class="btn btn-sm btn-link text-danger p-0 btn-quitar-evidencia" title="Quitar"><i class="bi bi-x-circle"></i></button>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer px-0 pb-0 mt-4">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                    <button type="submit" class="btn btn-sena"><i class="bi bi-save me-1"></i>Guardar resultado</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal: Eliminar Resultado -->
+            <div class="modal fade" id="modalEliminarResultado" tabindex="-1" aria-labelledby="tituloEliminarResultado" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-body text-center p-4">
+                            <i class="bi bi-exclamation-triangle text-danger display-5"></i>
+                            <h2 class="h5 mt-3" id="tituloEliminarResultado">¿Eliminar este resultado?</h2>
+                            <p class="text-secondary small mb-0" id="textoEliminarResultado">Esta acción eliminará el resultado de aprendizaje y no se puede deshacer.</p>
+                        </div>
+                        <div class="modal-footer justify-content-center border-0 pt-0">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-danger" id="btnConfirmarEliminarResultado">Sí, eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (() => {
+            'use strict';
+
+            const alerta = document.getElementById('alertaResultados');
+            const mostrarAlerta = (texto, tipo = 'success') => {
+                if (!alerta) return;
+                alerta.textContent = texto;
+                alerta.className = `alert alert-${tipo}`;
+            };
+
+            const btnAgregarEvidencia = document.getElementById('btnAgregarEvidencia');
+            const inputNombreEvidencia = document.getElementById('inputNombreEvidencia');
+            const selectTipoEvidencia = document.getElementById('selectTipoEvidencia');
+            const listaEvidencias = document.getElementById('listaEvidenciasCreadas');
+
+            btnAgregarEvidencia?.addEventListener('click', () => {
+                const nombre = inputNombreEvidencia.value.trim();
+                const tipo = selectTipoEvidencia.value;
+                if (!nombre) {
+                    inputNombreEvidencia.focus();
+                    return;
+                }
+                const li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                li.innerHTML = `
+                    <span><strong>Actividad:</strong> ${nombre} <span class="badge text-bg-secondary ms-1">${tipo}</span></span>
+                    <button type="button" class="btn btn-sm btn-link text-danger p-0 btn-quitar-evidencia" title="Quitar"><i class="bi bi-x-circle"></i></button>
+                `;
+                listaEvidencias.appendChild(li);
+                inputNombreEvidencia.value = '';
+                inputNombreEvidencia.focus();
+            });
+
+            listaEvidencias?.addEventListener('click', (e) => {
+                const btn = e.target.closest('.btn-quitar-evidencia');
+                if (btn) btn.closest('li').remove();
+            });
+
+            const formResultado = document.getElementById('formResultado');
+            const modalResultadoEl = document.getElementById('modalResultado');
+            const tituloModal = document.getElementById('tituloModalResultado');
+            let filaEditando = null;
+            let filaEliminar = null;
+
+            document.getElementById('btnNuevoResultado')?.addEventListener('click', () => {
+                filaEditando = null;
+                formResultado.reset();
+                formResultado.classList.remove('was-validated');
+                tituloModal.innerHTML = '<i class="bi bi-clipboard-plus me-2"></i>Nuevo resultado de aprendizaje';
+            });
+
+            document.getElementById('cuerpoTablaResultados')?.addEventListener('click', (e) => {
+                const btnEdit = e.target.closest('.btn-editar-res');
+                if (btnEdit) {
+                    filaEditando = btnEdit.closest('tr');
+                    formResultado.classList.remove('was-validated');
+                    tituloModal.innerHTML = '<i class="bi bi-pencil-square me-2"></i>Editar resultado de aprendizaje';
+                    document.getElementById('resNombre').value = filaEditando.querySelector('.nombre-res')?.textContent.trim() || '';
+                    document.getElementById('resDescripcion').value = filaEditando.querySelector('.desc-res')?.textContent.trim() || '';
+                    const notaTexto = filaEditando.querySelector('.nota-res')?.textContent.trim() || '';
+                    document.getElementById('resNota').value = notaTexto.startsWith('D') ? 'D (2.5)' : 'A (4.6)';
+                    return;
+                }
+
+                const btnDel = e.target.closest('.btn-eliminar-res');
+                if (btnDel) {
+                    filaEliminar = btnDel.closest('tr');
+                    const nombre = filaEliminar.querySelector('.nombre-res')?.textContent.trim() || 'este resultado';
+                    document.getElementById('textoEliminarResultado').textContent = `¿Deseas eliminar el resultado "${nombre}"? Esta acción no se puede deshacer.`;
+                }
+            });
+
+            formResultado?.addEventListener('submit', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                if (!formResultado.checkValidity()) {
+                    formResultado.classList.add('was-validated');
+                    return;
+                }
+
+                const nombre = document.getElementById('resNombre').value.trim();
+                const descripcion = document.getElementById('resDescripcion').value.trim() || 'Criterios definidos por el instructor.';
+                const competenciaCodigo = document.getElementById('resCompetencia').value;
+                const competenciaTexto = document.getElementById('resCompetencia').selectedOptions[0]?.textContent.split(' - ')[1] || 'Competencia asociada';
+                const nota = document.getElementById('resNota').value;
+                const esAprobado = nota.startsWith('A');
+                const badgeNota = esAprobado ? 'text-bg-success' : 'text-bg-danger';
+                const archivo = document.getElementById('resAdjuntos').files[0];
+                const adjTexto = archivo ? `<i class="bi bi-paperclip me-1"></i>${archivo.name}` : 'Sin adjunto';
+
+                const evidenciasItems = Array.from(listaEvidencias.querySelectorAll('li span')).map((sp) =>
+                    `<span class="badge text-bg-light border">${sp.innerText.trim()}</span>`
+                ).join(' ') || '<span class="small text-secondary">Sin evidencias</span>';
+
+                if (filaEditando) {
+                    filaEditando.querySelector('.nombre-res').textContent = nombre;
+                    filaEditando.querySelector('.desc-res').textContent = descripcion;
+                    filaEditando.querySelector('.evid-res').innerHTML = evidenciasItems;
+                    if (archivo) filaEditando.querySelector('.adj-res').innerHTML = adjTexto;
+                    const badge = filaEditando.querySelector('.nota-res');
+                    badge.className = `badge rounded-pill ${badgeNota} nota-res`;
+                    badge.textContent = nota;
+                    mostrarAlerta(`Resultado "${nombre}" actualizado correctamente.`, 'success');
+                } else {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>
+                            <div class="fw-semibold nombre-res">${nombre}</div>
+                            <div class="small text-secondary desc-res">${descripcion}</div>
+                        </td>
+                        <td class="comp-res">
+                            <div class="fw-semibold">${competenciaCodigo}</div>
+                            <div class="small text-secondary">${competenciaTexto}</div>
+                        </td>
+                        <td class="evid-res">${evidenciasItems}</td>
+                        <td class="small text-secondary adj-res">${adjTexto}</td>
+                        <td class="text-center"><span class="badge rounded-pill ${badgeNota} nota-res">${nota}</span></td>
+                        <td class="text-end text-nowrap">
+                            <button type="button" class="btn btn-sm btn-outline-primary btn-editar-res" data-bs-toggle="modal" data-bs-target="#modalResultado" title="Editar"><i class="bi bi-pencil"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-res" data-bs-toggle="modal" data-bs-target="#modalEliminarResultado" title="Eliminar"><i class="bi bi-trash"></i></button>
+                        </td>
+                    `;
+                    document.getElementById('cuerpoTablaResultados').appendChild(tr);
+                    mostrarAlerta(`Resultado "${nombre}" guardado correctamente.`, 'success');
+                }
+
+                bootstrap.Modal.getOrCreateInstance(modalResultadoEl).hide();
+            });
+
+            document.getElementById('btnConfirmarEliminarResultado')?.addEventListener('click', () => {
+                if (filaEliminar) {
+                    const nombre = filaEliminar.querySelector('.nombre-res')?.textContent.trim() || 'Resultado';
+                    filaEliminar.remove();
+                    filaEliminar = null;
+                    mostrarAlerta(`Se eliminó el resultado "${nombre}".`, 'info');
+                }
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('modalEliminarResultado')).hide();
+            });
+        })();
+    </script>
+</body>
+</html>

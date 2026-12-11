@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistencia QR | ATTENDX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body class="bg-body-tertiary">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="menuLateral" aria-labelledby="tituloMenu">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title" id="tituloMenu"><i class="bi bi-qr-code-scan me-2"></i>ATTENDX</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-3">
+            <a href="dashboard.html" class="d-none d-lg-flex align-items-center mb-3 text-white text-decoration-none fs-5 fw-bold">
+                <i class="bi bi-qr-code-scan me-2 text-sena"></i> ATTENDX
+            </a>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-house me-2"></i>Inicio</a></li>
+                <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="bi bi-people me-2"></i>Usuarios</a></li>
+                <li class="nav-item"><a href="aprendices.html" class="nav-link"><i class="bi bi-backpack3 me-2"></i>Aprendices</a></li>
+                <li class="nav-item"><a href="fichas.html" class="nav-link"><i class="bi bi-journals me-2"></i>Fichas</a></li>
+                <li class="nav-item"><a href="horarios.html" class="nav-link"><i class="bi bi-calendar-week me-2"></i>Horarios</a></li>
+                <li class="nav-item"><a href="competencias.html" class="nav-link"><i class="bi bi-boxes me-2"></i>Competencias</a></li>
+                <li class="nav-item"><a href="asistencia-qr.html" class="nav-link active" aria-current="page">⮞ <i class="bi bi-qr-code me-2"></i>Asistencia QR</a></li>
+                <li class="nav-item"><a href="justificaciones.html" class="nav-link"><i class="bi bi-check2-all me-2"></i>Justificaciones</a></li>
+                <li class="nav-item"><a href="resultados.html" class="nav-link"><i class="bi bi-clipboard-check me-2"></i>Resultados</a></li>
+                <li class="nav-item"><a href="reportes.html" class="nav-link"><i class="bi bi-file-bar-graph me-2"></i>Reportes</a></li>
+            </ul>
+            <hr>
+            <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-left me-1"></i>Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <!-- ZONA DERECHA -->
+    <div class="contenido">
+        <nav class="navbar bg-white border-bottom px-3 sticky-top">
+            <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
+                <i class="bi bi-list"></i>
+            </button>
+            <span class="navbar-text fw-semibold d-none d-sm-inline">Panel de administración</span>
+            <div class="dropdown ms-auto">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-person-circle fs-5"></i>
+                    <span class="d-none d-md-inline">Admin SENA</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+                    <li><h6 class="dropdown-header">admin@sena.edu.co</h6></li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Mi perfil</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-left me-2"></i>Cerrar sesión</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="p-3 p-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <div>
+                    <h1 class="h3 mb-1">Control de asistencia QR</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 small">
+                            <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Asistencia QR</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#modalGenerarQR">
+                        <i class="bi bi-qr-code-scan me-1"></i>Generar QR
+                    </button>
+                    <button type="button" class="btn btn-sena" data-bs-toggle="modal" data-bs-target="#modalRegistroQR">
+                        <i class="bi bi-plus-lg me-1"></i>Nuevo registro
+                    </button>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <form class="row g-2 mb-3" role="search">
+                        <div class="col-12 col-md-4">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input type="search" class="form-control" placeholder="Buscar aprendiz o ficha..." aria-label="Buscar asistencia">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <input type="date" class="form-control" aria-label="Filtrar por fecha">
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <select class="form-select" aria-label="Filtrar por estado de asistencia">
+                                <option value="" selected>Todos los estados</option>
+                                <option>Asistió</option>
+                                <option>Inasistencia</option>
+                                <option>Inasistencia justificada</option>
+                                <option>Pendiente justificación</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-2">
+                            <button type="reset" class="btn btn-outline-secondary w-100"><i class="bi bi-x-circle me-1"></i>Limpiar</button>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Aprendiz y Ficha</th>
+                                    <th scope="col">Fecha de asistencia</th>
+                                    <th scope="col">Hora de registro</th>
+                                    <th scope="col">Estado de asistencia</th>
+                                    <th scope="col">Observaciones</th>
+                                    <th scope="col" class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">Valentina Rojas Gómez</div>
+                                        <div class="small text-secondary">Ficha 2875412 &middot; ADSO</div>
+                                    </td>
+                                    <td>2026-12-11</td>
+                                    <td><span class="fw-semibold">06:54 AM</span></td>
+                                    <td><span class="badge rounded-pill text-bg-success">Asistió</span></td>
+                                    <td class="small text-secondary">Escaneo válido dentro del perímetro del CEET.</td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalRegistroQR" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminarQR" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">Paula Andrea Suárez Navas</div>
+                                        <div class="small text-secondary">Ficha 2875412 &middot; ADSO</div>
+                                    </td>
+                                    <td>2026-12-08</td>
+                                    <td><span class="text-secondary">—</span></td>
+                                    <td><span class="badge rounded-pill text-bg-warning">Pendiente justificación</span></td>
+                                    <td class="small text-secondary">Sin escaneo QR; soporte en revisión.</td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalRegistroQR" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminarQR" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">Miguel Ángel Lozano Páez</div>
+                                        <div class="small text-secondary">Ficha 2875412 &middot; ADSO</div>
+                                    </td>
+                                    <td>2026-12-07</td>
+                                    <td><span class="text-secondary">—</span></td>
+                                    <td><span class="badge rounded-pill text-bg-info">Inasistencia justificada</span></td>
+                                    <td class="small text-secondary">Cita médica aprobada en módulo de Justificaciones.</td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalRegistroQR" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminarQR" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">Felipe Duque Salazar</div>
+                                        <div class="small text-secondary">Ficha 2901845 &middot; GDR</div>
+                                    </td>
+                                    <td>2026-12-10</td>
+                                    <td><span class="text-secondary">—</span></td>
+                                    <td><span class="badge rounded-pill text-bg-danger">Inasistencia</span></td>
+                                    <td class="small text-secondary">No registró ingreso ni presentó novedad.</td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalRegistroQR" title="Editar"><i class="bi bi-pencil"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminarQR" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <small class="text-secondary">Mostrando 1 a 4 de 48 registros de asistencia</small>
+                        <nav aria-label="Paginación de asistencia">
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+                                <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 1: Registrar / Editar Asistencia -->
+            <div class="modal fade" id="modalRegistroQR" tabindex="-1" aria-labelledby="tituloModalRegistroQR" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" id="tituloModalRegistroQR"><i class="bi bi-clipboard-check me-2"></i>Registro de asistencia</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <form action="asistencia-qr.html" method="get">
+                            <div class="modal-body row g-3">
+                                <div class="col-md-6">
+                                    <label for="asiAprendiz" class="form-label">Aprendiz <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="asiAprendiz" required>
+                                        <option value="" selected disabled>Seleccione aprendiz…</option>
+                                        <option>Valentina Rojas Gómez — 100000001</option>
+                                        <option>Juan David Martínez López — 100000002</option>
+                                        <option>Paula Andrea Suárez Navas — 100000020</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="asiFicha" class="form-label">Ficha <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="asiFicha" required>
+                                        <option value="" selected disabled>Seleccione ficha…</option>
+                                        <option>2875412 - ADSO</option>
+                                        <option>2901845 - GDR</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="asiFecha" class="form-label">Fecha de asistencia <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="asiFecha" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="asiHora" class="form-label">Hora que se registró</label>
+                                    <input type="time" class="form-control" id="asiHora">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="asiEstado" class="form-label">Estado de asistencia <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="asiEstado" required>
+                                        <option value="" selected disabled>Seleccione estado…</option>
+                                        <option value="Asistió">Asistió</option>
+                                        <option value="Inasistencia">Inasistencia</option>
+                                        <option value="Inasistencia justificada">Inasistencia justificada</option>
+                                        <option value="Pendiente justificación">Pendiente justificación</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="asiObservaciones" class="form-label">Observaciones</label>
+                                    <textarea class="form-control" id="asiObservaciones" rows="3" placeholder="Ej: Registro tomado en ambiente 302 o novedad presentada..."></textarea>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="submit" class="btn btn-sena"><i class="bi bi-save me-1"></i>Guardar asistencia</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 2: Generar QR con Tiempo de Caducidad y Mapa de Geolocalización -->
+            <div class="modal fade" id="modalGenerarQR" tabindex="-1" aria-labelledby="tituloModalGenerarQR" aria-hidden="true">
+                <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" id="tituloModalGenerarQR"><i class="bi bi-qr-code-scan me-2"></i>Configurar y generar código QR de asistencia</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <form action="asistencia-qr.html" method="get">
+                            <div class="modal-body">
+                                <div class="row g-4">
+                                    <!-- Parámetros del QR -->
+                                    <div class="col-lg-6">
+                                        <h3 class="h6 fw-bold text-secondary mb-3"><i class="bi bi-sliders me-1"></i>Parámetros de sesión QR</h3>
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label for="qrFicha" class="form-label">Ficha <span class="text-danger">*</span></label>
+                                                <select class="form-select" id="qrFicha" required>
+                                                    <option value="2875412">2875412 - ADSO</option>
+                                                    <option value="2901845">2901845 - GDR</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="qrFecha" class="form-label">Fecha de sesión <span class="text-danger">*</span></label>
+                                                <input type="date" class="form-control" id="qrFecha" value="2026-12-11" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="qrCaducidad" class="form-label">Tiempo de caducidad <span class="text-danger">*</span></label>
+                                                <select class="form-select" id="qrCaducidad" required>
+                                                    <option value="5">5 minutos</option>
+                                                    <option value="10">10 minutos</option>
+                                                    <option value="15" selected>15 minutos</option>
+                                                    <option value="30">30 minutos</option>
+                                                    <option value="60">1 hora</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="qrRadio" class="form-label">Radio permitido (metros) <span class="text-danger">*</span></label>
+                                                <input type="number" class="form-control" id="qrRadio" value="50" min="10" max="500" required>
+                                            </div>
+                                            <div class="col-12">
+                                                <label for="qrZonaNombre" class="form-label">Zona / Sede de formación <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" id="qrZonaNombre" value="Centro de Electricidad, Electrónica y Telecomunicaciones (CEET) - Cra. 30 # 17-91 Sur" required>
+                                            </div>
+                                            <div class="col-6">
+                                                <label for="qrLatitud" class="form-label small">Latitud</label>
+                                                <input type="text" class="form-control form-control-sm" id="qrLatitud" value="4.596400">
+                                            </div>
+                                            <div class="col-6">
+                                                <label for="qrLongitud" class="form-label small">Longitud</label>
+                                                <input type="text" class="form-control form-control-sm" id="qrLongitud" value="-74.104800">
+                                            </div>
+
+                                            <!-- Vista previa visual del código QR -->
+                                            <div class="col-12">
+                                                <div class="border rounded bg-light p-3 text-center">
+                                                    <div class="d-inline-flex align-items-center justify-content-center bg-white border rounded p-3 shadow-sm mb-2">
+                                                        <i class="bi bi-qr-code" style="font-size: 6rem; line-height: 1;"></i>
+                                                    </div>
+                                                    <div class="fw-semibold small">Token de sesión: <code>ATTX-2875412-20261211</code></div>
+                                                    <div class="small text-secondary">Válido por 15 min dentro de la zona delimitada</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mapa para localizar la zona de registro -->
+                                    <div class="col-lg-6 d-flex flex-column">
+                                        <h3 class="h6 fw-bold text-secondary mb-3"><i class="bi bi-geo-alt-fill text-danger me-1"></i>Localización de la zona de registro</h3>
+                                        <div class="ratio ratio-4x3 border rounded overflow-hidden shadow-sm flex-grow-1">
+                                            <iframe
+                                                title="Mapa de ubicación zona de asistencia SENA"
+                                                src="https://www.openstreetmap.org/export/embed.html?bbox=-74.1120%2C4.5910%2C-74.0980%2C4.6020&amp;layer=mapnik&amp;marker=4.5964%2C-74.1048"
+                                                loading="lazy">
+                                            </iframe>
+                                        </div>
+                                        <div class="form-text small mt-2">
+                                            <i class="bi bi-info-circle me-1"></i>Los aprendices deberán encontrarse dentro del radio configurado en el mapa para validar su escaneo QR.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                                <button type="submit" class="btn btn-sena"><i class="bi bi-check2-circle me-1"></i>Activar QR de asistencia</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 3: Eliminar Registro -->
+            <div class="modal fade" id="modalEliminarQR" tabindex="-1" aria-labelledby="tituloEliminarQR" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-body text-center p-4">
+                            <i class="bi bi-exclamation-triangle text-danger display-5"></i>
+                            <h2 class="h5 mt-3" id="tituloEliminarQR">¿Eliminar registro?</h2>
+                            <p class="text-secondary small mb-0">Esta acción no se puede deshacer.</p>
+                        </div>
+                        <div class="modal-footer justify-content-center border-0 pt-0">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Sí, eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

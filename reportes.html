@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reportes individuales de asistencia de aprendices">
+    <title>Reportes individuales | ATTENDX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
+    <style>
+        .tarjeta-reporte {
+            border: 0;
+            border-left: 4px solid var(--bs-primary);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .tarjeta-reporte:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .08) !important;
+        }
+
+        .tarjeta-reporte.asistencias { border-left-color: var(--bs-success); }
+        .tarjeta-reporte.faltas { border-left-color: var(--bs-danger); }
+        .tarjeta-reporte.justificaciones { border-left-color: var(--bs-info); }
+        .tarjeta-reporte.sin-justificar { border-left-color: var(--bs-warning); }
+
+        .grafica-contenedor {
+            position: relative;
+            min-height: 300px;
+        }
+
+        .grafica-contenedor.pequena {
+            min-height: 260px;
+        }
+
+        .estado-badge {
+            min-width: 120px;
+        }
+
+        @media print {
+            .sidebar,
+            .navbar,
+            .acciones-pagina,
+            .filtros-reporte {
+                display: none !important;
+            }
+
+            .contenido {
+                margin: 0 !important;
+            }
+
+            main {
+                padding: 0 !important;
+            }
+
+            .card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-body-tertiary">
+    <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="menuLateral" aria-labelledby="tituloMenu">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h2 class="offcanvas-title fs-5" id="tituloMenu"><i class="bi bi-qr-code-scan me-2"></i>ATTENDX</h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-3">
+            <a href="dashboard.html" class="d-none d-lg-flex align-items-center mb-3 text-white text-decoration-none fs-5 fw-bold">
+                <i class="bi bi-qr-code-scan me-2 text-sena"></i>ATTENDX
+            </a>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-house me-2"></i>Inicio</a></li>
+                <li class="nav-item"><a href="usuarios.html" class="nav-link"><i class="bi bi-people me-2"></i>Usuarios</a></li>
+                <li class="nav-item"><a href="aprendices.html" class="nav-link"><i class="bi bi-backpack3 me-2"></i>Aprendices</a></li>
+                <li class="nav-item"><a href="fichas.html" class="nav-link"><i class="bi bi-journals me-2"></i>Fichas</a></li>
+                <li class="nav-item"><a href="horarios.html" class="nav-link"><i class="bi bi-calendar-week me-2"></i>Horarios</a></li>
+                <li class="nav-item"><a href="competencias.html" class="nav-link"><i class="bi bi-boxes me-2"></i>Competencias</a></li>
+                <li class="nav-item"><a href="asistencia-qr.html" class="nav-link"><i class="bi bi-qr-code me-2"></i>Asistencia QR</a></li>
+                <li class="nav-item"><a href="justificaciones.html" class="nav-link"><i class="bi bi-check2-all me-2"></i>Justificaciones</a></li>
+                <li class="nav-item"><a href="resultados.html" class="nav-link"><i class="bi bi-clipboard-check me-2"></i>Resultados</a></li>
+                <li class="nav-item"><a href="reportes.html" class="nav-link active" aria-current="page">⮞ <i class="bi bi-file-bar-graph me-2"></i>Reportes</a></li>
+            </ul>
+            <hr>
+            <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-left me-1"></i>Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <div class="contenido">
+        <nav class="navbar bg-white border-bottom px-3 sticky-top">
+            <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-label="Abrir menú">
+                <i class="bi bi-list"></i>
+            </button>
+            <span class="navbar-text fw-semibold d-none d-sm-inline">Panel de administración</span>
+            <div class="dropdown ms-auto">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-person-circle fs-5"></i><span class="d-none d-md-inline">Administrador</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+                    <li><h6 class="dropdown-header">Administrador ATTENDX</h6></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-left me-2"></i>Cerrar sesión</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="p-3 p-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h1 class="h3 mb-1">Reportes individuales</h1>
+                    <p class="text-secondary mb-2">Consulta la asistencia de cada aprendiz por día, semana, mes o año.</p>
+                    <nav aria-label="Migas de pan">
+                        <ol class="breadcrumb mb-0 small">
+                            <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Reportes</li>
+                        </ol>
+                    </nav>
+                </div>
+                <button type="button" class="btn btn-outline-secondary acciones-pagina" id="btnImprimir">
+                    <i class="bi bi-printer me-1"></i>Imprimir reporte
+                </button>
+            </div>
+
+            <section class="card border-0 shadow-sm mb-4 filtros-reporte" aria-labelledby="tituloFiltros">
+                <div class="card-body">
+                    <h2 class="h5 mb-3" id="tituloFiltros">Filtros del reporte</h2>
+                    <div class="row g-3 align-items-end">
+                        <div class="col-12 col-lg-5">
+                            <label for="selectorAprendiz" class="form-label">Aprendiz</label>
+                            <select class="form-select" id="selectorAprendiz"></select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <label for="selectorPeriodo" class="form-label">Periodo</label>
+                            <select class="form-select" id="selectorPeriodo">
+                                <option value="dia">Día</option>
+                                <option value="semana">Semana</option>
+                                <option value="mes" selected>Mes</option>
+                                <option value="anio">Año</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-2">
+                            <label for="fechaReporte" class="form-label">Fecha de referencia</label>
+                            <input type="date" class="form-control" id="fechaReporte" required>
+                        </div>
+                        <div class="col-12 col-lg-2">
+                            <button type="button" class="btn btn-sena w-100" id="btnConsultar">
+                                <i class="bi bi-bar-chart-line me-1"></i>Consultar
+                            </button>
+                        </div>
+                    </div>
+                    <p class="small text-secondary mt-3 mb-0">
+                        <i class="bi bi-info-circle me-1"></i>Se muestran datos de ejemplo hasta que se guarden registros reales en este navegador.
+                    </p>
+                </div>
+            </section>
+
+            <div id="mensajeEstado" class="alert d-none" role="status" aria-live="polite"></div>
+
+            <section class="card border-0 shadow-sm mb-4 d-none" aria-labelledby="tituloAprendices">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="h5 mb-1" id="tituloAprendices">Aprendices de la ficha</h2>
+                            <p class="text-secondary small mb-0">Modifica o elimina los aprendices registrados.</p>
+                        </div>
+                        <span class="badge text-bg-light border" id="cantidadAprendices">0 aprendices</span>
+                    </div>
+
+                    <form class="row g-2 mb-3 d-none" id="formEditarAprendiz">
+                        <div class="col-12 col-md-5">
+                            <label for="nombreAprendiz" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombreAprendiz" maxlength="80" required>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label for="documentoAprendiz" class="form-label">Documento</label>
+                            <input type="text" class="form-control" id="documentoAprendiz" maxlength="20" required>
+                        </div>
+                        <div class="col-12 col-md-3 d-flex align-items-end gap-2">
+                            <button type="submit" class="btn btn-sena flex-grow-1">Guardar</button>
+                            <button type="button" class="btn btn-outline-secondary" id="btnCancelarAprendiz">Cancelar</button>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <caption class="visually-hidden">Aprendices de la ficha 2828473</caption>
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Nombre</th>
+                                    <th scope="col">Documento</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaAprendices"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm mb-4" aria-labelledby="tituloReporte">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                        <div>
+                            <p class="text-secondary small mb-1">Reporte individual</p>
+                            <h2 class="h4 mb-1" id="tituloReporte">Seleccione un aprendiz</h2>
+                            <p class="text-secondary mb-0" id="detallePeriodo"></p>
+                        </div>
+                        <span class="badge text-bg-light border fs-6" id="porcentajeAsistencia">0% asistencia</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4" aria-label="Resumen del reporte">
+                <div class="col">
+                    <article class="card tarjeta-reporte asistencias shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="text-secondary small mb-1">Asistencias</p>
+                                    <h3 class="h2 mb-0" id="totalAsistencias">0</h3>
+                                </div>
+                                <i class="bi bi-person-check-fill fs-2 text-success"></i>
+                            </div>
+                            <small class="text-secondary">A tiempo y tardanzas</small>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card tarjeta-reporte faltas shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="text-secondary small mb-1">Faltas</p>
+                                    <h3 class="h2 mb-0" id="totalFaltas">0</h3>
+                                </div>
+                                <i class="bi bi-person-x-fill fs-2 text-danger"></i>
+                            </div>
+                            <small class="text-secondary">Con y sin justificación</small>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card tarjeta-reporte justificaciones shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="text-secondary small mb-1">Justificaciones</p>
+                                    <h3 class="h2 mb-0" id="totalJustificaciones">0</h3>
+                                </div>
+                                <i class="bi bi-file-earmark-check-fill fs-2 text-info"></i>
+                            </div>
+                            <small class="text-secondary">Faltas justificadas</small>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card tarjeta-reporte sin-justificar shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="text-secondary small mb-1">Sin justificar</p>
+                                    <h3 class="h2 mb-0" id="totalSinJustificar">0</h3>
+                                </div>
+                                <i class="bi bi-exclamation-triangle-fill fs-2 text-warning"></i>
+                            </div>
+                            <small class="text-secondary">Faltas no justificadas</small>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="row g-4 mb-4">
+                <div class="col-12 col-xl-5">
+                    <article class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h2 class="h5 mb-1">Distribución del periodo</h2>
+                            <p class="text-secondary small">Comparación entre asistencias y tipos de falta.</p>
+                            <div class="grafica-contenedor pequena">
+                                <canvas id="graficaDistribucion" aria-label="Gráfica de distribución de asistencia" role="img"></canvas>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-12 col-xl-7">
+                    <article class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h2 class="h5 mb-1">Comportamiento en el periodo</h2>
+                            <p class="text-secondary small" id="descripcionTendencia">Cantidad de registros por intervalo.</p>
+                            <div class="grafica-contenedor">
+                                <canvas id="graficaTendencia" aria-label="Gráfica de tendencia de asistencia" role="img"></canvas>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm mb-4" aria-labelledby="tituloFicha">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                        <div>
+                            <p class="text-secondary small mb-1">Comportamiento general</p>
+                            <h2 class="h4 mb-1" id="tituloFicha">Ficha 2828473 - ADSO</h2>
+                            <p class="text-secondary mb-0" id="detalleFicha">Resumen de asistencias e inasistencias de todos los aprendices.</p>
+                        </div>
+                        <span class="badge text-bg-success fs-6" id="porcentajeFicha">0% asistencia general</span>
+                    </div>
+
+                    <div class="row row-cols-2 row-cols-lg-4 g-3 mb-4" aria-label="Resumen general de la ficha">
+                        <div class="col">
+                            <article class="card bg-success-subtle border-0 h-100">
+                                <div class="card-body">
+                                    <p class="text-secondary small mb-1">A tiempo</p>
+                                    <h3 class="h3 mb-0" id="fichaATiempo">0</h3>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col">
+                            <article class="card bg-warning-subtle border-0 h-100">
+                                <div class="card-body">
+                                    <p class="text-secondary small mb-1">Tardanzas</p>
+                                    <h3 class="h3 mb-0" id="fichaTardanzas">0</h3>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col">
+                            <article class="card bg-info-subtle border-0 h-100">
+                                <div class="card-body">
+                                    <p class="text-secondary small mb-1">Inasistencias justificadas</p>
+                                    <h3 class="h3 mb-0" id="fichaJustificaciones">0</h3>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col">
+                            <article class="card bg-danger-subtle border-0 h-100">
+                                <div class="card-body">
+                                    <p class="text-secondary small mb-1">Inasistencias sin justificar</p>
+                                    <h3 class="h3 mb-0" id="fichaSinJustificar">0</h3>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <h3 class="h5 mb-1">Comportamiento diario de la ficha</h3>
+                    <p class="text-secondary small" id="descripcionFicha">Cantidad de registros de los 24 aprendices por intervalo.</p>
+                    <div class="grafica-contenedor">
+                        <canvas id="graficaFicha" aria-label="Gráfica general de asistencias e inasistencias de la ficha" role="img"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card border-0 shadow-sm" aria-labelledby="tituloDetalle">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="h5 mb-1" id="tituloDetalle">Detalle de registros</h2>
+                            <p class="text-secondary small mb-0" id="resumenDetalle">No hay registros para mostrar.</p>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <caption class="visually-hidden">Detalle diario de asistencia del aprendiz seleccionado</caption>
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Fecha</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Hora de entrada</th>
+                                    <th scope="col">Clasificación</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaDetalle"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        const aprendicesEjemplo = [
+            { nombre: "Valentina Rojas Gómez", documento: "100000001" },
+            { nombre: "Juan David Martínez López", documento: "100000002" },
+            { nombre: "Mariana Torres Castillo", documento: "100000003" },
+            { nombre: "Samuel Herrera Díaz", documento: "100000004" },
+            { nombre: "Isabella Ramírez Cruz", documento: "100000005" },
+            { nombre: "Andrés Felipe Castro Mora", documento: "100000006" },
+            { nombre: "Camila Vargas Jiménez", documento: "100000007" },
+            { nombre: "Nicolás Ospina Reyes", documento: "100000008" },
+            { nombre: "Sara Cárdenas Ruiz", documento: "100000009" },
+            { nombre: "Mateo Sánchez Pardo", documento: "100000010" },
+            { nombre: "Luciana Pérez Silva", documento: "100000011" },
+            { nombre: "Daniela Moreno Gil", documento: "100000012" },
+            { nombre: "Sebastián Álvarez León", documento: "100000013" },
+            { nombre: "Gabriela Mendoza Ortiz", documento: "100000014" },
+            { nombre: "Tomás Cifuentes Lara", documento: "100000015" },
+            { nombre: "Salomé Pineda Hoyos", documento: "100000016" },
+            { nombre: "Jerónimo Arias Franco", documento: "100000017" },
+            { nombre: "Antonia Beltrán Cano", documento: "100000018" },
+            { nombre: "Miguel Ángel Lozano Páez", documento: "100000019" },
+            { nombre: "Paula Andrea Suárez Navas", documento: "100000020" },
+            { nombre: "Felipe Duque Salazar", documento: "100000021" },
+            { nombre: "Luisa Fernanda Gallego Marín", documento: "100000022" },
+            { nombre: "Gabriel Osorio Muñoz", documento: "100000023" },
+            { nombre: "Renata Valencia Correa", documento: "100000024" }
+        ];
+
+        const claveAlmacenamiento = "attendx-registro-asistencia";
+        const claveAprendices = "attendx-aprendices";
+        const selectorAprendiz = document.getElementById("selectorAprendiz");
+        const selectorPeriodo = document.getElementById("selectorPeriodo");
+        const fechaReporte = document.getElementById("fechaReporte");
+        const mensajeEstado = document.getElementById("mensajeEstado");
+        let graficaDistribucion;
+        let graficaTendencia;
+        let graficaFicha;
+        let aprendices = [];
+        let documentoEnEdicion = null;
+
+        function obtenerFechaLocal() {
+            const ahora = new Date();
+            const zonaLocal = new Date(ahora.getTime() - ahora.getTimezoneOffset() * 60000);
+            return zonaLocal.toISOString().slice(0, 10);
+        }
+
+        function convertirFecha(fecha) {
+            return new Date(fecha + "T00:00:00");
+        }
+
+        function formatoFecha(fecha, opciones = {}) {
+            return convertirFecha(fecha).toLocaleDateString("es-CO", opciones);
+        }
+
+        function sumarDias(fecha, cantidad) {
+            const resultado = convertirFecha(fecha);
+            resultado.setDate(resultado.getDate() + cantidad);
+            return resultado.toISOString().slice(0, 10);
+        }
+
+        function obtenerRango(fecha, periodo) {
+            const fechaBase = convertirFecha(fecha);
+            let inicio;
+            let fin;
+
+            if (periodo === "dia") {
+                inicio = fecha;
+                fin = fecha;
+            } else if (periodo === "semana") {
+                const diaSemana = fechaBase.getDay();
+                const diferenciaLunes = diaSemana === 0 ? -6 : 1 - diaSemana;
+                inicio = sumarDias(fecha, diferenciaLunes);
+                fin = sumarDias(inicio, 6);
+            } else if (periodo === "mes") {
+                inicio = fecha.slice(0, 7) + "-01";
+                const ultimoDia = new Date(fechaBase.getFullYear(), fechaBase.getMonth() + 1, 0).getDate();
+                fin = fecha.slice(0, 7) + "-" + String(ultimoDia).padStart(2, "0");
+            } else {
+                inicio = fecha.slice(0, 4) + "-01-01";
+                fin = fecha.slice(0, 4) + "-12-31";
+            }
+
+            return { inicio, fin };
+        }
+
+        function obtenerFechasRango(inicio, fin) {
+            const fechas = [];
+            let actual = inicio;
+            while (actual <= fin) {
+                fechas.push(actual);
+                actual = sumarDias(actual, 1);
+            }
+            return fechas;
+        }
+
+        function cargarRegistros() {
+            try {
+                const almacenados = localStorage.getItem(claveAlmacenamiento);
+                if (almacenados) {
+                    return JSON.parse(almacenados);
+                }
+
+                const ejemplos = crearRegistrosEjemplo();
+                localStorage.setItem(claveAlmacenamiento, JSON.stringify(ejemplos));
+                return ejemplos;
+            } catch (error) {
+                mostrarMensaje("No fue posible leer los registros guardados. Verifica el almacenamiento del navegador.", "danger");
+                return {};
+            }
+        }
+
+        function cargarAprendices() {
+            try {
+                const almacenados = JSON.parse(localStorage.getItem(claveAprendices) || "null");
+                if (Array.isArray(almacenados)) return almacenados;
+                localStorage.setItem(claveAprendices, JSON.stringify(aprendicesEjemplo));
+                return aprendicesEjemplo.map((aprendiz) => ({ ...aprendiz }));
+            } catch (error) {
+                mostrarMensaje("No fue posible cargar los aprendices guardados.", "danger");
+                return aprendicesEjemplo.map((aprendiz) => ({ ...aprendiz }));
+            }
+        }
+
+        function guardarAprendices() {
+            try {
+                localStorage.setItem(claveAprendices, JSON.stringify(aprendices));
+                return true;
+            } catch (error) {
+                mostrarMensaje("No fue posible guardar los cambios de los aprendices.", "danger");
+                return false;
+            }
+        }
+
+        function guardarRegistros(registros) {
+            try {
+                localStorage.setItem(claveAlmacenamiento, JSON.stringify(registros));
+                return true;
+            } catch (error) {
+                mostrarMensaje("No fue posible actualizar los registros de asistencia.", "danger");
+                return false;
+            }
+        }
+
+        function crearRegistrosEjemplo() {
+            const registros = {};
+            const estados = ["A tiempo", "A tiempo", "Tardanza", "A tiempo", "Ausente", "Justificado"];
+            const anio = new Date().getFullYear();
+
+            for (let mes = 0; mes < 12; mes += 1) {
+                const diasMes = mes === new Date().getMonth() ? 12 : 6;
+                for (let dia = 1; dia <= diasMes; dia += 1) {
+                    const fecha = anio + "-" + String(mes + 1).padStart(2, "0") + "-" + String(dia).padStart(2, "0");
+                    registros[fecha] = aprendices.map((aprendiz, indice) => {
+                        const estado = estados[(indice + dia + mes) % estados.length];
+                        return {
+                            documento: aprendiz.documento,
+                            estado,
+                            entrada: estado === "A tiempo" ? "06:" + String(50 + ((indice + dia) % 10)).padStart(2, "0")
+                                : estado === "Tardanza" ? "07:" + String(5 + ((indice + dia) % 20)).padStart(2, "0")
+                                    : ""
+                        };
+                    });
+                }
+            }
+
+            return registros;
+        }
+
+        function clasificarEstado(estado) {
+            if (estado === "A tiempo" || estado === "Tardanza") {
+                return { clave: "asistencia", texto: "Asistencia" };
+            }
+            if (estado === "Justificado") {
+                return { clave: "justificacion", texto: "Falta justificada" };
+            }
+            if (estado === "Ausente") {
+                return { clave: "sinJustificar", texto: "Falta sin justificar" };
+            }
+            return { clave: "sinRegistro", texto: "Sin registro" };
+        }
+
+        function obtenerDatosAprendiz(documento, rango) {
+            const registros = cargarRegistros();
+            return obtenerFechasRango(rango.inicio, rango.fin)
+                .map((fecha) => {
+                    const registroDia = Array.isArray(registros[fecha])
+                        ? registros[fecha].find((registro) => registro.documento === documento)
+                        : null;
+                    return registroDia ? { fecha, ...registroDia } : null;
+                })
+                .filter(Boolean);
+        }
+
+        function obtenerDatosFicha(rango) {
+            const registros = cargarRegistros();
+            return obtenerFechasRango(rango.inicio, rango.fin).flatMap((fecha) => {
+                if (!Array.isArray(registros[fecha])) return [];
+                return registros[fecha]
+                    .filter((registro) => aprendices.some((aprendiz) => aprendiz.documento === registro.documento))
+                    .map((registro) => ({ fecha, ...registro }));
+            });
+        }
+
+        function mostrarMensaje(texto, tipo) {
+            mensajeEstado.textContent = texto;
+            mensajeEstado.className = "alert alert-" + tipo;
+        }
+
+        function limpiarMensaje() {
+            mensajeEstado.textContent = "";
+            mensajeEstado.className = "alert d-none";
+        }
+
+        function obtenerResumen(datos) {
+            return datos.reduce((resumen, registro) => {
+                const clasificacion = clasificarEstado(registro.estado);
+                if (clasificacion.clave === "asistencia") resumen.asistencias += 1;
+                if (clasificacion.clave === "justificacion") resumen.justificaciones += 1;
+                if (clasificacion.clave === "sinJustificar") resumen.sinJustificar += 1;
+                resumen.faltas = resumen.justificaciones + resumen.sinJustificar;
+                return resumen;
+            }, { asistencias: 0, faltas: 0, justificaciones: 0, sinJustificar: 0 });
+        }
+
+        function obtenerResumenFicha(datos) {
+            return datos.reduce((resumen, registro) => {
+                if (registro.estado === "A tiempo") resumen.aTiempo += 1;
+                if (registro.estado === "Tardanza") resumen.tardanzas += 1;
+                if (registro.estado === "Justificado") resumen.justificaciones += 1;
+                if (registro.estado === "Ausente") resumen.sinJustificar += 1;
+                return resumen;
+            }, { aTiempo: 0, tardanzas: 0, justificaciones: 0, sinJustificar: 0 });
+        }
+
+        function nombrePeriodo(periodo, rango) {
+            if (periodo === "dia") {
+                return formatoFecha(rango.inicio, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+            }
+            if (periodo === "semana") {
+                return "Semana del " + formatoFecha(rango.inicio, { day: "numeric", month: "short" }) +
+                    " al " + formatoFecha(rango.fin, { day: "numeric", month: "short", year: "numeric" });
+            }
+            if (periodo === "mes") {
+                return formatoFecha(rango.inicio, { month: "long", year: "numeric" });
+            }
+            return "Año " + rango.inicio.slice(0, 4);
+        }
+
+        function crearTabla(datos) {
+            const tabla = document.getElementById("tablaDetalle");
+            tabla.replaceChildren();
+
+            if (!datos.length) {
+                const fila = document.createElement("tr");
+                const celda = document.createElement("td");
+                celda.colSpan = 4;
+                celda.className = "text-center text-secondary py-4";
+                celda.textContent = "No hay registros de asistencia para este aprendiz en el periodo seleccionado.";
+                fila.appendChild(celda);
+                tabla.appendChild(fila);
+                return;
+            }
+
+            datos.forEach((registro) => {
+                const clasificacion = clasificarEstado(registro.estado);
+                const fila = document.createElement("tr");
+                const claseEstado = {
+                    asistencia: "text-bg-success",
+                    justificacion: "text-bg-info",
+                    sinJustificar: "text-bg-warning"
+                }[clasificacion.clave] || "text-bg-secondary";
+
+                fila.innerHTML =
+                    "<td>" + formatoFecha(registro.fecha, { day: "2-digit", month: "short", year: "numeric" }) + "</td>" +
+                    '<td><span class="badge estado-badge ' + claseEstado + '">' + registro.estado + "</span></td>" +
+                    "<td>" + (registro.entrada || "No aplica") + "</td>" +
+                    "<td>" + clasificacion.texto + "</td>";
+                tabla.appendChild(fila);
+            });
+        }
+
+        function cancelarEdicionAprendiz() {
+            documentoEnEdicion = null;
+            document.getElementById("formEditarAprendiz").classList.add("d-none");
+            document.getElementById("formEditarAprendiz").reset();
+        }
+
+        function renderizarAprendices() {
+            const tabla = document.getElementById("tablaAprendices");
+            tabla.replaceChildren();
+
+            aprendices.forEach((aprendiz) => {
+                const fila = document.createElement("tr");
+                const celdaNombre = document.createElement("td");
+                const celdaDocumento = document.createElement("td");
+                const celdaAcciones = document.createElement("td");
+                celdaNombre.textContent = aprendiz.nombre;
+                celdaDocumento.textContent = aprendiz.documento;
+
+                const botonEditar = document.createElement("button");
+                botonEditar.type = "button";
+                botonEditar.className = "btn btn-sm btn-outline-primary me-1";
+                botonEditar.dataset.documento = aprendiz.documento;
+                botonEditar.dataset.accion = "editar";
+                botonEditar.innerHTML = '<i class="bi bi-pencil-square me-1"></i>Modificar';
+
+                const botonEliminar = document.createElement("button");
+                botonEliminar.type = "button";
+                botonEliminar.className = "btn btn-sm btn-outline-danger";
+                botonEliminar.dataset.documento = aprendiz.documento;
+                botonEliminar.dataset.accion = "eliminar";
+                botonEliminar.innerHTML = '<i class="bi bi-trash me-1"></i>Eliminar';
+
+                celdaAcciones.append(botonEditar, botonEliminar);
+                fila.append(celdaNombre, celdaDocumento, celdaAcciones);
+                tabla.appendChild(fila);
+            });
+
+            document.getElementById("cantidadAprendices").textContent =
+                aprendices.length + (aprendices.length === 1 ? " aprendiz" : " aprendices");
+            document.getElementById("descripcionFicha").textContent =
+                "Cantidad de registros de los " + aprendices.length + " aprendices por intervalo.";
+            cargarOpcionesAprendices();
+        }
+
+        function obtenerSeries(datos, periodo, rango) {
+            let etiquetas;
+            let claves;
+
+            if (periodo === "dia") {
+                etiquetas = [formatoFecha(rango.inicio, { weekday: "short", day: "numeric" })];
+                claves = [rango.inicio];
+            } else if (periodo === "semana") {
+                etiquetas = obtenerFechasRango(rango.inicio, rango.fin)
+                    .map((fecha) => formatoFecha(fecha, { weekday: "short", day: "numeric" }));
+                claves = obtenerFechasRango(rango.inicio, rango.fin);
+            } else if (periodo === "mes") {
+                claves = obtenerFechasRango(rango.inicio, rango.fin);
+                etiquetas = claves.map((fecha) => String(Number(fecha.slice(-2))));
+            } else {
+                claves = Array.from({ length: 12 }, (_, indice) => String(indice + 1).padStart(2, "0"));
+                etiquetas = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+            }
+
+            const conteos = claves.map((clave) => {
+                const registros = datos.filter((registro) => periodo === "anio"
+                    ? registro.fecha.slice(5, 7) === clave
+                    : registro.fecha === clave);
+                const resumen = obtenerResumen(registros);
+                return {
+                    asistencias: resumen.asistencias,
+                    justificaciones: resumen.justificaciones,
+                    sinJustificar: resumen.sinJustificar
+                };
+            });
+
+            return {
+                etiquetas,
+                asistencias: conteos.map((item) => item.asistencias),
+                justificaciones: conteos.map((item) => item.justificaciones),
+                sinJustificar: conteos.map((item) => item.sinJustificar)
+            };
+        }
+
+        function obtenerSeriesFicha(datos, periodo, rango) {
+            const series = obtenerSeries(datos, periodo, rango);
+            const claves = periodo === "dia"
+                ? [rango.inicio]
+                : periodo === "semana"
+                    ? obtenerFechasRango(rango.inicio, rango.fin)
+                    : periodo === "mes"
+                        ? obtenerFechasRango(rango.inicio, rango.fin)
+                        : Array.from({ length: 12 }, (_, indice) => String(indice + 1).padStart(2, "0"));
+
+            const conteos = claves.map((clave) => {
+                const registros = datos.filter((registro) => periodo === "anio"
+                    ? registro.fecha.slice(5, 7) === clave
+                    : registro.fecha === clave);
+                return obtenerResumenFicha(registros);
+            });
+
+            return {
+                etiquetas: series.etiquetas,
+                aTiempo: conteos.map((item) => item.aTiempo),
+                tardanzas: conteos.map((item) => item.tardanzas),
+                justificaciones: conteos.map((item) => item.justificaciones),
+                sinJustificar: conteos.map((item) => item.sinJustificar)
+            };
+        }
+
+        function actualizarGraficas(resumen, datos, periodo, rango) {
+            const datosDistribucion = [resumen.asistencias, resumen.justificaciones, resumen.sinJustificar];
+            const series = obtenerSeries(datos, periodo, rango);
+
+            if (graficaDistribucion) graficaDistribucion.destroy();
+            if (graficaTendencia) graficaTendencia.destroy();
+
+            graficaDistribucion = new Chart(document.getElementById("graficaDistribucion"), {
+                type: "doughnut",
+                data: {
+                    labels: ["Asistencias", "Justificaciones", "Sin justificar"],
+                    datasets: [{
+                        data: datosDistribucion,
+                        backgroundColor: ["#198754", "#0dcaf0", "#ffc107"],
+                        borderWidth: 2,
+                        borderColor: "#ffffff"
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: "bottom" },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => context.label + ": " + context.raw
+                            }
+                        }
+                    }
+                }
+            });
+
+            graficaTendencia = new Chart(document.getElementById("graficaTendencia"), {
+                type: "bar",
+                data: {
+                    labels: series.etiquetas,
+                    datasets: [
+                        {
+                            label: "Asistencias",
+                            data: series.asistencias,
+                            backgroundColor: "#198754"
+                        },
+                        {
+                            label: "Justificadas",
+                            data: series.justificaciones,
+                            backgroundColor: "#0dcaf0"
+                        },
+                        {
+                            label: "Sin justificar",
+                            data: series.sinJustificar,
+                            backgroundColor: "#ffc107"
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            ticks: { precision: 0 }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: "bottom" }
+                    }
+                }
+            });
+        }
+
+        function actualizarGraficaFicha(datos, periodo, rango) {
+            const resumen = obtenerResumenFicha(datos);
+            const asistencias = resumen.aTiempo + resumen.tardanzas;
+            const total = asistencias + resumen.justificaciones + resumen.sinJustificar;
+            const porcentaje = total ? Math.round((asistencias / total) * 100) : 0;
+            const series = obtenerSeriesFicha(datos, periodo, rango);
+
+            document.getElementById("fichaATiempo").textContent = resumen.aTiempo;
+            document.getElementById("fichaTardanzas").textContent = resumen.tardanzas;
+            document.getElementById("fichaJustificaciones").textContent = resumen.justificaciones;
+            document.getElementById("fichaSinJustificar").textContent = resumen.sinJustificar;
+            document.getElementById("porcentajeFicha").textContent = porcentaje + "% asistencia general";
+            document.getElementById("detalleFicha").textContent =
+                "Resumen de " + datos.length + " registros de " + aprendices.length + " aprendices · " + nombrePeriodo(periodo, rango);
+
+            if (graficaFicha) graficaFicha.destroy();
+            graficaFicha = new Chart(document.getElementById("graficaFicha"), {
+                type: "bar",
+                data: {
+                    labels: series.etiquetas,
+                    datasets: [
+                        {
+                            label: "A tiempo",
+                            data: series.aTiempo,
+                            backgroundColor: "#198754"
+                        },
+                        {
+                            label: "Tardanzas",
+                            data: series.tardanzas,
+                            backgroundColor: "#ffc107"
+                        },
+                        {
+                            label: "Justificadas",
+                            data: series.justificaciones,
+                            backgroundColor: "#0dcaf0"
+                        },
+                        {
+                            label: "Sin justificar",
+                            data: series.sinJustificar,
+                            backgroundColor: "#dc3545"
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            ticks: { precision: 0 }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: "bottom" }
+                    }
+                }
+            });
+        }
+
+        function consultarReporte() {
+            const documento = selectorAprendiz.value;
+            const periodo = selectorPeriodo.value;
+            const fecha = fechaReporte.value;
+
+            if (!documento || !fecha) {
+                mostrarMensaje("Selecciona un aprendiz y una fecha antes de consultar.", "warning");
+                return;
+            }
+
+            limpiarMensaje();
+            const aprendiz = aprendices.find((item) => item.documento === documento);
+            const rango = obtenerRango(fecha, periodo);
+            const datos = obtenerDatosAprendiz(documento, rango);
+            const datosFicha = obtenerDatosFicha(rango);
+            const resumen = obtenerResumen(datos);
+            const porcentaje = datos.length ? Math.round((resumen.asistencias / datos.length) * 100) : 0;
+
+            document.getElementById("tituloReporte").textContent = aprendiz.nombre;
+            document.getElementById("detallePeriodo").textContent =
+                "Documento " + aprendiz.documento + " · " + nombrePeriodo(periodo, rango);
+            document.getElementById("porcentajeAsistencia").textContent = porcentaje + "% asistencia";
+            document.getElementById("totalAsistencias").textContent = resumen.asistencias;
+            document.getElementById("totalFaltas").textContent = resumen.faltas;
+            document.getElementById("totalJustificaciones").textContent = resumen.justificaciones;
+            document.getElementById("totalSinJustificar").textContent = resumen.sinJustificar;
+            document.getElementById("resumenDetalle").textContent =
+                datos.length + (datos.length === 1 ? " registro encontrado." : " registros encontrados.");
+            document.getElementById("descripcionTendencia").textContent =
+                periodo === "anio" ? "Cantidad de registros por mes." : "Cantidad de registros por fecha.";
+
+            crearTabla(datos);
+            actualizarGraficas(resumen, datos, periodo, rango);
+            actualizarGraficaFicha(datosFicha, periodo, rango);
+
+            if (!datos.length) {
+                mostrarMensaje("No se encontraron registros para este aprendiz en el periodo seleccionado.", "info");
+            }
+        }
+
+        function cargarOpcionesAprendices() {
+            const documentoSeleccionado = selectorAprendiz.value;
+            selectorAprendiz.replaceChildren();
+            aprendices.forEach((aprendiz) => {
+                const opcion = document.createElement("option");
+                opcion.value = aprendiz.documento;
+                opcion.textContent = aprendiz.nombre + " — " + aprendiz.documento;
+                selectorAprendiz.appendChild(opcion);
+            });
+
+            if (!aprendices.some((aprendiz) => aprendiz.documento === documentoSeleccionado)) {
+                selectorAprendiz.value = aprendices[0]?.documento || "";
+            } else {
+                selectorAprendiz.value = documentoSeleccionado;
+            }
+        }
+
+        document.getElementById("tablaAprendices").addEventListener("click", (evento) => {
+            const boton = evento.target.closest("button[data-documento]");
+            if (!boton) return;
+            const aprendiz = aprendices.find((item) => item.documento === boton.dataset.documento);
+            if (!aprendiz) return;
+
+            if (boton.dataset.accion === "editar") {
+                documentoEnEdicion = aprendiz.documento;
+                document.getElementById("nombreAprendiz").value = aprendiz.nombre;
+                document.getElementById("documentoAprendiz").value = aprendiz.documento;
+                document.getElementById("formEditarAprendiz").classList.remove("d-none");
+                document.getElementById("nombreAprendiz").focus();
+                return;
+            }
+
+            if (!window.confirm("¿Eliminar a " + aprendiz.nombre + " y sus registros de asistencia?")) return;
+            const registros = cargarRegistros();
+            const registrosActualizados = Object.fromEntries(
+                Object.entries(registros).map(([fecha, registrosDia]) => [
+                    fecha,
+                    Array.isArray(registrosDia)
+                        ? registrosDia.filter((registro) => registro.documento !== aprendiz.documento)
+                        : registrosDia
+                ])
+            );
+
+            const aprendicesAnterior = [...aprendices];
+            aprendices = aprendices.filter((item) => item.documento !== aprendiz.documento);
+            if (!guardarAprendices() || !guardarRegistros(registrosActualizados)) {
+                aprendices = aprendicesAnterior;
+                return;
+            }
+            if (documentoEnEdicion === aprendiz.documento) cancelarEdicionAprendiz();
+            renderizarAprendices();
+            consultarReporte();
+            mostrarMensaje("El aprendiz y sus registros se eliminaron correctamente.", "success");
+        });
+
+        document.getElementById("formEditarAprendiz").addEventListener("submit", (evento) => {
+            evento.preventDefault();
+            const nombre = document.getElementById("nombreAprendiz").value.trim();
+            const documento = document.getElementById("documentoAprendiz").value.trim();
+            const aprendiz = aprendices.find((item) => item.documento === documentoEnEdicion);
+            if (!aprendiz || !nombre || !documento) return;
+
+            if (aprendices.some((item) => item.documento === documento && item.documento !== documentoEnEdicion)) {
+                mostrarMensaje("Ya existe un aprendiz con ese documento.", "warning");
+                return;
+            }
+
+            const documentoAnterior = aprendiz.documento;
+            const registros = cargarRegistros();
+            const registrosActualizados = Object.fromEntries(
+                Object.entries(registros).map(([fecha, registrosDia]) => [
+                    fecha,
+                    Array.isArray(registrosDia)
+                        ? registrosDia.map((registro) => registro.documento === documentoAnterior
+                            ? { ...registro, documento }
+                            : registro)
+                        : registrosDia
+                ])
+            );
+
+            const aprendizAnterior = { ...aprendiz };
+            aprendiz.nombre = nombre;
+            aprendiz.documento = documento;
+            if (!guardarAprendices() || !guardarRegistros(registrosActualizados)) {
+                Object.assign(aprendiz, aprendizAnterior);
+                return;
+            }
+
+            cancelarEdicionAprendiz();
+            renderizarAprendices();
+            consultarReporte();
+            mostrarMensaje("Los datos del aprendiz se modificaron correctamente.", "success");
+        });
+
+        document.getElementById("btnCancelarAprendiz").addEventListener("click", cancelarEdicionAprendiz);
+
+        document.getElementById("btnConsultar").addEventListener("click", consultarReporte);
+        document.getElementById("btnImprimir").addEventListener("click", () => window.print());
+        selectorAprendiz.addEventListener("change", consultarReporte);
+        selectorPeriodo.addEventListener("change", consultarReporte);
+        fechaReporte.addEventListener("change", consultarReporte);
+
+        fechaReporte.value = obtenerFechaLocal();
+        aprendices = cargarAprendices();
+        renderizarAprendices();
+        consultarReporte();
+     </script>
+</body>
+</html>
